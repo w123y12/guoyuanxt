@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>全国果园全能管理系统</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei",sans-serif;background:#f3f7f0;color:#1f2d1d;padding-bottom:76px;font-size:14px}
+header{background:#2e7d32;color:#fff;padding:16px}
+header h1{font-size:19px}
+header .sub{font-size:12px;opacity:.92;margin-top:4px;line-height:1.6}
+.wrap{padding:12px;max-width:820px;margin:auto}
+.card{background:#fff;border-radius:12px;padding:15px;margin-bottom:12px}
+.card h2{font-size:16px;color:#1b5e20;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:680px){.grid{grid-template-columns:repeat(3,1fr)}}
+.feat{background:#f8fbf7;border-radius:12px;padding:15px;text-align:center;cursor:pointer;border:1px solid #e6ede2}
+.feat .ico{font-size:26px}
+.feat b{display:block;font-size:14px;margin-top:5px}
+label{display:block;font-size:13px;margin:8px 0 4px}
+input,select,textarea{width:100%;padding:9px;border:1px solid #ccd;border-radius:8px;font-size:14px}
+textarea{min-height:64px}
+button{border:0;border-radius:8px;padding:9px 13px;background:#2e7d32;color:#fff;margin:6px 4px 0 0;cursor:pointer}
+button.red{background:#c62828;padding:5px 9px;font-size:12px}
+button.gray{background:#607d63;padding:6px 9px;font-size:12px}
+button.tab{background:#607d63;padding:6px 9px;font-size:12px}
+button.tab.on{background:#1b5e20}
+.item{border:1px solid #e3eadf;border-radius:10px;padding:11px;margin:9px 0;background:#fcfefb}
+.item h3{font-size:15px;color:#1b5e20;margin-bottom:5px}
+.meta{font-size:13px;line-height:1.7;color:#444}
+.tag{display:inline-block;background:#e8f5e9;color:#2e7d32;border-radius:6px;padding:2px 6px;font-size:11px;margin:2px 4px 2px 0}
+.tag.hot{background:#fff3e0;color:#e65100}
+.tag.redline{background:#ffebee;color:#c62828}
+.warn{background:#fff8e1;border-left:4px solid #f9a825;padding:9px;border-radius:6px;font-size:12px;line-height:1.7;margin:10px 0}
+.danger{background:#ffebee;border-left:4px solid #c62828;padding:9px;border-radius:6px;font-size:12px;line-height:1.7;margin:10px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;z-index:20}
+.bottom div{flex:1;text-align:center;padding:8px;font-size:11px;color:#555;cursor:pointer}
+.bottom .ico{font-size:20px;display:block}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:9px 13px;border-radius:8px;font-size:13px;z-index:99;max-width:90%;text-align:center}
+.result{background:#e8f5e9;border-radius:8px;padding:10px;margin-top:10px;font-weight:bold;color:#1b5e20;line-height:1.7}
+</style>
+<link rel="manifest" href='data:application/manifest+json;base64,eyJuYW1lIjoi5p6c5Zut566h5a62Iiwic2hvcnRfbmFtZSI6IuaenOWbreeuoeWutiIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjZjNmN2YwIiwidGhlbWVfY29sb3IiOiIjMmU3ZDMyIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBZ0FBQUFJQUNBWUFBQUQwZU5UNkFBQWhFVWxFUVZSNG5PM2RlOXpsWTcwMzhPODlZNXpOeUdFY2M1clpSTTRsYlJVaVZPZ3A1RkJFb1pSZHBKNmU5dE9MUlBWVTZMRFJRVUk1aGtmU0xvcHFaem80anBDRWhzUXd6bVlNYzJUMkg3T0hlK1plNjc3WDRYZSszdTkvNWpYM1d2ZGExLzFiMTNWOVA5ZjErNjIxQm9KSzJ2TDRiUmVVM1FhQUxOeHg4dVNCc3R2QVVGNlVraWp3QUFzSkNPVncwQXVnMkFOMFJ5aklud09jQXdVZklGc0NRZlljMEF3bytBREZFZ2o2NXdEMlNORUhxQVpob0RjT1doY1VmWUJxRXdZNjUwQ05RTkVIcUNkaFlIZ09UaHNLUDBBekNBS3RPU2lES1BvQXpTWU12TUtCQ0lVZklEV0NRT0lCUU9FSFNGdktRU0RKUDF6aEIyQ3dGSU5BVW4rd3dnL0FjRklLQWtuOG9Rby9BTjFJSVFpTUtyc0JlVlA4QWVoV0NyV2pzUWtuaFJjUGdQdzFkVGVnY1grVXdnOUFIcG9XQkJwMUNrRHhCeUF2VGFzeGpVZ3pUWHRSQUtpMkp1d0cxSDRIUVBFSG9HaE5xRDIxRGdCTmVBRUFxS2U2MTZCYWJtSFUvYUFEMEN4MVBDVlF1eDBBeFIrQXFxbGpiYXBWQUtqakFRWWdEWFdyVWJYWXNxamJRUVVnYlhVNEpWRDVIUURGSDRDNnFVUHRxblFBcU1NQkJJQldxbDdES2hzQXFuN2dBR0FrVmE1bGxRd0FWVDVnQU5DTnF0YTB5Z1dBcWg0b0FPaFZGV3RicFFKQUZROFFBR1NoYWpXdU1nR2dhZ2NHQUxKV3BWcFhpUUJRcFFNQ0FIbXFTczByUFFCVTVVQUFRRkdxVVB0S0RRQlZPQUFBVUlheWEyQnBBYURzUHh3QXlsWm1MU3dsQUNqK0FMQlFXVFd4OEFDZytBUEE0c3FvallVR0FNVWZBRm9ydWtZV0ZnQVVmd0FZWHBHMXNwQUFvUGdEUUdlS3FwbWxmdzRBQUZDODNBT0ExVDhBZEtlSTJwbHJBRkQ4QWFBM2VkZlEzQUtBNGc4QS9jbXpscm9HQUFBU2xFc0FzUG9IZ0d6a1ZWTXpEd0NLUHdCa0s0L2FtbWtBVVB3QklCOVoxMWpYQUFCQWdqSUxBRmIvQUpDdkxHdnRRQllQb3ZoRDlWenhxVXN6ZTZ4OVR0cy9zOGNDK25mSHlaUDdydDlMWmRFUW9EeFpGdnB1bjBNd2dQcnFPMEZZL1VOeGlpajIvUklLb0JqOTdnTFlBWUFLcTBQQlg5S1NiUllJb0pyNlNnOVcvNUM5T2hiOVRna0RrSzErZGdGNi9rWEZIN0xUNUtMZmpqQUEyZWcxQkRnRkFDVktzZkF2c3VodkZ3U2dIRDJsQnF0LzZGM0tSWDhrd2dEMHBwZGRBRHNBVUJDRmYyUjJCYUE0WFNjR3EzL29qc0xmTzBFQU90ZnRMb0FkQU1pSnd0OC9Pd0tRbjY3U2d0VS9qRXpoejQ4Z0FNUHJaaGZBdHdGQ2hoVC9mRG0ra0oyT2s0TFZQN1NuTUJYUGJnQzAxdWt1Z0dzQW9BOEtmM2xjSHdEOTZlZ1VnTlUvREtYNFY0UFhBUmJYYWMyMkF3QmRVbkNxeDI0QWRNOUZnTkFGeGIvYXZEN1F1UkVEZ08xL1dFaHhxUWV2RTNSV3U1MENnQkVvS1BYamxBQ01iTmdkQUt0L1VxZjQxNXZYajVTTlZNTmRBd0J0S0I3TjRIV0UxZ1FBYUVIUmFCYXZKd3pWOXRPQ2JQK1RJb1dpK1Z3WFFHcmFmVEtnSFFENEg0cC9HcnpPc0pBQUFLRW9wTWJyRFcwQ2dPMS9VcUlZcE1uclRpcmExWFE3QUNSTkVVaWIxNStVQ1FBa3krUlBoSDVBdW9ZRUFOdi9wTUNrejJENkEwM1hxcmJiQVNBNUpudGEwUzlJalFCQVVrenlERWYvSUNVQ0FNa3d1ZE1KL1lSVUxCWUFuUCtucVV6cWRFTi9vWW1XclBGMkFHZzhrem05MEc5b09nR0FSak9KMHcvOWh5WVRBR2dza3pkWjBJOW9xcGNEZ1BQL0FOQnNnMnU5SFFBYXlhcU5MT2xQTkpFQVFPT1lyTW1EZmtYVENBQTBpa21hUE9sZk5Ja0FRR09ZbkNtQ2ZrWlRqSXB3QVNBQXBHSlJ6YmNEUUNOWWxWRWsvWTBtRUFDb1BaTXhaZER2cURzQkFBQVNKQUJRYTFaaGxFbi9vODRFQUdyTDVFc1Y2SWZVbFFCQUxabDBxUkw5a1RvU0FBQWdRUU0rQTRDNnNkcWlxdlk1YmYreW13QWRzd01BQUFrU0FLZ1ZxMytxVFAra1RnUUFhc1BrU2gzb3A5U0ZBQUFBQ1JJQXFBV3JLdXBFZjZVT0JBQUFTSkFBUU9WWlRWRkgraTFWSndCUWFTWlI2a3ovcGNvRUFBQklrQUJBWlZrOTBRVDZNVlVsQUFCQWdnUUFLc21xaVNiUm42a2lBUUFBRWlRQVVEbFdTelNSZmszVkNBQUFrQ0FCZ0VxeFNxTEo5RytxUkFBQWdBUUpBQUNRSUFHQXlyQTlTZ3IwYzZwQ0FBQ0FCQWtBVklKVkVTblIzNmtDQVFBQUVpUUFVRHFySVZLazMxTTJBUUFBRWlRQUFFQ0NCQUJLWlJ1VWxPbi9sRWtBQUlBRUNRQ1V4dW9IakFQS0l3QUFRSUlFQUFCSWtBQkFLV3g3d2l1TUI4b2dBQUJBZ2dRQUFFaVFBRURoYkhmQ1VNWUZSUk1BQUNCQkFnQUFKRWdBQUlBRUNRQVV5bmxPYU0vNG9FZ0NBQUFrU0FBQWdBUUpBQlRHOWlhTXpEaWhLQUlBQUNSSUFBQ0FCQWtBQUpBZ0FZQkNPSzhKblROZUtJSUFBQUFKRWdBQUlFRUNBQUFrU0FBQWdBUUpBT1RPQlUzUVBlT0d2QWtBNU9yMmsyNHR1d2xRVzhZUGVSSUF5STNKQy9wbkhKRVhBUUFBRWlRQWtBdXJGc2lPOFVRZUJBQXlOM2l5bWpKOVNva3RnWG9iUEg2RUFMSW1BSkFwa3hUa3gvZ2lTd0lBQUNSSUFDQXpWaWVRUCtPTXJBZ0FaTUtrQk1VeDNzaUNBRURmVEVaUVBPT09mZ2tBNU1ZN0FLQi94aEY1RVFEb2kxVUlsTWY0b3g4Q0FBQWtTQUNnWjFZZlVEN2prRjRKQVBURXBBUFZZVHpTQ3dFQUFCSWtBTkExcXcyb0h1T1NiZ2tBQUpBZ0FZQ3VXR1ZBZFJtZmRFTUFvR01tRjZnKzQ1Uk9DUURrd3FlWFFYYU1KL0lnQU5BUnF3cW9EK09WVGdnQUFKQWdBWUFSV1UxQS9SaTNqRVFBQUlBRUNRQU15eW9DNnN2NFpUZ0NBQUFrU0FDZ0xhc0hxRC9qbUhZRUFBQklrQUJBUzFZTjBCekdNNjBJQUFDUUlBRUFBQklrQURDRTdVSm9IdU9hSlFrQUFKQWdBWURGV0NWQWN4bmZEQ1lBQUVDQ0JBQUFTSkFBd010c0QwTHpHZWNzSWdBQVFJSUVBQ0xDcWdCU1lyd1RJUUFBUUpJRUFBQklrQUNBN1VCSWtIR1BBQUFBQ1JJQUFDQkJBZ0M1bURCdVF0bE5nTVl3bnNpREFKQTQ1d0VoWGNaLzJnUUFBRWlRQUFBQUNSSUFFbWI3RHpBUHBFc0FBSUFFQ1FBQWtDQUJBQUFTSkFBa3luay9ZQkh6UVpvRUFBQklrQUJBYm54NkdmVFBPQ0l2QWdBQUpFZ0FBSUFFQ1FBSmNzRVBzQ1R6UW5vRUFBQklrQUFBQUFrU0FNaVZLNWloZDhZUGVSSUFBQ0JCQWdBQUpFZ0FTSXdyZllGMnpBOXBFUUFBSUVFQ0FMbHpJUk4wejdnaGJ3SUFBQ1JJQUFDQUJBa0FBSkFnQVFBQUVpUUFVQWdYTkVIbmpCZUtJQUFreEh0OGdaR1lKOUloQUFCQWdnUUFBRWlRQUVCaG5OZUVrUmtuRkVVQUFJQUVDUUFBa0NBQmdFTFozb1QyakErS0pBQUFRSUlFQUFCSWtBQUFBQWtTQUNpYzg1d3dsSEZCMFFRQUFFaVFBQUFBQ1JJQUtJWHRUbmlGOFVBWkJBQUFTSkFBQUFBSkVnQW9qVzFQTUE0b2p3QUFBQWtTQUNpVjFROHAwLzhwa3dBQUFBa1NBQUFnUVFJQXBiTU5Tb3IwZThvbUFBQkFnZ1NBaEd4MXd1dktia0piVmtPa3BNcjl2Y3J6Qk5rU0FBQWdRUUlBbFZIbFZSRmtSVCtuS2dRQUFFaVFBQUFBQ1JJQXFCVGJvelNaL2syVkNBQUFrQ0FCZ01xeFNxS0o5R3VxUmdCSWpQZjRBdTJZSDlJaUFGQkpWa3MwaWY1TUZRa0FBSkFnQVlES3NtcWlDZlJqcWtvQUFJQUVDUUJVbXRVVGRhYi9VbVVDUUlMcWRxV3ZTWlE2cWx1L3JkdThRUDhFQUFCSWtBQkFMZFJ0TlVYYTlGZnFRQUFBZ0FRSkFOU0dWUlYxb0o5U0Z3SkFvdXA2d1kvSmxTcXJhLytzNjN4QWZ3UUFBRWlRQUVEdDFIV1ZSYlBwbDlTTkFBQUFDUklBRWxibjgzNVdXMVJKbmZ0am5lY0IraU1BVUZ0MW5uUnBEdjJRdWhJQXFEV1RMMlhTLzZnekFTQnh0djhnWGNaLzJnUUFhczhxakRMb2Q5U2RBRUFqbUl3cGt2NUdFd2dBQUpBZ0FZREduQWUwS3FNSVRlbG5UUm4zOUU0QW9GR2FNamxUVGZvWFRTSUEwRGdtYWZLZ1g5RTBBZ0FSMGJ6dFFKTTFXV3BhZjJyYWVLYzNBZ0FBSkVnQTRHVk5XeFUwYmRWR09acldqNW8yenVtZEFFQ2pOVzN5cGxqNkQwMG1BTkI0Sm5GNm9kL1FkQUlBaTJucTlxREpuRzQwdGI4MGRYelRHd0dBWkRSMVVpZGIrZ21wRUFBWW9zbXJCSk03dzJseS8yanl1S1kzQWdESmFmSWtUKy8wQzFJakFKQWtrejJENlEra1NBQ2dwUlMyQzAzNlJLVFJEMUlZejNSUEFDQnBLVXordE9mMUoyVUNBRzJsc21wUUJOS1V5dXVleWppbWV3SUFSRHJGZ0lXODNpQUFNSUtVVmcrS1FocFNlcDFUR3I5MGI2bXlHd0JWc3FnNFRKaytwZVNXa0xXVUNqOTB3ZzRBSTBweEZhRllORXVLcjJlSzQ1YnVDQURRUm9wRm80bThqdENhQUVCSFVsMU5LQjcxbHVycmwrcDRwVHV1QVlBUnVDNmdmbEl0L05BTk93QjBMUFZWaGFKU0Q2bS9UcW1QVXpvbkFOQ1YxQ2VYMUl0TDFhWCsrcVErUHVtT1V3RFFKYWNFcWlmMXdnKzlzQU5BMTZ3eUZsSjBxc0hyc0pCeFNiZnNBRUFmN0FhVVIrR0gvdGdCb0NkV0c0dWJNRzZDZ2xRUXgzb280NUZlQ0FEMHpLUXpsTUtVTDhkM0tPT1FYamtGQUJseldpQjdDajlrenc0QWZiSDZhTTlXZGY4Y3crRVpmL1RERGdEa3pJNUE5eFI5eUo4ZEFQcG1GZElacTltUk9VYWRNKzdvMThDV3gyKzdvT3hHMEF5M24zUnIyVTJvSGJzQ1Z2dTlVUHpKZ2gwQU1tTlM2bDdLSzk2VS8vWitHR2RreFRVQVVBR0RDMkdUZHdVVWZLZ09wd0RJbkZNQjJXbENHRkQwczJQMVQ1WUVBSEloQk9TakRvRkF3YytINGsvV0JBQnlJd1QwNTlUM2IxNTJFekx6NlF2L1VuWVRhazN4Snc4dUFnU0FCQWtBNU1hcUJmcG5ISkVYQVlCY21ieWdkOFlQZVJJQXlKMUpETHBuM0pBM0FZQkNtTXlnYzhZTFJSQUFBQ0JCQWdDRnNhcUJrUmtuRkVVQW9GQW1OMmpQK0tCSUFnQ0ZNOG5CVU1ZRlJSTUFLSVhKRGw1aFBGQUdBWURTbVBUQU9LQThBZ0NsTXZtUk12MmZNZ2tBbE00a1NJcjBlOG9tQUZBSkprTlNvcjlUQlFJQWxXRlNKQVg2T1ZVaEFGQXBKa2VhVFArbVNnUUFLc2NrU1JQcDExU05BRUFsbVN4cEV2MlpLaElBcUN5VEprMmdIMU5WQWdDVlp2S2t6dlJmcW15cHNoc0FJMWswaWQ1KzBxMGx0d1E2by9CVEIzWUFxQTJUS25XZ24xSVhBZ0MxWW5LbHl2UlA2a1FBb0haTXNsU1Jma25kdUFhQVduSmRBRldoOEZOWGRnQ29OWk12WmRML3FETUJnTm96Q1ZNRy9ZNjZjd3FBUm5CS2dLSW8vRFNGSFFBYXhlUk1udlF2bWtRQW9IRk0wdVJCdjZKcG5BS2drWndTSUNzS1AwMGxBTkJvZ2dDOVV2aHBPcWNBU0lMSm5HN29MNlRBRGdESnNCdkFTQlIrVWlJQWtCeEJnQ1VwL0tUSUtRQ1NaZEluUWo4Z1hYWUFTSnJkZ0hRcC9LUk9BSUFRQkZLaThNTkNBZ0FNSWdnMGw4SVBpeE1Bb0FWQm9Ea1VmbWhOQUlCaENBTDFwZkREOEFRQTZNRGdZaUlNVkplaUQ1MFRBS0JMZGdXcVIrR0g3Z2tBMENPN0F1VlM5S0UvQWdCa3dLNUFjUlIreUlZQUFCbXlLNUFQUlIreUp3QkFUcFlzV2dKQjV4Ujh5SjhBQUFXeE96QThSUitLSlFCQUNld09LUGhRdG9FdGo5OTJRZG1OQUlZNlpNcWNzcHVRbWZNbkxGTjJFNEFsK0RwZ0FFaVFBQUFBQ1JJQUFDQkJBZ0FBSkVnQUFJQUVDUUFBa0NDZkEwQXl2clR2U1RGbTlKaXltOUd4OVdlKzFOWDlIN24zdHBqOHl3c3plLzczZk9xTTJHQ0xIVEo1ckU4TVpQSXdwZmpUbEJ2aUV4ZCtzdXhtUU9ZRUFKS3grMnQzaTZXWFdycnNadVFxeXdBd2Vxa3hNWHBNTnNkcmRDYVBVbzQ2aFVib2hsTUFBSkFnQVFBQUVpUUFBRUNDQkFBQVNKQ0xBRW5lcFRkZEhuOSs2UFpNSHV1TCszd2hSZzBNemRXWDNIaHAzUEh3blYwOTFwc2ZuOWZ5NTl2dWNYQ3N1ZEhtUGJVdkMzZE4rbWxjZDk2WHV2cWRTemFzL3BjQi9mdGUveWZldGZWZVpUY0RDaU1Ba0x3L1AzUjcvUHoyWDJUeVdGOTh6eGNpV3J6bDdiWi8vam11dWZPWFhUM1dLbTIrRFhEaTYzWXROUUM4OU9LTE1XLzJDMTM5emd0elg4eXBOZGw1OGFYNVpUY0JDdVVVQUFBa1NBQUFnQVFKQUFDUUlOY0FBSmxiZVkzMVl0enE2N3o4L3pldVhjNm42YzEvYVg3YzhzQ3RwVHczVkowQUFHUnV5N2Z1RzIvWSsvQ1gvLy9la3RveGErNnNlT01YMzF6U3MwTzFPUVVBQUFteUEwRHlEbi9MWWZHL3R0azdrOGNhR0dqOXRYZEg3blI0N1BPNmQzZjFXR3ZOYXYxdGdLdTlldU51bXdVd2hBQkE4aWFNbnhBVHhrL0k5VGttanA4UUUzTitEb0J1T0FVQUFBbXlBd0JrN3RuSEg0Nkg3cjdsNWY4L3RsenJVeU41bXpPdjlhY3BBZ0lBa0lNN2ZuTlozUEdieTE3Ky8va1RxdjlkQUpBYUFZRGszZkhRbmZIbzlFY3plYXpkWDd0Ynl3c0JiMy9vanBnMmZWcFhqN1grek5ZWEFhNno4VGF4MGlwcjlOUStnRVVFQUpKM3lVMlhadlpsUUx1ZCtMYVdBZUNpR3k3cCtzdUFEbW56WlVEdk91WWJzZEliZHV1cGZRQ0x1QWdRQUJJa0FBQkFnZ1FBQUVpUUFBQUFDWElSSU5DL2dZRVlOYXI5ZW1MMHFORUZObVo0Q3hZc2lKY1d0SDZIQmFSRUFBRDZ0dkYydThXN2p2bDYyOXVQSzdBdEk1bDA3Ky9qM3k0NHB1eG1RT2tFQUpMWHl4ZjF0Tk51RmZ5Um5ZK005MjYzYjFlUHRjYXNCUzEvdnRxNnZsTUE2SjhBUVBJMlhHMkQySEMxRFhKOWpvMVczekEyV24zRFhKOERvQnN1QWdTQUJBa0FBSkFncHdDQXZpMVk4RklzZUtuOWxmV0RyMllZR0JobytYSEpDeFlzaUFVTFdsLzNzUEFYSTBZTnRGNnp2RFRNY3kvcHhaZGU3UGkrMEdRQ0FOQzMrMjYrTGs0N1pNdTJ0dy8rTnNBdjcvZkYySFBMZHd5NXorL3YrOE93Vitmdjl0cTN4YWtIZkxYbGJkdWN1RjBYclFVaUJBQVNjdFNQam02NThzelM5dy83YnN0VjZsbi9kWGJjK01CTlhUM1c3bFBuZFhYL0YyWTgzZFg5eTdMMnVMVmEvdnlaRjU0dHRpR1FPQUdBWk56Nmo4bjVQOG1DaUdpUk1hWThjWC9jOHNDdFhUM1VwbTIrRGJEdTFscTVkUUI0YXVaVEJiY0UwdVlpUUtBd1kwYVBpZkVycmQ3eXRzZW1QMVp3YXlCdG8rNDRlWEsrZTZJQS8yT1R0VFp1KzJGSmp6ejdhTUd0Z1hUZGNmTGtOcGZVQXVSZ2kzVTJiM3ZiQTAvK283aUdBRTRCQU1YWjR0VmJ0UHo1M1BsejQrRm5IaTY0TlpBMkZ3SFNHSnVzdVhGODZ1MmZMTFVON2Q1bDBNdjNEYXcxSzl0dnJQdnRCYWZFRS8rOEo5UEg3TWJvVWFQalRSTjNhSG5iUGRQdTdlcTkvRUQvQkFBYVk2WGxWb3J0TjNwRDJjMW9hZUw0Q1RGeGZMbGY0clBzQ21OTGZmNDNUdGcrVmw1K1hNdmJibi9vam9KYkF6Z0ZBQlJpejYzZTJmYTJtKzYvT2ZmblgzUGNHckh0K3R2ay9qeFFGM1lBZ055dHQrcDY4WTdOOTJoNTI5ejVjK09tQi9JUEFGdXV1MFdjY3NCWDQ4R25Ib3lmM1ByVHVPclBQNHVuWnRianc1TWdEM1lBZ053ZDlkWVB0MzM3My9YM1RvcFpjMmZsM29iMVYxdC80YitycmgvSDd2Nkp1UGJUMThRM0Rqb3RObGx6azl5Zkc2cG9WTVRDOXdPVzNSQ2dtU1pzczFQTHovNWY1TXJKVnhYU2puOVpZK0ppL3g4OWFuVHNzdW5PTVhIOFJvVThQMVRGb3BydkZBQ05jZCswKytKajUzODg5K2NaTlRBUUgzL2IwWDJ2SE9mTW54dGYrOFVwOGVqMGFTMXYzL1hSN3I0TFlDUlBQSFJ2cG8vWGlmSHJ2eWIyUExyMUYvaEVMSHp2LysvdiswTWhiZGxpM2RhZlFYRHZZL2NWOHZ4UU5RSUFqVEY5MW96NHczMS96UFU1eG93ZUUxL2U5K1JNdG8yWFdXcnBPSEtuSStMRDUzMDBIbnpxd1NHM1oxNFcxNGlJTlpZWjhXNkw3TEQ4cU5pZ3hjLy9QbmJVWXQvdTE4NVdyOTR5empqNFc3SDBjaXUydmM4WjEzMTcrSzhBenNnR3E2MGZhNis4OXBDZno1bzdLNlk4Y1gvdXp3OVY1Qm9BNk5CeVN5OFhwNy8vbTdINzVydTF2SDI0OTdFL1B1UHhsajlmYzl3YWNkNFJaOGRyMW1yV2Vlajl0dHMzenY3ZzkyTHNjdTNmZXZpSCsvNFkxLzMxMTVrODMraFJvNGR2eit2M2Jmbnp2MHk5eStjUGtDd0JBRHF3MXJnMTQ0ZEhuQlAvT3ZHTmJlOXo4cysrMUxhWW5IN2RtVzIvalhDVkZWYUpjdzgvTzNiWmRPY3NtbHFxdFZaZUs4NDQrRC9pK0wzL2J5eTkxTkp0Ny9mRWMwL0VDVmQrb2F2SG52ZGkrMU1pbTYyOWFjdWZyN2pzaW5INGpoK005Ny94b0phM0YvSDJRNmlxbDA4QjNISHk1SUV0ajk4Mi83MDRxSm10MTlzcXZuSFFxYkhLQ3F1MHZjL3AxNTBaVjl4NlpSeS85K2RhM2o3M3hYbHg3TVdmaWg4ZGVXNXN1Tm9HUTI1ZmZ1bmw0K3NIbmhyZitlMzM0cXpmblYzSXRuaVdWbHgyeFRqMFRZZkVvVHNjRXN1TUdmNzB3TXpaTStQbzg0K0pKNTk3c3F2bmVIN084MjF2Ky9ZaHA4Zk5EOXdTejgxK0xwWWF2VlFzdi9UeXNjNnIxbzZOVnQ4b3hvd2UwL2IzZm5mUDlWMjFBZXB1OEVYL3JnR0FZZXozK24zaXMzdCtadGdpY3RFTmw4VFoxNTh6NG1QTm1EVWpqajcvRS9Hakk4K04xVlpjZGNqdEF3TUQ4YkZkam9yWHJQV2FPUEhLTDhUMFdUUDZhbnNSWHJYQ3ErSjkyeDhZQjI2Ly83RGIvWXRNbnpValB2cWpvK09lYWQxL0pQSFVaeDVwZTl2WTVjYkdycHZ0MHRYajNmL0VBM0hQdE9JdmpJU3FjQW9BV2xoaG1SWGlhL3YvdnpqK1haOGJ0dmhmZnNzVjhiV3JUKzM0Y2FjK016V09QUGVvWVQrQVpwZE5kNDdMai81eGJMZmg2N3RxY3huV2ZkVTZjY1JPSCtxbytOLy94QU54OFBjK0VIZE4vV3RQei9YSXM0OTB2V3N3bkl0dXVDU3p4NEk2RWdCZ0NhOWRaN1A0OFVjdmlqMDIzMzNZKzExODQ0L2ppei83Y3RmYjlmYy9jWDhjY2U2SGh3MEI0OGVPajdNTyswNGN0OGV4STI2cGwrbk9oLy9TVVNIOTZXMC9pL2QvN3dQeHo2Y2Y2dXY1cnBoOFpWKy92OGpmSDU4U1YwNythU2FQQlhXMVdBRHdnVUNrYk16b01YSDByaCtOODQ4OEwxNjl5cnJEM3ZmOFAxNFlYL241MTNvK1YzLy9Fdy9FRWVkK09KNmMrVlRiKzR3YUdCV0h2dW1RdU9MZkxvc2RKdjVyVDg5VGhOT3ZPek9tUGpPMTVXM1RwajhXeDF4MFhKendreFBqaGJrdjlQMWNQN2orM0xqNzBiLzE5UmdQUFBtUE9PYkNUdzU3VVNFMDBaSTEzZzRBUk1TbWE3MG1MajdxZ3Zqd1RrY00rNWF5QlFzV3hCbS8vbmFjZXMzWCszN08rNTk0SUE3OS9nZmpIMDhPL1F5QXdkWjkxVHJ4blErY0VhZnMvNVZZWSt3YWZUOXYxbWJQbXgwblhmV2x4WDQyWjk2Y09QdjZjK0k5cCs4WC8vVzMzMlg2WElkKy80UHhyV3RQai9zZSszdkh2L2Y4bk9kajByMS9pT092K0h6c2QrWUI4WENid0FJcGNSRWdTVnRobVJYaVk3c2NGUWR0ZjhDSTd5V2ZPMzl1blBDVEw4VFZkMTZUMmZNLy9NelUrTUQzRDR0dnZ1L3JJMzVUM2U2Yjd4WTdiYkpqWEhqRHhYSE9wUFBpdWRuUFpkYU9mdDB3NWNhNDhyYXJZczh0M3hFL25YeFZuUFc3SDhSak14N0w1Ym5teko4YjUwdzZMODZaZEY2c3RPeEtzZDZxNjhVYVk4ZkhjbU9XaldYR0xCT2pCa2JGdkJmbnhjdzV6OGZUeno4ZDA1NmRGdE5tUEZhN2QxWkEzZ1FBa3JYblZ1K000L1k0dHVVVitVdWFQbXRHSEh2UmNUSDV3ZHN5YjhmMFdUUGlJei84V0p6MG5zL0hPN1o0KzdEM1hXYk1NdkdodHh3Vys3NStuL2pCOWVmRXBUZGZYc2dYNlhUaTFLdS9IdC8rOVhkeksveXRQRGY3dWJocjZsMXgxOVM3Q250T2FJb2hwd0JjQjBEVGJiUCsxdkdqSTgrTkwrOTdja2ZGLys1SC94WUhmZmZnWElyL0luUG56NDNQWHZhNU9PWHEwMkwraS9OSHZQKzQ1Y2JHY1hzY0c3LzgxQy9pWTdzY0ZTc3ZQeTYzdG5YcXVkblBGVnI4Z2M2MXF1MTJBRWpHeFBFVDRwamRQaDQ3YnZLV2puL244bHV1aUsvKzRwU1lPMzl1amkxN3hRVi91aWh1ZitpT09PV0FyOFphNDlZYzhmN2psaHNiSDluNXlEajBUWWZFbFpPdmlzdHV2anorL3ZpVUFsb0sxSjBBUU9QOXl4b1Q0NGdkUHhTN2I3NWJqQnJvN0xyWDUrZThFRi8rejYvRWY5Nys4NXhiTjlTZEQvOGxEdmoyUVhIaXUwK0lYVFo5YTBlL3MreVlaZVBBN2ZlUEE3ZmZQLzc4ejl2ajhsdXVpRi9kZFczTW1UY244L2FOWFhac1RCdy9JZlBITGR2WVpVZitMQU5va3BZQndNY0Mwd1Nici92YU9ITEh3Mk9uVFhhTWdZSE96MnpkL01BdGNmeFBUb3hIbjMwMHg5WU5iL3FzR2ZISml6OGQ3OWppN2ZIWlBUL1QxUmIvMXV0dEZWdXZ0MVg4KzU2ZmlkL2MvZHU0NXM1ZnhRMzMzOWpScVlWTzdMclpMbDEvNmg1UW5uYW45dTBBMENpalI0Mk9YVGZiSmQ2My9ZR3h6ZnBiZC9XN3MrZk5qbTlkZTNwY2ZPT1BLM1BGK05WM1hoTTMzbjlUZkc3dno4YmJOdHUxcTk5ZFlaa1ZZdSt0OTRxOXQ5NHJubjFoZWh6L2s4L0g5ZmRNeXFtbFFOMElBRFRHZTdmYkw0N2M2VU05dlZmKytuc214VmQvY1VvbDN4Lys5UE5QeDZjdStVeThaZU0zeC85K3gzR3gvcXJyZC8wWUF3TURjZHVEZjg2K2NVQnR0VDBoNnQwQTFNM0RUejhVcTYrMGVuZS84OHpVK01TRm40eVBYM2hzSll2L1lKUHUvWDNzYzhiK2NlbzEzNGlaczJkMjlidmYvOTNabGZyY0FLQVl3OVZ5bndSSVkveHB5bzF4NXErLzA5RjlaODZlR2FkZmQyYnNjL3ArdGZwSzJQa3Z6by96LzNoQjdQV3RkOGNGZjdxb280djhwajR6TlM2NThkSUNXZ2ZVaVZNQU5Nb1BKcDBiVzZ5N2VlejhtcDFhM2o1NzN1eTQ2SVpMNHR6Zi96Qm0xT0RyZHR0NTV2bG40cFNyVDR0eko1MFhIM3pMWWZIZTErL2I5a3VEVHIvdTI1bCs3djNNMlRPSC9RNkR1bHB0eFZWanhXVlhMTHNaVUpoaEE0QjNBMUEzQ3hZc2lNOWRjVUpjZk5RRnNkNHFyMzc1NTdQbXpvb3JicjB5enBsMGJxT0sxNU16bjNvNUNCeTh3L3RqMzllOVo3R3Y1djNySTNmSE5YLzVaYWJQZWUxZnI0c1Ryenc1MDhlc2doUGZmWHk4Wjl0M2w5ME15TXhJcC9MdEFOQTRNMmZQak9NdS9uUmM4T0VmeHZOelhvaUxiN3drZm56VFpiVmU4WS9reVpsUHhUZC85Ui94M2QrZUZYdHQ5YzQ0NkkwSHhzVHhFK0lidi9wV1pkN1JBRlRMaUFIQUxnQjFkTjlqZjQrRHp6bzBIbnpxbjRWOWlsOFZ6SjQzT3k2LzVZcTQvSllyWXJPMU40Mi9QbkozMlUwQ1N0REpoZngyQUdpc2JyNHV0b2tVZjJBNEFnQms2TEpiL24rTWJ2Rnh3dzg5L1ZBSnJlblA2ZGVkR1JmODZhSWhQNTgydlpsZitIUCtIeStLYSsvNjlaQ2ZQL1A4TXlXMEJ2TFg4WHY5blFZQWdPcnI5SE44ZkE0QUFDU280d0Rna3dFQm9OcTZxZFYyQUFBZ1FWMEZBTHNBQUZCTjNkWm9Pd0FBa0tDdUE0QmRBQUNvbGw1cXN4MEFBRWhRVHdIQUxnQUFWRU92TmRrT0FBQWtxT2NBWUJjQUFNclZUeTN1YXdkQUNBQ0FjdlJiZzUwQ0FJQUU5UjBBN0FJQVFMR3lxTDEyQUFBZ1Faa0VBTHNBQUZDTXJHcHVaanNBUWdBQTVDdkxXdXNVQUFBa0tOTUFZQmNBQVBLUmRZM05mQWRBQ0FDQWJPVlJXM001QlNBRUFFQTI4cXFwcmdFQWdBVGxGZ0RzQWdCQWYvS3NwYm51QUFnQkFOQ2J2R3RvN3FjQWhBQUE2RTRSdGRNMUFBQ1FvRUlDZ0YwQUFPaE1VVFd6c0IwQUlRQUFobGRrclN6MEZJQVFBQUN0RlYwakM3OEdRQWdBZ01XVlVSdEx1UWhRQ0FDQWhjcXFpYVc5QzBBSUFDQjFaZGJDVXQ4R0tBUUFrS3F5YTJEcG53TlE5Z0VBZ0tKVm9mYVZIZ0FpcW5FZ0FLQUlWYWw1bFFnQUVkVTVJQUNRbHlyVnVzb0VnSWhxSFJnQXlGTFZhbHlsQWtCRTlRNFFBUFNyaXJXdGNnRWdvcG9IQ2dCNlVkV2FWc2tBRUZIZEF3WUFuYXB5TGF0c0FJaW85b0VEZ09GVXZZWlZPZ0JFVlA4QUFzQ1M2bEM3S3QvQXdiWThmdHNGWmJjQkFOcXBRK0ZmcFBJN0FJUFY2Y0FDa0phNjFhaGFCWUNJK2gxZ0FKcXZqcldwZGcwZXpDa0JBTXBVeDhLL1NPMTJBQWFyODRFSG9ON3FYb05xSFFBaTZ2OENBRkEvVGFnOXRmOERCbk5LQUlBOE5hSHdMMUw3SFlEQm12VENBRkF0VGFzeGpmcGpCck1iQUVBV21sYjRGMm5rSHpXWUlBQkFMNXBhK0JkcDFDbUFWcHIrQWdLUXZSUnFSK1Avd01Ic0JnQXduQlFLL3lMSi9LR0RDUUlBREpaUzRWOGt1VDk0TUVFQUlHMHBGdjVGa3YzREJ4TUVBTktTY3VGZkpQa0RNSmdnQU5Cc0N2OHJISWcyaEFHQVpsRDBXM05RUmlBSUFOU1R3ajg4QjZjTHdnQkF0U242blhPZ2VpUU1BRlNEb3Q4YkJ5MER3Z0JBc1JUOS9qbUFPUkFJQUxLbDRHZlBBUzJBUUFEUUhRVS9mdzV3U1lRQ2dJVVUrM0k0NkJVbElBQk5vY0JYMDM4RHFianh3SkVCK01jQUFBQUFTVVZPUks1Q1lJST0iLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2UvcG5nIiwicHVycG9zZSI6ImFueSBtYXNrYWJsZSJ9LHsic3JjIjoiZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFNQUFBQURBQ0FZQUFBQlMzR3dIQUFBTkQwbEVRVlI0bk8zZGUzQlUxUjBIOEc4MjJUeUppTWdRZEJ4TUVSQkxFUUVmRlVjQkMvaEVaUnhiV3FUU1VWU2Nxb2kyRmtXeFRGdGFwYVZvVWJBTXRWQ3dhZ1VmQ0JLTGlDaStDQ0VxTk5vQVFWUWVTUW9rQlBMYTdSOUxOcnZKM2QzNzNIdnYrWDAvTTQ0SmV4L25udnY3bm5QdjNWM0lnTWNNbWprazdIWWJ5RG5sczBzejNHNURMRmNidzJJbndOMVFwSDNITEhwS0p0MWhTTnZPV1Boa1JMcUM0UGhPV1Boa2hkTkJjR3pqTEh5eWsxTkJzSDJqTEh4eWt0MUJDTmk1TVJZL09jM3VHck1sVFN4OGNvTWRzNEhsR1lERlQyNnhvL1lzQllERlQyNnpXb09tQThEaUo2K3dVb3VtQXNEaUo2OHhXNU9HQThEaUo2OHlVNXVHQXNEaUo2OHpXcU82QThEaUo3OHdVcXU2QXNEaUo3L1JXN01wQThEaUo3L1NVN3UyZmhTQ3lHK1NCb0NqUC9sZHFocE8rRmtLRnIvOVhwNytndTVseDgrOXljR1d5SlBvYzBOWjZXNklKRVlLUHRXNkRJUXpORlBCMGQ4OEswV3ZGOE5nanRZc3dCbkFKdWtvL0k3N1loQ3M2NVFJanY3R3BMUHdFMkVROU9zNEMvQXhxQVZlS0g3QU8rM3dvN2cwY1BUWHg4c0Z4OWtndGRoWmdET0FRVjR1ZnNENzdmT2FhQUE0K3FmbWwrTHlTenZkRWx2cmZBcWtneDhMaWsrSzlPRWxVQXArTFA1WWZtKy8wd0lBTDM4U1VhVjRWRGtPTzdYVlBHZUFCRlFyR3RXT3h5NE1BSW5HQUdoUWRiUlU5YmlzWUFBNlVMMUlWRDgrb3pKNEE5eE9Vbkh3OFdnRVo0QVRKQlUvSU85NEUyRUFTRFFHQUhKSFE2bkhIWXNCSU5IRUIwRDZLQ2o5K0VVSFFQckpieU81SDBRSGdFaHNBQ1NQZWxxazlvZllBQkFCREFBSkp6SUFVcWY3VkNUMmk4Z0FFTFVSRndDSm81d1IwdnBIWEFDSVlqRUFKSnFvQUVpYjNzMlMxRStpQWtEVUVRTkFvakVBSkpxWUFFaTZycldEbFA0U0V3QWlMU0lDc08zWFc5eHVnaTlKNkRjUkFTQktSUGtBU0JqRm5LUjYveWtkQU5WUFhycW8zSS9LQmlEMnBGVWVyblN4SmY0VjIyK3Foa0RaQUJEcG9XUUFWQjJ0M0taaXZ5b1pBQ0s5bEF1QWlxT1VsNmpXdjhvRmdNZ0lwUUtnMnVqa1ZTcjFzMUlCSURKS21RQ29OQ3I1Z1NyOXJVd0FpTXhnQUVnMEpRS2d5blRzTnlyMHV4SUJJREtMQVNEUmZCOEFGYVpoUC9ONy8vcytBSHIwNmRySDdTYjRrb1IrRXhFQW9rUVlBQktOQVNEUkdBQVN6ZGNCOFBzVENGWDQrVHo0T2dCR1NIaWlZU2NwL1NVbUFFUmFHQUFTalFFZzBVUUZRTXAxclZXUytrbFVBSWc2WWdCSU5IRUJrRFM5bXlHdGY4UUZnQ2lXeUFCSUcrWDBrdGd2SWdOQTFJWUJJTkY4SFlCekh4bHFlbDJKMDMweVZ2ckR5bmx3bTY4RFFHU1Y2QUJ3Rm9pUTNBK2lBd0RJUHZrQWoxOThBRWcyQmdCeVIwR3B4eDNMOXdIdzh4TUlGZmk5LzMwZkFMdElHdzJsSFc4aURFQU1LVVVoNVRqMVVDSUFkazdEcWhlSG5jZm45OHNmUUpFQTJFM1ZFS2g2WEZZd0FDU2FNZ0d3ZXpwV2JiUzArM2hVdVB3QkZBcUFFMVFKZ1NySDRRU2xBdURFcU9UMzRuR2kvYXFNL2dDUTVYWUQvS0N0aUNvUFY3cmNFdjM4SHR4MFVXb0dBSndkbmZ4U1ZFNjJVNlhSSDFBd0FFN3plZ2k4M2o2dlVUSUFUbzlTZmJyMjhWeWhwYU5OcW8zK2dLSUJTQmV2aE1BcjdmQWpaUU9RcnRIS3pka2duZnRXY2ZRSEZBNEFrTjZUbHM1aVRIZm9WQzErQU1nWU5ITkkyTzFHT00ydGY4TEh6c2VtYnMweUtoYy93UGNCSExWeTZuVzJiZXYrZjN4bTI3YW9uZEtYUUcxVUg4V2NJcUhmUkFRQWtIRXk3U1NsdjhRRUFKQnpVcTJTMUUraUFnRElPcmxtU09zZmNRRUE1SjFrdlNUMmk4Z0FBREpQZGpKUyswTnNBQUM1SjcwanlmMGdPZ0NBN0pNUDhQakZCd0NRV3dSU2p6c1czd2srb2EwWTNQcllSRHF4OE50eEJ1aEE5ZUpRL2ZpTVlnQTBxRm9rcWg2WEZid0VTa0NsU3lJV2ZtSU1RQXArRGdJTFB6VUdRQ2MvQllHRnJ4OERZSkNYZzhEQ040NEJNQ20yMk53TUE0dmVHZ2JBQnVrT0E0dmVQaUsrRSt5V215c2JiZHZXMGo0NXRtMkwydkY5QUJLTkFTRFJlQStRUU0rVGV1TFV3dTZXdGxFVWJvcjcvVWoxdDJnNFVxdTViTUhKcCtMMGZrTVNibXQwVWRCU1d3Q2diTTgySEt3N2FIazdLbUVBRXBqNC9SOWowdkNKdG03ejdhVy94NWExU3pWZkt5citMc2JkODhlRTY0NnpZZi9UVmt6SCtoMGJiTmlTT2hnQUQybzRVZ3VFNDU5TkhNdk1NTDI5N2wxT3Nkb2taVEVBS1d6L1pnY21MdnFwNW1zWG4zVVJucG80SHdCdzJaeFJxRHRlSC9mNnhKMlJwMEIzUExrZStWMzFYMDQ5TyswS05COXZpUHN6czArQmNyS3k4ZEVqbTAydEt3RURvRU5ycUZYenowTXhvM1JyS05ScHVWQ3I5bnJrSFF4QUNvR01BUEt6OHpWZnk4bktqdjZjbDUzWEtRREIzTXpJRHhubUwxK3UvZmxjOUx0Z05PNHpzTTRQbmhpTG1ucnRtMjJLeHdDa2NIYXYvdGo4OExzcGx5dTVmNDBqKzg4SUJDTC9HVm5IME5LeU1RQXBoRUloTkRRMWFMNldHY2hFWG5ZZUFPQm80MUdFTzl5NEJrT1IvK2ZrRlppZUJUYTlPQjliMWk3Rm02ZnJmd3g2Nk5oaFUvdVNpQUZJNFQvN0tqRGhHZTNIb2NQN1hvd0ZOejhKQUJnNzkyclVIYStMZTczdG94QlRGN3hqNkNZNFZ1MDN1d0Rzd3RZV2ZoVENDWHdubUVUakRKQkNRVTQraGhWcmYvcXlYOCsrMFovUDZ6MjQwNlhTR2RuTkFJQkFsdkYzY2JQenVtRGMzWE9qdjErY2IyeXNPbEIzRUkrdWZNendmcVZoQUZMbzNiMDNGazllbEhLNUozOHl6OWI5Wm1ZRmNlYWc0ZEhmenpTNC9sZTFlMjF0ajZvWWdBUmF3NjBJaFVMSkY4cUlQQ1lGb0xsc3g5dmVjRGpGOW1LME5CN0RCNnZhZzdlclYxZE11UENIQUlCWHRyNkdBMGNPQUFCdUhEWWUzUXE2WVd0VkdUN1ozZjVkaE1POEVkYUZBVWhnM3JyNW1MZHVmdEpsWW0rQ0w1MHpLdUZOc0JuTlRjZXg2Y1gyL1pkZE5qUWFnTVVibDZDcXBnb0FNR3JBQ0hRcjZJWlBkbS9CVS85ZVlIcC9VdkVtMkNmNkYvVURBSVRDSWV3N3NzL2wxcWlETTBDTS9rWDlNT3Y2UjNRdjN5V25JUHJ6NHA4dFJHdUh5NkR1alltL2JMZHU4U3pzMzdWZDk3NHU2bk1oQUdCMzlXNDBOdHYzVFRQcHNzcG5sL0pya1NmazUrVGpuTk1HbUZxM2YxRi9ROHRuNXhha1h1aUV3dTVGR0hIMlpRQ0E5NzdVOThHMnhaTVg0WjB2TnVLMXN0V0cyaVZKK2V6U0RNNEFNZmJXZm8zSDE4eE51ZHlZZ2FOeDdobURORjliWGI0RzI3OU9QYktYNU83SC9waFBlRjdhSzRnYlR2ejhmSEVPR3BvaW55dktEZWJpNlVtUEk1Z1pSRGdjeHNyU1YxSnV1MGRoRHd3ckhvcGh4VU4xQjBZcUJpREd3YnFEV0xaNWVkSmw3aGc1SlZyOEZmc3FvaVAvUnpzL3hnWGZPUitYRHhpSk56OWRoM2NxTmxwdVQ3K2VmVEY3L0dNNHUxZGtIOHMyTDBmbGdmaC9mTHNsMUFJQUtPcmFFd1U1QlRncHR4QlRSdHdHQUtpcHI4WGUvL0Z4YURLOENkYXBJS2NBdjd2eE43aHo1TzBBZ0ZmTFhzZjhrcjlFWDMvd3BSbjRlTmNueUEzbVl0NkV1Wmd5NGxaa0JqSk43Kysrc2ZmaW4xT1hSNHQvWmVrcS9HbmRuenN0OSsyaHlBM3h0WU92d2ZzUGJjVGE2YXN4ZnVqMUFJQ1N6OS9xOU1VYWlzY0E2SEJlNzhGNDZhN25jZFdnS3dBQWI1U3Z4YU9ySGtNWTdjWFYxTktNZTVaUFE5bWViUWdFQXJocjFKMVlOdVU1OU8xNWxxbDlmclR6WXdReUFxZzlXb3NaTHoyTVdhdG1hMzR2WWNtbTUzQ280VkRjbjRYQ0lYeFErU0dlZm51aHFYMUxrZ1ZFYmdaNEk5eFo5eTZuNEs3THArS0dJZGNoa0JGQU9CekdNeHNXWWVHR1p6dDk4aE1BampZMjRMYS8zWUdaNHg3Q3VNSFg0SnpUQnVDRk8xZmdqVS9YWU9HR3YySlB6UjdkKzk3MDVYdTQ3L2tIOFA1L04rTlkwN0dFeTVYdDJZYVJmeGlOWGwxN0lUODdEODJ0emRoLzVFQjBuZGp2TEZDNzh0bWxHUUR2QVRRVjVoYmlSeGZlaE1tWDNJS0NuTWlYWWVxUDEyUG15bGxZditQdHBPczJ0VFJoNXN1UG91TGJDdHc3NW00RU00TzQ1dHlyY2RYM3JrVEo5cmV3cXZSVmZMRHp3NlR2TWhmM0tFWmo4M0ZVVlZmaDlKTlAwOTN1Y0RpTXJFQlczRHJCVE90L200VEtHSUFZUFFwNzRKWkxKbUg4ME92anZnVzJmc2NHL1BiMU9ZYitTcEZsbTVkajA1ZnY0ZUZyWitEODRtRUlCQUlZTzNBTXhnNGNnK3E2YWt4ZWZDdjIxSDZsdWU3eTIvOXUrVmhJbitnOVFOdVVJRmtvM0lxeEEwZEhpMzkzZFJXbXJiZ2YwMVpNTi9YMzZleXVyc0t0UzI3SGpIL05qTHY4K2FwMmI4TGlKK2ZGMWpwbmdCZzE5YlY0NElVSDhhdXJmNGtsN3o2SE56OWJoNUNCRDdBbHNucmJHMWhUdmhhWG56TUt0d3lmcFBrMEo5Ym9KNjVNZXQxdlJIWldFT3QvVVdMTHRsUVVGd0RlREFOYnE4cHcwNElKdXBZOTJuZ1VGZnUrQUJDWlBaSUpoVU1vK2Z5dHlLTkpEVFgxdFhqM2kwMEFnTU1OaDlEWTBxUzVuRkZabVZuUjdWYlgxOWl5VFQvcmVLWFQ2YkpIZWdCSWJSMEQwT2w5QU40TGtLcTBhcHR2aEpGb21nSGdMRUNxU1ZUVG5BRkl0SVFCNEN4QXFraFd5MGxuQUlhQS9DNVZEZk1TaUVSTEdRRE9BdVJYZW1wWDF3ekFFSkRmNksxWjNaZEFEQUg1aFpGYU5YUVB3QkNRMXhtdFVjTTN3UXdCZVpXWjJqVDFGSWdoSUs4eFc1T21INE15Qk9RVlZtclIwdnNBREFHNXpXb05XbjRqakNFZ3Q5aFJlN1lXTDc5TVErbGc1NkJyNjBjaE9CdVEwK3l1TWNjS2xyTUIyY21wd2RYeEVadEJJQ3VjdnFwSTJ5VUxnMEJHcE90eU91M1g3QXdDSlpQdSswaFhiMW9aQmdMY2ZYaml1YWMyRElYYXZQYWs4UC84ZHdwNFZQUjlFd0FBQUFCSlJVNUVya0pnZ2c9PSIsInNpemVzIjoiMTkyeDE5MiIsInR5cGUiOiJpbWFnZS9wbmcifV19'>
+<meta name="theme-color" content="#2e7d32">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAND0lEQVR4nO3de3BU1R0H8G822TyJiMgQdBxMERBLEQEfFUcBC/hEZRxbWqTSUVScqoi2FkWxTFtapaVoUbAMtVCwagUfCBKLiCi+CCEqNNoAQVQeSQokBPLa7R9LNrvJ3d373Hvv+X0/M44Jex/nnvv7nnPv3V3IgMcMmjkk7HYbyDnls0sz3G5DLFcbw2InwN1QpH3HLHpKJt1hSNvOWPhkRLqC4PhOWPhkhdNBcGzjLHyyk1NBsH2jLHxykt1BCNi5MRY/Oc3uGrMlTSx8coMds4HlGYDFT26xo/YsBYDFT26zWoOmA8DiJ6+wUoumAsDiJ68xW5OGA8DiJ68yU5uGAsDiJ68zWqO6A8DiJ78wUqu6AsDiJ7/RW7MpA8DiJ7/SU7u2fhSCyG+SBoCjP/ldqhpO+FkKFr/9Xp7+gu5lx8+9ycGWyJPoc0NZ6W6IJEYKPtW6DIQzNFPB0d88K0WvF8NgjtYswBnAJuko/I77YhCs65QIjv7GpLPwE2EQ9Os4C/AxqAVeKH7AO+3wo7g0cPTXx8sFx9kgtdhZgDOAQV4ufsD77fOaaAA4+qfml+LySzvdElvrfAqkgx8Lik+K9OElUAp+LP5Yfm+/0wIAL38SUaV4VDkOO7XVPGeABFQrGtWOxy4MAInGAGhQdbRU9bisYAA6UL1IVD8+ozJ4A9xOUnHw8WgEZ4ATJBU/IO94E2EASDQGAHJHQ6nHHYsBINHEB0D6KCj9+EUHQPrJbyO5H0QHgEhsACSPelqk9ofYABABDAAJJzIAUqf7VCT2i8gAELURFwCJo5wR0vpHXACIYjEAJJqoAEib3s2S1E+iAkDUEQNAojEAJJqYAEi6rrWDlP4SEwAiLSICsO3XW9xugi9J6DcRASBKRPkASBjFnKR6/ykdANVPXrqo3I/KBiD2pFUernSxJf4V22+qhkDZABDpoWQAVB2t3KZivyoZACK9lAuAiqOUl6jWv8oFgMgIpQKg2ujkVSr1s1IBIDJKmQCoNCr5gSr9rUwAiMxgAEg0JQKgynTsNyr0uxIBIDKLASDRfB8AFaZhP/N7//s+AHr06drH7Sb4koR+ExEAokQYABKNASDRGAASzdcB8PsTCFX4+Tz4OgBGSHiiYScp/SUmAERaGAASjQEg0UQFQMp1rVWS+klUAIg6YgBINHEBkDS9myGtf8QFgCiWyABIG+X0ktgvIgNA1IYBINF8HYBzHxlqel2J030yVvrDynlwm68DQGSV6ABwFoiQ3A+iAwDIPvkAj198AEg2BgByR0Gpxx3L9wHw8xMIFfi9/30fALtIGw2lHW8iDEAMKUUh5Tj1UCIAdk7DqheHncfn98sfQJEA2E3VEKh6XFYwACSaMgGwezpWbbS0+3hUuPwBFAqAE1QJgSrH4QSlAuDEqOT34nGi/aqM/gCQ5XYD/KCtiCoPV7rcEv38Htx0UWoGAJwdnfxSVE62U6XRH1AwAE7zegi83j6vUTIATo9Sfbr28VyhpaNNqo3+gKIBSBevhMAr7fAjZQOQrtHKzdkgnftWcfQHFA4AkN6Tls5iTHfoVC1+AMgYNHNI2O1GOM2tf8LHzsembs0yKhc/wPcBHLVy6nW2bev+f3xm27aondKXQG1UH8WcIqHfRAQAkHEy7SSlv8QEAJBzUq2S1E+iAgDIOrlmSOsfcQEA5J1kvST2i8gAADJPdjJS+0NsAAC5J70jyf0gOgCA7JMP8PjFBwCQWwRSjzsW3wk+oa0Y3PrYRDqx8NtxBuhA9eJQ/fiMYgA0qFokqh6XFbwESkClSyIWfmIMQAp+DgILPzUGQCc/BYGFrx8DYJCXg8DCN44BMCm22NwMA4veGgbABukOA4vePiK+E+yWmysbbdvW0j45tm2L2vF9ABKNASDReA+QQM+TeuLUwu6WtlEUbor7/Uj1t2g4Uqu5bMHJp+L0fkMSbmt0UdBSWwCgbM82HKw7aHk7KmEAEpj4/R9j0vCJtm7z7aW/x5a1SzVfKyr+Lsbd88eE646zYf/TVkzH+h0bbNiSOhgAD2o4UguE459NHMvMML297l1OsdokZTEAKWz/ZgcmLvqp5msXn3URnpo4HwBw2ZxRqDteH/f6xJ2Rp0B3PLke+V31X049O+0KNB9viPszs0+BcrKy8dEjm02tKwEDoENrqFXzz0Mxo3RrKNRpuVCr9nrkHQxACoGMAPKz8zVfy8nKjv6cl53XKQDB3MzIDxnmL1+u/flc9LtgNO4zsM4PnhiLmnrtm22KxwCkcHav/tj88Lsplyu5f40j+88IBCL/GVnH0NKyMQAphEIhNDQ1aL6WGchEXnYeAOBo41GEO9y4BkOR/+fkFZieBTa9OB9b1i7Fm6frfwx66NhhU/uSiAFI4T/7KjDhGe3HocP7XowFNz8JABg792rUHa+Le73toxBTF7xj6CY4Vu03uwDswtYWfhTCCXwnmETjDJBCQU4+hhVrf/qyX8++0Z/P6z2406XSGdnNAIBAlvF3cbPzumDc3XOjv1+cb2ysOlB3EI+ufMzwfqVhAFLo3b03Fk9elHK5J38yz9b9ZmYFceag4dHfzzS4/le1e21tj6oYgARaw60IhULJF8qIPCYFoLlsx9vecDjF9mK0NB7DB6vag7erV1dMuPCHAIBXtr6GA0cOAABuHDYe3Qq6YWtVGT7Z3f5dhMO8EdaFAUhg3rr5mLduftJlYm+CL50zKuFNsBnNTcex6cX2/ZddNjQagMUbl6CqpgoAMGrACHQr6IZPdm/BU/9eYHp/UvEm2Cf6F/UDAITCIew7ss/l1qiDM0CM/kX9MOv6R3Qv3yWnIPrz4p8tRGuHy6DujYm/bLdu8Szs37Vd974u6nMhAGB39W40Ntv3TTPpsspnl/JrkSfk5+TjnNMGmFq3f1F/Q8tn5xakXuiEwu5FGHH2ZQCA977U98G2xZMX4Z0vNuK1stWG2iVJ+ezSDM4AMfbWfo3H18xNudyYgaNx7hmDNF9bXb4G279OPbKX5O7H/phPeF7aK4gbTvz8fHEOGpoinyvKDebi6UmPI5gZRDgcxsrSV1Juu0dhDwwrHophxUN1B0YqBiDGwbqDWLZ5edJl7hg5JVr8FfsqoiP/Rzs/xgXfOR+XDxiJNz9dh3cqNlpuT7+efTF7/GM4u1dkH8s2L0flgfh/fLsl1AIAKOraEwU5BTgptxBTRtwGAKipr8Xe//FxaDK8CdapIKcAv7vxN7hz5O0AgFfLXsf8kr9EX3/wpRn4eNcnyA3mYt6EuZgy4lZkBjJN7+++sffin1OXR4t/Zekq/Gndnzst9+2hyA3xtYOvwfsPbcTa6asxfuj1AICSz9/q9MUaiscA6HBe78F46a7ncdWgKwAAb5SvxaOrHkMY7cXV1NKMe5ZPQ9mebQgEArhr1J1YNuU59O15lql9frTzYwQyAqg9WosZLz2MWatma34vYcmm53Co4VDcn4XCIXxQ+SGefnuhqX1LkgVEbgZ4I9xZ9y6n4K7Lp+KGIdchkBFAOBzGMxsWYeGGZzt98hMAjjY24La/3YGZ4x7CuMHX4JzTBuCFO1fgjU/XYOGGv2JPzR7d+9705Xu47/kH8P5/N+NY07GEy5Xt2YaRfxiNXl17IT87D82tzdh/5EB0ndjvLFC78tmlGQDvATQV5hbiRxfehMmX3IKCnMiXYeqP12PmyllYv+PtpOs2tTRh5suPouLbCtw75m4EM4O45tyrcdX3rkTJ9rewqvRVfLDzw6TvMhf3KEZj83FUVVfh9JNP093ucDiMrEBW3DrBTOt/m4TKGIAYPQp74JZLJmH80OvjvgW2fscG/Pb1OYb+SpFlm5dj05fv4eFrZ+D84mEIBAIYO3AMxg4cg+q6akxefCv21H6lue7y2/9u+VhIn+g9QNuUIFko3IqxA0dHi393dRWmrbgf01ZMN/X36eyursKtS27HjH/NjLv8+ap2b8LiJ+fF1jpngBg19bV44IUH8aurf4kl7z6HNz9bh5CBD7AlsnrbG1hTvhaXnzMKtwyfpPk0J9boJ65Met1vRHZWEOt/UWLLtlQUFwDeDANbq8pw04IJupY92ngUFfu+ABCZPZIJhUMo+fytyKNJDTX1tXj3i00AgMMNh9DY0qS5nFFZmVnR7VbX19iyTT/reKXT6bJHegBIbR0D0Ol9AN4LkKq0aptvhJFomgHgLECqSVTTnAFItIQB4CxAqkhWy0lnAIaA/C5VDfMSiERLGQDOAuRXempX1wzAEJDf6K1Z3ZdADAH5hZFaNXQPwBCQ1xmtUcM3wQwBeZWZ2jT1FIghIK8xW5OmH4MyBOQVVmrR0vsADAG5zWoNWn4jjCEgt9hRe7YWL79MQ+lg56Br60chOBuQ0+yuMccKlrMB2cmpwdXxEZtBICucvqpI2yULg0BGpOtyOu3X7AwCJZPu+0hXb1oZBgLcfXjiuac2DIXavPak8P/8dwp4VPR9EwAAAABJRU5ErkJggg==">
+<meta name="theme-color" content="#2e7d32">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2e7d32">
+<style>
+body{padding-top:env(safe-area-inset-top)}
+.bottom{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+#wxTip{position:fixed;left:0;right:0;top:0;z-index:999;background:#c62828;color:#fff;font-size:12px;padding:7px 10px;display:none}
+</style></head>
+<body>
+<div id="wxTip">在微信内可直接浏览；如需装到桌面，点右上角「···」→ 在浏览器打开</div>
+<header>
+  <h1>🌳 全国果园全能管理系统</h1>
+  <div class="sub">101个品种｜哒螨灵｜药肥档案｜配药换算｜混配禁忌｜台账｜离线使用</div>
+</header>
+
+<div class="wrap">
+<div id="page-home">
+  <div class="card">
+    <h2>🏡 我的果园</h2>
+    <label>果园名称</label><input id="fName">
+    <label>所在地区</label><select id="fRegion"></select>
+    <label>主栽品种</label><input id="fMain">
+    <label>负责人</label><input id="fOwner">
+    <button onclick="saveFarm()">保存</button>
+  </div>
+  <div class="card">
+    <h2>功能</h2>
+    <div class="grid">
+      <div class="feat" onclick="go('planAll')"><div class="ico">📆</div><b>全年管理计划</b></div>
+      <div class="feat" onclick="go('region')"><div class="ico">🗺️</div><b>地区品种</b></div>
+      <div class="feat" onclick="go('fruit')"><div class="ico">🍑</div><b>水果品种库</b></div>
+      <div class="feat" onclick="go('pesticide')"><div class="ico">🧴</div><b>农药库</b></div>
+      <div class="feat" onclick="go('fertilizer')"><div class="ico">💧</div><b>化肥库</b></div>
+      <div class="feat" onclick="go('calc')"><div class="ico">🧮</div><b>配药换算</b></div>
+      <div class="feat" onclick="go('mix')"><div class="ico">⚗️</div><b>混配禁忌</b></div>
+      <div class="feat" onclick="go('pest')"><div class="ico">🐛</div><b>病虫害</b></div>
+      <div class="feat" onclick="go('bag')"><div class="ico">🛍️</div><b>套袋</b></div>
+      <div class="feat" onclick="go('plan')"><div class="ico">📅</div><b>农事提醒</b></div>
+      <div class="feat" onclick="go('tips')"><div class="ico">💡</div><b>药肥实用技巧</b></div>
+<div class="feat" onclick="go('ledger')"><div class="ico">📒</div><b>药肥台账</b></div>
+      <div class="feat" onclick="go('check')"><div class="ico">🔍</div><b>证号核验</b></div>
+      <div class="feat" onclick="go('mycert')"><div class="ico">✅</div><b>我的核验药肥</b></div>
+      <div class="feat" onclick="go('custom')"><div class="ico">➕</div><b>自定义</b></div>
+      <div class="feat" onclick="backupData()"><div class="ico">💾</div><b>备份数据</b></div>
+    </div>
+  </div>
+</div>
+
+
+<div id="page-planAll" class="hidden"><div class="card">
+  <h2>📆 全年管理计划</h2>
+  <div class="regionbox" id="paZone"></div>
+  <label>选择地区（自动匹配大区物候）</label>
+  <select id="paProvince" onchange="setPlanProvince(this.value)"></select>
+  <div class="tabs" style="margin-top:10px">
+    <button class="tab on" data-pl="peach" onclick="setPlanType('peach',this)">🍑 桃</button>
+    <button class="tab" data-pl="apple" onclick="setPlanType('apple',this)">🍎 苹果</button>
+    <button class="tab" data-pl="huajiao" onclick="setPlanType('huajiao',this)">🌶️ 花椒</button>
+    <button class="tab" data-pl="grape" onclick="setPlanType('grape',this)">🍇 葡萄</button>
+    <button class="tab" data-pl="pear" onclick="setPlanType('pear',this)">🍐 梨</button>
+    <button class="tab" data-pl="apricot" onclick="setPlanType('apricot',this)">🧡 李杏</button>
+    <button class="tab" data-pl="citrus" onclick="setPlanType('citrus',this)">🍊 柑橘</button>
+    <button class="tab" data-pl="kiwi" onclick="setPlanType('kiwi',this)">🥝 猕猴桃</button>
+  </div>
+  <input id="planSearch" placeholder="搜索：修剪、施肥、基肥、套袋、红蜘蛛、清园、膨果" oninput="renderPlanAll()">
+  <div id="planCount" class="meta" style="margin:6px 0"></div>
+  <div id="planAllBox"></div>
+  <div class="warn">全年计划只给阶段和方向。南北物候相差大，萌芽、花期、套袋、采收一律按当地实际调整；所有农药必须核对登记作物、含量、稀释倍数、安全间隔与禁限用要求，3911 等高毒药严禁用于瓜果。</div>
+</div></div>
+<div id="page-region" class="hidden"><div class="card">
+  <h2>自选地区主流品种</h2>
+  <select id="regionSel" onchange="renderRegion()"></select>
+  <div class="regionbox" id="regionZone"></div>
+  <div id="regionBox"></div>
+</div></div>
+
+<div id="page-fruit" class="hidden"><div class="card">
+  <h2>🍑 水果品种库</h2>
+  <input id="fruitSearch" placeholder="中桃 / 北京 / 众成 / 烟富 / 响富" oninput="renderFruit()">
+  <div class="warn">成熟期为参考，随海拔、气候浮动；网络炒作品种尤其要核来源。</div>
+  <div id="fruitList"></div>
+</div></div>
+
+<div id="page-tips" class="hidden"><div class="card">
+<h2>💡 药肥实用技巧</h2>
+<div class="tabs" id="tipTabs"></div>
+<input id="tipSearch" placeholder="搜索：药害、烧根、补钙、二次稀释、雨后补喷" oninput="renderTips()">
+<div id="tipStat" style="font-size:12px;color:#555;margin:6px 0"></div>
+<div id="tipList"></div>
+<h2>⚗️ 混配红黑榜</h2>
+<div id="mixTabBox"></div>
+<h2>🗓️ 全年药肥节奏</h2>
+<div id="seasonBox"></div>
+<div class="warn">技巧为通用经验，具体以产品标签和当地农技部门指导为准；混配前先小杯试配。</div>
+</div></div>
+<div id="page-pesticide" class="hidden"><div class="card">
+<h2>🧴 农药成分用途详库</h2>
+<div class="tabs">
+<button class="tab on" data-pt="all" onclick="setPestType('all',this)">全部</button>
+<button class="tab" data-pt="chong" onclick="setPestType('chong',this)">杀虫</button>
+<button class="tab" data-pt="man" onclick="setPestType('man',this)">杀螨</button>
+<button class="tab" data-pt="jun" onclick="setPestType('jun',this)">杀菌</button>
+<button class="tab" data-pt="cao" onclick="setPestType('cao',this)">除草</button>
+<button class="tab" data-pt="tiao" onclick="setPestType('tiao',this)">调节</button>
+<button class="tab" data-pt="jin" onclick="setPestType('jin',this)">红线</button>
+</div>
+<input id="pesticideSearch" placeholder="搜索成分、剂型、防治对象、病害、虫害" oninput="renderPesticide()">
+<div class="cnt" id="pesticideCnt"></div>
+<div class="warn" id="iracTip">🔄 <b>抗性轮换提示：</b>药卡上的蓝色/绿色标签是作用机理分组（参考 IRAC/FRAC）。同一季里同组药剂<b>连续使用不超过 2 次</b>，不同含量、不同商品名的同机理产品<b>不能</b>互相当轮换，要换就换到另一个组；代森锰锌、铜制剂、石硫合剂这类多作用点保护药抗性风险低，适合做轮换“底盘”。</div><div id="pesticideList"></div>
+<div class="danger">详细不等于统一处方。每条都给了成分/剂型、防治对象、作用机理、适用阶段、参考倍数、施用要点和安全间隔；实际使用请以实物标签的登记作物、含量、倍数和安全间隔为准，禁限用药严禁违规用于瓜果。点「记入台账」可直接写入药肥使用记录。</div>
+</div></div>
+
+<div id="page-fertilizer" class="hidden"><div class="card">
+  <h2>💧 化肥库</h2>
+  <div class="tabs">
+    <button class="tab on" data-ft="all" onclick="setFerType('all',this)">全部</button>
+    <button class="tab" data-ft="dl" onclick="setFerType('dl',this)">大量</button>
+    <button class="tab" data-ft="zl" onclick="setFerType('zl',this)">中微</button>
+    <button class="tab" data-ft="yh" onclick="setFerType('yh',this)">有机</button>
+    <button class="tab" data-ft="shui" onclick="setFerType('shui',this)">水溶</button>
+    <button class="tab" data-ft="tiao" onclick="setFerType('tiao',this)">调理</button>
+    <button class="tab" data-ft="zhuji" onclick="setFerType('zhuji',this)">助剂</button>
+  </div>
+  <div id="fertStat"></div>
+  <input id="fertSearch" placeholder="搜索养分、用途、时期，如：补钙、膨果、基肥、酸化" oninput="renderFert()">
+  <div id="fertList"></div>
+</div></div>
+
+<div id="page-calc" class="hidden"><div class="card">
+  <h2>🧮 配药换算（1斤=500g）</h2>
+  <label>每桶水量（斤）</label><input id="calcJin" value="30" type="number">
+  <label>稀释倍数</label><input id="calcTimes" placeholder="如 1500" type="number">
+  <label>桶数</label><input id="calcBuckets" value="1" type="number">
+  <button onclick="calcDose()">计算制剂用量</button>
+  <div id="calcResult" class="result">输入倍数后计算</div>
+  <div class="warn">液体默认按 1g≈1ml 粗算；以标签推荐为准，先二次稀释、现配现用。</div>
+</div></div>
+
+<div id="page-mix" class="hidden"><div class="card">
+  <h2>⚗️ 混配禁忌</h2><div id="mixList"></div>
+  <div class="warn">二次稀释、现配现用，陌生组合先小杯试配，不凭经验堆桶。</div>
+</div></div>
+
+<div id="page-pest" class="hidden"><div class="card">
+  <h2>🐛 病虫害参考</h2>
+  <input id="pestSearch" placeholder="蚜虫、红蜘蛛、穿孔、腐烂" oninput="renderPest()">
+  <div id="pestList"></div>
+</div></div>
+
+<div id="page-bag" class="hidden"><div class="card">
+  <h2>🛍️ 套袋管理</h2><div id="bagList"></div>
+  <label>品类</label><input id="bagType">
+  <label>日期</label><input id="bagDate" type="date">
+  <label>备注</label><textarea id="bagNote"></textarea>
+  <button onclick="addBag()">保存</button>
+  <div id="bagRecords"></div>
+</div></div>
+
+<div id="page-plan" class="hidden"><div class="card">
+  <h2>📅 农事提醒</h2>
+  <label>事项</label><input id="plTitle">
+  <label>时间</label><input id="plTime" type="datetime-local">
+  <label>重复</label><select id="plRep"><option>不重复</option><option>每天</option><option>每周</option><option>每月</option></select>
+  <button onclick="addPlan()">添加</button>
+  <div id="planList"></div>
+  <div class="warn">纯网页关闭后不能保证系统通知。</div>
+</div></div>
+
+<div id="page-ledger" class="hidden"><div class="card">
+  <h2>📒 药肥使用台账</h2>
+  <div class="tabs">
+    <button class="tab on" onclick="setLdFilter('all',this)">全部</button>
+    <button class="tab" onclick="setLdFilter('农药',this)">农药</button>
+    <button class="tab" onclick="setLdFilter('化肥',this)">化肥</button>
+  </div>
+  <div class="warn">记录每次用药用肥，便于追溯安全间隔、轮换用药与成本核算。</div>
+  <label>类型</label><select id="ldType"><option>农药</option><option>化肥</option></select>
+  <label>产品名称</label><input id="ldName" placeholder="如：苯醚甲环唑 / 磷酸二氢钾">
+  <label>使用日期</label><input id="ldDate" type="date">
+  <label>作物 / 品种</label><input id="ldCrop" placeholder="如：秦安北京七号桃">
+  <label>防治对象 / 用途</label><input id="ldTarget" placeholder="如：褐斑病 / 膨果增甜">
+  <label>用量 / 稀释倍数</label><input id="ldUse" placeholder="如：1500倍 或 20kg/亩">
+  <label>用药面积（亩）</label><input id="ldArea" type="number" placeholder="如 5">
+  <label>操作人员</label><input id="ldOperator" placeholder="施药人">
+  <label>安全间隔期（天）</label><input id="ldPhi" type="number" placeholder="如 14，按标签">
+  <label>天气 / 温度</label><input id="ldWeather" placeholder="如：晴 26℃">
+  <label>成本（元）</label><input id="ldCost" type="number" placeholder="本次药肥花费">
+  <label>备注</label><textarea id="ldNote" placeholder="混配情况、效果反馈等"></textarea>
+  <button onclick="addLedger()">保存使用记录</button>
+  <button class="gray" onclick="exportLedgerCsv()">导出CSV</button>
+  <div id="ledgerStat" class="result">暂无统计</div>
+  <div id="ledgerList"></div>
+</div></div>
+
+<div id="page-check" class="hidden"><div class="card">
+  <h2>🔍 证号与辨假</h2>
+  <button onclick="openCert()">打开官方查询</button>
+  <div class="item"><h3>农药</h3><div class="meta">登记证、生产许可、二维码追溯、登记作物、有效成分、批次、票据。</div></div>
+  <div class="item"><h3>化肥</h3><div class="meta">执行标准、养分含量、氯基/硫基、备案或登记、颗粒、正规票据。</div></div>
+  <div class="danger">APP 不能离线判定证号真假，只能跳转官方渠道核对。</div>
+</div></div>
+
+<div id="page-mycert" class="hidden"><div class="card">
+  <h2>✅ 我的已核验药肥</h2>
+  <label>类型</label><select id="mcType"><option>农药</option><option>化肥</option></select>
+  <label>产品名称</label><input id="mcName">
+  <label>证号/备案号</label><input id="mcNo">
+  <label>企业/规格/备注</label><textarea id="mcDesc"></textarea>
+  <button onclick="addMyCert()">保存核验档案</button>
+  <label>批量导入 CSV（名称,类型,证号,备注）</label><input id="csvFile" type="file" accept=".csv,text/csv">
+  <button class="gray" onclick="importCsv()">导入CSV</button>
+  <input id="myCertSearch" placeholder="搜索本机档案" oninput="renderMyCert()">
+  <div id="myCertList"></div>
+</div></div>
+
+<div id="page-custom" class="hidden"><div class="card">
+  <h2>➕ 自定义录入</h2>
+  <label>类型</label><select id="cusType"><option>农药</option><option>化肥</option><option>病虫害</option><option>水果品种</option></select>
+  <label>名称</label><input id="cusName">
+  <label>内容</label><textarea id="cusDesc"></textarea>
+  <button onclick="addCustom()">保存本机</button>
+  <div id="customList"></div>
+</div></div>
+</div>
+
+<div class="bottom">
+  <div onclick="go('home')"><span class="ico">🏠</span>首页</div>
+  <div onclick="go('fruit')"><span class="ico">🍑</span>品种</div>
+  <div onclick="go('tips')"><span class="ico">💡</span>技巧</div>
+  <div onclick="go('pesticide')"><span class="ico">🧴</span>药肥</div>
+  <div onclick="go('plan')"><span class="ico">📅</span>农事</div>
+</div>
+
+<script>
+var zones={
+"华北":["北京市","天津市","河北省","山西省","山东蒙阴","山东烟台","河南省"],
+"东北":["辽宁省","吉林省","黑龙江省","内蒙古自治区"],
+"西北":["甘肃秦安","陕西洛川","山西运城","新疆阿克苏","陕西省","甘肃省","青海省","宁夏回族自治区","新疆维吾尔自治区"],
+"华中":["河南省","湖北省","湖南省"],
+"华东":["上海市","江苏省","浙江省","安徽省","福建省","江西省"],
+"华南":["广东省","广西壮族自治区","海南省"],
+"西南":["四川成都","重庆市","四川省","贵州省","云南省","西藏自治区"]
+};
+/* 主APP地区 → 大区 直连（主APP用具体产区名，不走省名匹配） */
+var regionZone={"甘肃秦安":"西北","陕西洛川":"西北","山西运城":"西北","新疆阿克苏":"西北",
+"山东蒙阴":"华北","山东烟台":"华北","河南郑州":"华中","四川成都":"西南"};
+function zoneOf(p){if(regionZone[p])return regionZone[p];for(var z in zones){if(zones[z].indexOf(p)>=0)return z}return "全国"}
+var zoneInfo={
+"西北":"物候偏晚、昼夜温差大，重点防冻、防旱、补钙、防腐烂和螨类；石硫合剂等清园药按温度使用。",
+"华北":"春旱、倒春寒和后期雨涝都要防；花期慎药，膨果期控氮补钙，雨季重点防病害。",
+"东北":"生长期短，防寒和促早成熟关键；基肥宜早，封冻水和埋土/涂白按品种落实。",
+"华中":"花期阴雨、夏季高温高湿明显；排水降湿、雨前保护、雨后补防，红蜘蛛看干湿交替。",
+"华东":"梅雨季压力大，葡萄、桃、梨重点防霜霉、炭疽、穿孔和烂果；套袋、疏果和通风优先。",
+"华南":"成熟早、采收快，台风暴雨和采后恢复重要；柑橘重点黄龙病防控、木虱和红蜘蛛。",
+"西南":"海拔差异大，先看当地海拔；高湿、炭疽、根腐和排水问题突出，不要照搬北方倍数。"
+};
+var regionData={
+"西北":[{name:"桃/苹果/花椒",mature:"7—10月",quality:"温差大、上色好",adv:"秦安、洛川、天水、平凉"}],
+"华北":[{name:"桃/苹果/梨",mature:"6—10月",quality:"北方主栽",adv:"蒙阴、烟台、石家庄"}],
+"东北":[{name:"苹果/葡萄/李",mature:"8—10月",quality:"耐寒为主",adv:"防寒、早熟"}],
+"华中":[{name:"桃/葡萄/柑橘",mature:"5—10月",quality:"鲜食为主",adv:"排水防病"}],
+"华东":[{name:"葡萄/桃/梨",mature:"6—10月",quality:"高端鲜食",adv:"阳光玫瑰、水蜜桃"}],
+"华南":[{name:"柑橘/荔枝/龙眼",mature:"全年",quality:"南方果树",adv:"防风、防木虱"}],
+"西南":[{name:"桃/李/猕猴桃/柑橘",mature:"6—11月",quality:"立体气候",adv:"按海拔调整"}]
+};
+var planAllData={
+peach:[
+{m:"1月 休眠",xiu:"冬剪，疏病虫、交叉、徒长枝，平衡骨架。",fei:"不施速效肥，墒差浇封冻水。",yao:"清残后按温度单独用石硫合剂，浓度看标签。",bing:"越冬蚜卵、螨卵、穿孔、腐烂。",note:"北方防冻，南方清园防病。"},
+{m:"2月 早春",xiu:"补剪、刮老翘皮和病斑，伤口保护。",fei:"弱树萌芽前少量氮，旺树控氮。",yao:"矿物油仅在符合休眠要求时用，与石硫合剂守间隔。",bing:"螨卵、干腐、倒春寒。",note:"倒春寒地区提前防霜。"},
+{m:"3月 萌芽",xiu:"花前复剪，疏弱花芽、根蘖。",fei:"萌芽肥：有机肥基础上弱树少量高氮，可配黄腐酸。",yao:"露红按虫情防蚜；细菌穿孔用春雷/中生，雨前代森保护。",bing:"油汗、穿孔、缩叶。",note:"花期不随意喷药。"},
+{m:"4月 花后",xiu:"疏花疏果、抹多余嫩芽。",fei:"花后平衡水溶肥，缺硼补铁锌。",yao:"油汗轮换氟啶虫酰胺、吡蚜酮、噻虫嗪；穿孔按病情用药。",bing:"油汗、穿孔、炭疽、食心虫。",note:"二次稀释。"},
+{m:"5月 定果",xiu:"定果，果距约15—20厘米，摘心。",fei:"幼果高钾，糖醇钙按标签。",yao:"红蜘蛛按虫态选阿维、哒螨灵、乙螨唑或联苯肼酯；食心虫按诱捕高峰。",bing:"红蜘蛛、食心虫、炭疽。",note:"套袋前药干再套。"},
+{m:"6月 膨果",xiu:"疏挡光枝，控徒长。",fei:"高钾、磷酸二氢钾，采前控氮控水。",yao:"抗性蚜换成分；雨多防穿孔、炭疽、褐腐。",bing:"油汗、烂果、螨。",note:"守安全间隔。"},
+{m:"7月 采后",xiu:"采后剪病虫、下垂枝，开天窗。",fei:"平衡肥恢复，弱树少量氮。",yao:"保叶，红蜘蛛复查后选药。",bing:"早期落叶、螨、穿孔。",note:"保叶就是保花芽。"},
+{m:"8月 花芽分化",xiu:"轻剪、拉枝，不大量短截。",fei:"磷钾为主，旺树不追氮。",yao:"叶背查螨，雨前防真菌，细菌病雨后补防。",bing:"红蜘蛛、落叶。",note:"干旱小水。"},
+{m:"9月 基肥",xiu:"秋剪只疏无效、病虫枝，清落果。",fei:"腐熟有机肥+磷酸二铵/平衡肥+中微量，开沟覆土。",yao:"保叶按发生，腐烂继续刮治。",bing:"根衰、腐烂。",note:"不施生粪。"},
+{m:"10月 清园",xiu:"收集僵果、纸袋、病虫枝。",fei:"基肥未完抓紧，旺地控水。",yao:"落叶后按标签用石硫合剂封闭。",bing:"越冬基数。",note:"先清后喷。"},
+{m:"11月 修剪",xiu:"冬剪定型，平衡大小年。",fei:"不追速效氮，浇封冻水。",yao:"清园封闭，不乱叠加。",bing:"越冬卵菌。",note:"大伤口保护。"},
+{m:"12月 越冬",xiu:"涂白、缠干、查冻裂。",fei:"休眠养根。",yao:"彻底清园，工具消毒。",bing:"冻害、干腐。",note:"雪后摇雪护枝。"}
+],
+apple:[
+{m:"1月 休眠",xiu:"冬剪开层，疏把门、竞争、病虫枝。",fei:"休眠不追肥。",yao:"石硫合剂清园按说明。",bing:"腐烂、轮纹、螨。",note:"伤口保护。"},
+{m:"2月 护干",xiu:"补剪、刮老皮、查腐烂干腐。",fei:"弱树准备萌芽肥。",yao:"矿物油限休眠条件压卵。",bing:"螨卵、腐烂。",note:"刮到健部。"},
+{m:"3月 萌芽",xiu:"花前复剪，拉枝开角。",fei:"弱树尿素+黄腐酸，旺树少氮。",yao:"萌芽前杀虫杀菌，按登记预报。",bing:"蚜、花腐、腐烂。",note:"防倒春寒。"},
+{m:"4月 疏花",xiu:"疏花、抹背上无效芽。",fei:"花后平衡，硼铁锌按缺。",yao:"花后防蚜、霉心、斑点落叶、白粉。",bing:"斑点落叶、白粉。",note:"花期慎药。"},
+{m:"5月 套前",xiu:"定果、副梢管理。",fei:"高钾膨果，糖醇钙连续补并错开磷酸根。",yao:"螨按虫态，套袋前防食心、炭疽、轮纹。",bing:"螨、苦痘。",note:"药干套双层袋。"},
+{m:"6月 分化",xiu:"拉枝、控夏梢。",fei:"高钾+钙，稳水。",yao:"卵螨与成螨用药衔接，雨前保护。",bing:"螨、早期落叶。",note:"高温不堆药。"},
+{m:"7月 膨果",xiu:"控徒长、疏挡光枝。",fei:"高钾不偏氮，防旱裂。",yao:"高温螨应急，叶斑保叶傍晚作业。",bing:"红蜘蛛、斑点落叶。",note:"防药害。"},
+{m:"8月 上色",xiu:"轻剪、摘叶转果准备、控水。",fei:"磷钾为主，控氮。",yao:"保叶防早期落叶，查炭疽轮纹。",bing:"落叶、烂果。",note:"保叶到上色。"},
+{m:"9月 基肥",xiu:"秋剪内膛光，铺反光膜。",fei:"重基肥：有机肥+磷+钙镁硼锌。",yao:"保叶一遍，采前守间隔。",bing:"苦痘、早衰。",note:"基肥定来年。"},
+{m:"10月 采收",xiu:"分批采，清落叶病果。",fei:"采后恢复，弱树少量氮。",yao:"清园，轮纹腐烂刮治。",bing:"轮纹、腐烂。",note:"分级采。"},
+{m:"11月 休眠",xiu:"冬剪防大小年。",fei:"封冻水。",yao:"石硫合剂清园。",bing:"越冬病虫。",note:"主干保护。"},
+{m:"12月 越冬",xiu:"涂白、缠干、查冻裂。",fei:"休眠。",yao:"清残。",bing:"冻害。",note:"山地防寒。"}
+],
+huajiao:[
+{m:"1月 休眠",xiu:"冬剪疏细弱、交叉、病虫枝，控冠。",fei:"休眠。",yao:"石硫合剂清园。",bing:"油汗卵、炭疽。",note:"剪口保护。"},
+{m:"2月 早春",xiu:"补剪、清杂草、刮老皮。",fei:"少量高磷促芽，旺树不追。",yao:"矿物油按休眠要求压卵。",bing:"越冬油汗。",note:"早春盯梢。"},
+{m:"3月 展叶",xiu:"疏芽定枝，去丛生弱芽。",fei:"萌芽氮磷看树，配黄腐酸。",yao:"萌芽防蚜初发，药剂须登记。",bing:"花椒油汗。",note:"嫩梢重点。"},
+{m:"4月 花期",xiu:"疏花控旺，摘竞争心。",fei:"平衡保花，硼按需要。",yao:"油汗高发轮换氟啶虫酰胺、吡蚜酮，喷嫩梢叶背。",bing:"油汗、煤污。",note:"不连续同成分。"},
+{m:"5月 幼果",xiu:"定果、摘心、疏直立条。",fei:"高钾膨果，控氮。",yao:"螨调查后选阿维、哒螨灵、乙螨唑；炭疽雨前保护。",bing:"红蜘蛛、炭疽。",note:"傍晚防药害。"},
+{m:"6月 稳果",xiu:"透光疏枝，防郁闭。",fei:"高钾稳果，磷酸二氢钾叶面。",yao:"轮换杀虫杀菌，雨多防烂果。",bing:"虫害、病害。",note:"采前间隔。"},
+{m:"7月 采收",xiu:"采收前轻剪，防碰果。",fei:"少量磷钾稳果。",yao:"保叶防虫，不临采乱打。",bing:"后期虫。",note:"按成熟采。"},
+{m:"8月 采后",xiu:"剪病虫、下垂枝。",fei:"速效恢复，弱树少量氮。",yao:"广谱保叶，防油汗回迁。",bing:"早落叶。",note:"采后补势。"},
+{m:"9月 基肥",xiu:"秋剪清园。",fei:"腐熟有机肥+磷钾+中微量，不施生肥。",yao:"保叶防病。",bing:"养根不足。",note:"基肥定来年。"},
+{m:"10月 清园",xiu:"清杂疏旺。",fei:"补磷钾壮枝。",yao:"清园杀虫。",bing:"越冬虫源。",note:"清枯枝。"},
+{m:"11月 冬剪",xiu:"定型修剪。",fei:"封冻水。",yao:"石硫合剂封闭。",bing:"越冬。",note:"树形。"},
+{m:"12月 防冻",xiu:"涂白防冻。",fei:"休眠。",yao:"彻底清园。",bing:"冻害。",note:"山地防风。"}
+],
+grape:[
+{m:"1月 修剪",xiu:"按品种架型留芽，去弱留壮。",fei:"休眠。",yao:"石硫合剂清园。",bing:"霜霉、白腐、螨卵。",note:"控产。"},
+{m:"2月 伤流前",xiu:"清架面、绑老蔓，伤流期不乱剪。",fei:"萌芽前高磷看势。",yao:"矿物油限休眠。",bing:"螨卵、病菌。",note:"防伤流。"},
+{m:"3月 抹芽",xiu:"定梢、抹双芽。",fei:"平衡萌芽，不猛氮。",yao:"霜霉初防，通风降湿，蚜蓟马按虫情。",bing:"霜霉、蓟马。",note:"抹芽到位。"},
+{m:"4月 整穗",xiu:"疏花整穗、绑蔓。",fei:"高磷保花，硼按缺。",yao:"烯酰等霜霉药按标签，甲维盐防钻心。",bing:"霜霉、穗轴病。",note:"排水。"},
+{m:"5月 疏粒",xiu:"疏粒定穗、控旺。",fei:"高钾+钙，稳湿。",yao:"保护剂防病，杀螨按虫态，套袋前处理。",bing:"霜霉、日灼。",note:"药干套防水袋。"},
+{m:"6月 雨季",xiu:"绑蔓摘心、疏老叶。",fei:"膨果高钾。",yao:"雨季霜霉轮换，雨后补喷。",bing:"霜霉爆发。",note:"避积水。"},
+{m:"7月 上色",xiu:"疏挡光叶，转穗上色。",fei:"上色高钾、磷酸二氢钾，控氮。",yao:"防白腐、炭疽、酸腐，守间隔。",bing:"烂穗。",note:"采前不乱混。"},
+{m:"8月 采后",xiu:"剪过密梢。",fei:"恢复肥。",yao:"保叶防霜霉。",bing:"早衰。",note:"养树。"},
+{m:"9月 基肥",xiu:"秋剪清残。",fei:"重基肥：有机肥+磷钾+钙镁。",yao:"保叶。",bing:"根系弱。",note:"最重要基肥。"},
+{m:"10月 清园",xiu:"清病叶病穗。",fei:"补磷钾。",yao:"清园。",bing:"越冬。",note:"清架。"},
+{m:"11月 冬剪",xiu:"冬剪。",fei:"封冻水。",yao:"石硫合剂。",bing:"封闭。",note:"防寒按本地。"},
+{m:"12月 防寒",xiu:"检查防寒覆土、防鼠。",fei:"休眠。",yao:"清园。",bing:"冻害。",note:"防冻蔓。"}
+],
+pear:[
+{m:"1月 冬剪",xiu:"打开光路，疏过多大枝。",fei:"休眠。",yao:"石硫合剂。",bing:"黑星、腐烂。",note:"喜光。"},
+{m:"2月 护干",xiu:"补剪刮病皮。",fei:"少量磷促芽。",yao:"矿物油限休眠。",bing:"螨卵。",note:"护干。"},
+{m:"3月 萌芽",xiu:"花前复剪。",fei:"萌芽氮磷看势。",yao:"黑星初防、蚜，按梨登记。",bing:"黑星、蚜。",note:"防霜冻。"},
+{m:"4月 疏果",xiu:"疏花疏果，留边花优果。",fei:"花后平衡，硼按需要。",yao:"蚜+黑星/斑点保护。",bing:"黑星、斑点。",note:"留果稀。"},
+{m:"5月 套袋",xiu:"定果夏剪。",fei:"高钾+钙防裂苦痘。",yao:"螨按虫态，黑星炭疽预防。",bing:"螨、病害。",note:"套袋。"},
+{m:"6月 膨果",xiu:"透光控旺。",fei:"膨果钾。",yao:"轮换防虫防病。",bing:"叶斑。",note:"稳水。"},
+{m:"7月 增甜",xiu:"摘心疏密。",fei:"增甜钾。",yao:"保叶防黑星。",bing:"病虫。",note:"高温药害。"},
+{m:"8月 促花",xiu:"轻剪控水。",fei:"磷钾促花。",yao:"保叶。",bing:"早期落叶。",note:"花芽。"},
+{m:"9月 基肥",xiu:"秋剪清园。",fei:"重基肥。",yao:"保叶。",bing:"根衰。",note:"产量。"},
+{m:"10月 清园",xiu:"采后清残。",fei:"恢复肥。",yao:"清园。",bing:"越冬。",note:"清果。"},
+{m:"11月 冬剪",xiu:"冬剪。",fei:"封冻水。",yao:"石硫合剂。",bing:"封闭。",note:"休眠。"},
+{m:"12月 防冻",xiu:"涂白防冻裂。",fei:"休眠。",yao:"清园。",bing:"冻害。",note:"山地。"}
+],
+apricot:[
+{m:"1月 修剪",xiu:"疏过密，防结果外移，少造大伤。",fei:"休眠。",yao:"石硫合剂。",bing:"穿孔、流胶。",note:"伤口保护。"},
+{m:"2月 防冻",xiu:"补剪整形，重点防倒春寒。",fei:"少量促芽，旺树不氮。",yao:"矿物油限休眠。",bing:"螨卵、冻害。",note:"关注低温。"},
+{m:"3月 花前",xiu:"花前复剪。",fei:"萌芽看势。",yao:"花前防蚜、细菌穿孔，花期不喷。",bing:"霜冻、穿孔。",note:"必要时防霜。"},
+{m:"4月 坐果",xiu:"分次疏果。",fei:"花后平衡，硼按缺。",yao:"蚜+穿孔，雨前保护。",bing:"油汗、穿孔。",note:"防早落。"},
+{m:"5月 膨果",xiu:"定果摘心。",fei:"高钾膨果。",yao:"螨按调查，炭疽预防。",bing:"螨、烂果。",note:"套袋看品种。"},
+{m:"6月 采收",xiu:"采果后清枝。",fei:"恢复肥。",yao:"保叶。",bing:"早落叶。",note:"采收。"},
+{m:"7月 采后",xiu:"剪开天窗。",fei:"弱树补氮恢复。",yao:"保叶防病虫。",bing:"流胶、早衰。",note:"伤口保护。"},
+{m:"8月 促花",xiu:"轻剪。",fei:"磷钾促花。",yao:"防病保叶。",bing:"花芽差。",note:"控水。"},
+{m:"9月 基肥",xiu:"秋剪清园。",fei:"有机肥+磷钾+中微量。",yao:"保叶。",bing:"养根。",note:"基肥。"},
+{m:"10月 清园",xiu:"清残果。",fei:"补磷钾。",yao:"清园。",bing:"越冬。",note:"清园。"},
+{m:"11月 冬剪",xiu:"冬剪。",fei:"封冻水。",yao:"石硫合剂。",bing:"封闭。",note:"休眠。"},
+{m:"12月 越冬",xiu:"涂白防冻。",fei:"休眠。",yao:"清园。",bing:"冻害流胶。",note:"少伤根。"}
+],
+citrus:[
+{m:"1月 采后",xiu:"采后修剪病虫枝、交叉枝。",fei:"采后恢复，基肥看地区。",yao:"清园按温度，防红蜘蛛越冬。",bing:"螨、溃疡、炭疽。",note:"南方注意防冻。"},
+{m:"2月 春梢前",xiu:"清园、开沟排水。",fei:"萌芽前补营养，看树势。",yao:"防越冬螨、木虱，统一梢期。",bing:"木虱、螨。",note:"黄龙病防控。"},
+{m:"3月 春梢",xiu:"抹除零星早梢，促整齐。",fei:"高氮促春梢看树。",yao:"春梢防木虱、蚜虫、溃疡、疮痂。",bing:"木虱、溃疡。",note:"新梢必盯。"},
+{m:"4月 花期",xiu:"疏花、摇花防灰霉。",fei:"硼、磷保花。",yao:"花后按病情，花期慎药。",bing:"灰霉、木虱。",note:"保果。"},
+{m:"5月 保果",xiu:"控夏梢、环割按品种树势。",fei:"赤霉酸等调节须按标签，不滥。",yao:"保果防螨、潜叶蛾、炭疽。",bing:"红蜘蛛、潜叶蛾。",note:"调节剂量。"},
+{m:"6月 稳果",xiu:"疏果、排水。",fei:"高钾膨果。",yao:"梅雨防溃疡、炭疽、脂点黄斑。",bing:"病害、螨。",note:"雨前保护。"},
+{m:"7月 夏梢",xiu:"统一放秋梢准备。",fei:"膨果钾+钙。",yao:"防潜叶蛾、木虱、锈壁虱。",bing:"锈壁虱、潜叶蛾。",note:"高温傍晚。"},
+{m:"8月 秋梢",xiu:"放秋梢、疏病虫果。",fei:"高钾、补钙。",yao:"秋梢保护，防溃疡和螨。",bing:"溃疡、红蜘蛛。",note:"梢期统一。"},
+{m:"9月 膨果",xiu:"撑果、开沟。",fei:"高钾，控氮。",yao:"防炭疽、螨、实蝇。",bing:"实蝇、烂果。",note:"诱杀+套袋。"},
+{m:"10月 转色",xiu:"轻剪、控水促转色。",fei:"磷钾，不猛氮。",yao:"采前守间隔，防后期病害。",bing:"炭疽、酸腐。",note:"安全间隔。"},
+{m:"11月 采收",xiu:"分批采，剪果不伤蒂。",fei:"采后恢复肥。",yao:"采后清园，红蜘蛛复查。",bing:"越冬病虫。",note:"分级采。"},
+{m:"12月 越冬",xiu:"清园、涂白、防冻。",fei:"休眠养树。",yao:"清园按标签。",bing:"冻害、螨。",note:"防寒潮。"}
+],
+kiwi:[
+{m:"1月 冬剪",xiu:"按架型留结果母枝，疏弱密。",fei:"休眠。",yao:"石硫合剂清园。",bing:"溃疡、螨。",note:"防伤流。"},
+{m:"2月 伤流前",xiu:"绑蔓，少造伤口。",fei:"萌芽前补养。",yao:"防溃疡、花腐初压。",bing:"溃疡、倒春寒。",note:"伤流期慎剪。"},
+{m:"3月 萌芽",xiu:"抹芽定梢。",fei:"萌芽氮看树。",yao:"防蚜虫、花腐、溃疡。",bing:"花腐、溃疡。",note:"防霜。"},
+{m:"4月 花期",xiu:"疏蕾、人工授粉。",fei:"硼磷保花。",yao:"花期慎药，花后补防。",bing:"花腐、灰霉。",note:"排水。"},
+{m:"5月 幼果",xiu:"疏果、摘心。",fei:"高钾膨果。",yao:"防小薪甲、褐斑、炭疽。",bing:"虫害、褐斑。",note:"通风。"},
+{m:"6月 膨果",xiu:"控旺、绑蔓。",fei:"高钾+钙。",yao:"防褐斑、灰霉、根腐诱因。",bing:"叶斑、烂果。",note:"防积水。"},
+{m:"7月 高温",xiu:"遮阴、撑枝、防日灼。",fei:"稳水高钾。",yao:"螨和病害按调查，傍晚药。",bing:"红蜘蛛、日灼。",note:"降温。"},
+{m:"8月 成熟",xiu:"采前轻剪。",fei:"磷钾，控氮。",yao:"守间隔，防后期烂果。",bing:"炭疽、软果。",note:"分批采。"},
+{m:"9月 采后",xiu:"采后剪病虫枝。",fei:"恢复肥。",yao:"保叶。",bing:"早落叶。",note:"养根。"},
+{m:"10月 基肥",xiu:"秋剪清园。",fei:"重施有机肥+磷+中微量。",yao:"保叶防病。",bing:"根弱。",note:"基肥。"},
+{m:"11月 落叶",xiu:"冬剪准备。",fei:"封冻水。",yao:"清园。",bing:"越冬。",note:"防溃疡。"},
+{m:"12月 休眠",xiu:"冬剪定型、涂白。",fei:"休眠。",yao:"石硫合剂按温度。",bing:"冻害、溃疡。",note:"伤口保护。"}
+]
+};
+
+function zoneOf(p){for(var z in zones){if(zones[z].indexOf(p)>=0)return z}return "全国"}
+var planCropName={peach:"桃",apple:"苹果",huajiao:"花椒",grape:"葡萄",pear:"梨",apricot:"李杏",citrus:"柑橘",kiwi:"猕猴桃"};
+var planType="peach";
+function setPlanType(t,b){
+ planType=t;
+ (document.querySelectorAll("[data-pl]")||[]).forEach(function(x){x.classList.remove("on")});
+ b.classList.add("on");
+ store("planCrop",t);
+ renderPlanAll();
+}
+function setPlanProvince(p){
+ $("paProvince").value=p;
+ var f=load("farm",{});f.region=p;store("farm",f);
+ if($("fRegion"))$("fRegion").value=p;
+ renderPlanZone();renderPlanAll();toast("已切换地区");
+}
+function renderPlanZone(){
+ var p=$("paProvince").value,z=zoneOf(p);
+ $("paZone").innerHTML="<b>"+p+"｜"+z+" 大区</b><br>"+(zoneInfo[z]||zoneInfo["全国"]);
+}
+function renderPlanAll(){
+ var q=($("planSearch")?$("planSearch").value:"").trim();
+ var arr=planAllData[planType]||[];
+ var out=arr.filter(function(x){return !q||(x.m+x.xiu+x.fei+x.yao+x.bing+x.note).indexOf(q)>=0});
+ $("planCount").innerHTML="当前："+planCropName[planType]+" ｜ "+(zoneOf($("paProvince").value))+" 大区 ｜ 共 "+out.length+" 个月份";
+ $("planAllBox").innerHTML=out.map(function(x){
+  return '<div class="item open"><h3>📌 '+x.m+'</h3><div class="meta">'
+   +'<b>✂️ 修剪：</b>'+x.xiu+'<br>'
+   +'<b>💧 施肥：</b>'+x.fei+'<br>'
+   +'<b>🧴 用药：</b>'+x.yao+'<br>'
+   +'<b>🐛 病虫：</b>'+x.bing+'<br>'
+   +'<b>⭐ 要点：</b>'+x.note+'</div></div>';
+ }).join("")||'<div class="item">没有匹配内容，换个关键词试试</div>';
+}
+var pestType="all", ferType="all";
+var regions=["甘肃秦安","山东蒙阴","陕西洛川","河南郑州","新疆阿克苏","山东烟台","山西运城","四川成都"];
+var regionData={
+"甘肃秦安":[{name:"北京七号",mature:"7月底—8月",quality:"脆甜离核",adv:"本地招牌"},{name:"众成一号/烟富8",mature:"10月",quality:"果净脆甜",adv:"精品苹果"},{name:"中桃9号",mature:"6月中",quality:"全红硬肉",adv:"早熟试栽"},{name:"花椒",mature:"7—8月",quality:"麻香足",adv:"山地主栽"}],
+"山东蒙阴":[{name:"中桃系列",mature:"6—9月",quality:"浓甜硬肉",adv:"桃集中区"},{name:"瑞雪",mature:"晚熟",quality:"黄皮浓香",adv:"差异化"}],
+"陕西洛川":[{name:"秦脆",mature:"10月上",quality:"极脆",adv:"防苦痘"},{name:"瑞香红",mature:"晚熟",quality:"艳红浓香",adv:"高端"}],
+"河南郑州":[{name:"中桃/中油/中蟠",mature:"6—9月",quality:"硬肉浓甜",adv:"系列集中"}],
+"新疆阿克苏":[{name:"冰糖心",mature:"10月下",quality:"糖心明显",adv:"地标"}],
+"山东烟台":[{name:"烟富系列",mature:"10月下",quality:"端正浓红",adv:"优生区"}],
+"山西运城":[{name:"红富士",mature:"10中下",quality:"稳产",adv:"黄土高原"},{name:"秋月梨",mature:"8月下",quality:"细腻无渣",adv:"高收益"}],
+"四川成都":[{name:"蜂糖李/五月脆",mature:"夏季",quality:"脆甜",adv:"采摘市场"}]
+};
+var fruitData=[
+{name:"中桃9号",type:"早熟桃",mature:"6月中",quality:"全红硬肉",advantage:"早熟耐运",hot:true},
+{name:"中桃13号",type:"极早熟",mature:"6月上",quality:"极硬鲜红",advantage:"抢早",hot:true},
+{name:"中桃22号",type:"晚熟桃",mature:"9月中",quality:"白肉纯甜",advantage:"错峰",hot:true},
+{name:"中桃抗蚜3号",type:"抗性桃",mature:"7月上",quality:"脆甜",advantage:"抗蚜仍综合防",hot:true},
+{name:"中油20号",type:"油桃",mature:"7月下",quality:"全红脆甜",advantage:"中熟",hot:true},
+{name:"中蟠13号",type:"蟠桃",mature:"7月初",quality:"黄肉浓香",advantage:"采摘",hot:true},
+{name:"北京七号",type:"桃",mature:"7底8月",quality:"离核脆甜",advantage:"秦安"},
+{name:"北京九号",type:"桃",mature:"8月下",quality:"多汁",advantage:"核苗源"},
+{name:"众成一号",type:"苹果",mature:"10月上",quality:"片红果净",advantage:"上色快",hot:true},
+{name:"众成三号",type:"苹果",mature:"10月下",quality:"条纹",advantage:"礼盒",hot:true},
+{name:"烟富3",type:"苹果",mature:"10月下",quality:"片红",advantage:"经典",hot:true},
+{name:"烟富8",type:"苹果",mature:"10月下",quality:"全红高桩",advantage:"耐储",hot:true},
+{name:"烟富10",type:"苹果",mature:"10月下",quality:"浓红",advantage:"卖相",hot:true},
+{name:"响富",type:"苹果",mature:"10月下",quality:"满红、上色好",advantage:"网络热门，核纯种",hot:true},
+{name:"秦脆",type:"苹果",mature:"10月上",quality:"极脆",advantage:"正规苗"},
+{name:"瑞雪",type:"苹果",mature:"晚熟",quality:"黄细脆",advantage:"高端",hot:true},
+{name:"瑞香红",type:"苹果",mature:"晚熟",quality:"艳红浓香",advantage:"换代",hot:true},
+{name:"瑞阳",type:"苹果",mature:"晚熟",quality:"红色耐储",advantage:"秦系"},
+{name:"维纳斯黄金",type:"苹果",mature:"晚熟",quality:"浓甜黄肉",advantage:"礼盒",hot:true},
+{name:"花牛",type:"苹果",mature:"9月下",quality:"绵软浓香",advantage:"甘肃地标"},
+{name:"秋月梨",type:"梨",mature:"8月下",quality:"无渣超甜",advantage:"高价",hot:true},
+{name:"蜂糖李",type:"李",mature:"夏季",quality:"纯甜紧实",advantage:"网红",hot:true},
+{name:"五月脆",type:"李",mature:"6月",quality:"脆甜脱骨",advantage:"早熟",hot:true},
+{name:"美早",type:"樱桃",mature:"中晚",quality:"硬肉大果",advantage:"礼盒"},
+{name:"阳光玫瑰",type:"葡萄",mature:"8—9月",quality:"玫瑰香脆甜",advantage:"主流网红",hot:true},
+{name:"夏黑",type:"葡萄",mature:"7月",quality:"无籽早熟",advantage:"早市"},
+{name:"突尼斯软籽",type:"石榴",mature:"9—10月",quality:"软籽甜",advantage:"主流"},
+{name:"阳丰",type:"甜柿",mature:"10月中",quality:"脆甜不涩",advantage:"好管"},
+{name:"红颜",type:"草莓",mature:"12—4月",quality:"浓香甜软",advantage:"大棚主栽，果大高产",hot:true},
+{name:"章姬",type:"草莓",mature:"12—4月",quality:"奶油香、甜度高",advantage:"采摘园热门，皮薄不耐运",hot:true},
+{name:"甜查理",type:"草莓",mature:"1—4月",quality:"酸甜、硬度高",advantage:"耐储运，抗性好"},
+{name:"阳光玫瑰",type:"葡萄",mature:"8—9月",quality:"玫瑰香脆甜无核",advantage:"需控产控穗型，防日灼"},
+{name:"妮娜皇后",type:"葡萄",mature:"9月",quality:"草莓香、高糖红果",advantage:"高端网红，上色难，需控产",hot:true},
+{name:"浪漫红颜",type:"葡萄",mature:"8月下",quality:"脆甜带玫瑰香",advantage:"早中熟，着色好"},
+{name:"巨峰",type:"葡萄",mature:"8—9月",quality:"大粒紫黑、酸甜多汁",advantage:"经典老品种，易落粒需疏果"},
+{name:"红地球",type:"葡萄",mature:"9—10月",quality:"脆硬耐储",advantage:"晚熟耐运，走长途市场"},
+{name:"金秋红蜜",type:"桃",mature:"9月下",quality:"浓甜离核",advantage:"极晚熟桃，错峰上市"},
+{name:"春雪",type:"桃",mature:"6月中",quality:"脆甜硬肉",advantage:"早熟毛桃，丰产性好"},
+{name:"锦绣",type:"黄桃",mature:"8月上",quality:"金黄浓甜",advantage:"鲜食加工两用，罐藏优质"},
+{name:"黄金冠",type:"黄桃",mature:"7月下",quality:"黄肉硬溶",advantage:"加工罐藏主流"},
+{name:"砂子早生",type:"桃",mature:"6月上",quality:"软溶质多汁",advantage:"极早熟，抢早市"},
+{name:"玉露香",type:"梨",mature:"9月上",quality:"酥脆多汁、高糖",advantage:"高档梨，库尔勒香梨后代",hot:true},
+{name:"酥梨",type:"梨",mature:"9月中",quality:"酥脆汁多",advantage:"砀山主栽，耐储丰产"},
+{name:"库尔勒香梨",type:"梨",mature:"9月中",quality:"细脆浓香",advantage:"新疆地标，小果型"},
+{name:"红香酥",type:"梨",mature:"8月下",quality:"红皮酥甜",advantage:"早果丰产，抗黑星病"},
+{name:"桂味",type:"荔枝",mature:"6月下",quality:"桂花香、焦核脆甜",advantage:"岭南名品，稳产较难"},
+{name:"妃子笑",type:"荔枝",mature:"6月上",quality:"酸甜多汁",advantage:"早熟丰产，市场主力"},
+{name:"仙进奉",type:"荔枝",mature:"7月上",quality:"焦核浓甜",advantage:"晚熟高端，价高"},
+{name:"红灯",type:"樱桃",mature:"5月上",quality:"酸甜大果",advantage:"早熟甜樱桃，大棚主栽"},
+{name:"布鲁克斯",type:"樱桃",mature:"5月中",quality:"极甜脆硬",advantage:"早熟高糖，抗裂果"},
+{name:"萨米脱",type:"樱桃",mature:"5月下",quality:"高糖硬肉",advantage:"晚熟大果，丰产稳产"},
+{name:"爱媛38",type:"柑橘",mature:"10—11月",quality:"细嫩化渣、高糖",advantage:"网红杂柑，皮薄好剥",hot:true},
+{name:"沃柑",type:"柑橘",mature:"1—3月",quality:"高糖多汁",advantage:"晚熟错峰，留树保鲜",hot:true},
+{name:"砂糖橘",type:"柑橘",mature:"11—1月",quality:"清甜化渣",advantage:"广东地标，小果俏销"},
+{name:"丑橘（不知火）",type:"柑橘",mature:"2—4月",quality:"脆嫩浓甜",advantage:"晚熟，凸顶易识别"},
+{name:"红心猕猴桃",type:"猕猴桃",mature:"9—10月",quality:"红心高香高糖",advantage:"红阳系，雌雄株配置",hot:true},
+{name:"翠香",type:"猕猴桃",mature:"9月上",quality:"绿肉浓香",advantage:"陕西主栽，口感佳"},
+{name:"夏黑无核",type:"葡萄",mature:"7月",quality:"无籽浓甜",advantage:"早熟，需膨大处理"}
+,{name:"红颜",type:"草莓",mature:"12—5月",quality:"浓香甜糯",advantage:"高端鲜食，耐运一般",zone:"华东/西南",yield:"中",resist:"炭疽、白粉偏感",tip:"起垄+滴灌，花前补硼钙"},{name:"章姬",type:"草莓",mature:"12—4月",quality:"奶油香软",advantage:"鲜食口感王",zone:"华东",yield:"中",resist:"抗性弱需严防灰霉",tip:"就近销售，控湿通风"},{name:"隋珠",type:"草莓",mature:"12—5月",quality:"高糖脆甜",advantage:"抗病较好",zone:"全国",yield:"中高",resist:"较抗炭疽",tip:"适合新手规模种植"},{name:"妮娜皇后",type:"葡萄",mature:"9月下",quality:"浓甜带酒香",advantage:"高端红提，易无色",zone:"西北/西南",yield:"中低",resist:"易感灰霉、日灼",tip:"需大温差+控产上色，环割谨慎"},{name:"浪漫红颜",type:"葡萄",mature:"8月下",quality:"脆甜无核",advantage:"替代阳光玫瑰",zone:"西北",yield:"中高",resist:"中等，防霜霉",tip:"膨果期补钙，控穗重"},{name:"克瑞森无核",type:"葡萄",mature:"9—10月",quality:"脆硬耐储",advantage:"晚熟错峰",zone:"西北",yield:"高",resist:"较抗病",tip:"需冷凉长季节，防日灼"},{name:"夏黑",type:"葡萄",mature:"7—8月",quality:"浓甜无核",advantage:"早熟大众款",zone:"全国",yield:"高",resist:"较强",tip:"膨大处理严格按浓度"},{name:"巨峰",type:"葡萄",mature:"8—9月",quality:"草莓香",advantage:"经典品种",zone:"全国",yield:"高",resist:"易落花落果",tip:"控氮、花前摘心、控产"},{name:"锦绣黄桃",type:"黄桃",mature:"8月中",quality:"金黄浓甜",advantage:"鲜食加工两用",zone:"华东/华中",yield:"高",resist:"易感炭疽、褐腐",tip:"套袋防虫防裂，采前控水"},{name:"黄金冠",type:"黄桃",mature:"8月上",quality:"大果黄肉",advantage:"早于锦绣上市",zone:"华东",yield:"高",resist:"中等",tip:"疏果留单果，防日灼"},{name:"湖景蜜露",type:"水蜜桃",mature:"7月中",quality:"软溶多汁",advantage:"江南名品",zone:"华东",yield:"中",resist:"感穿孔、褐腐",tip:"必须套袋，就近鲜销"},{name:"白凤",type:"水蜜桃",mature:"7月上",quality:"细腻多汁",advantage:"老牌优质",zone:"华东/华中",yield:"中高",resist:"中等",tip:"采前禁大水，防裂果"},{name:"血桃",type:"桃",mature:"7月",quality:"红肉酸甜",advantage:"特色小众",zone:"华中",yield:"中",resist:"较强",tip:"观采两用，市场需先试"},{name:"玉露香",type:"梨",mature:"8月下",quality:"酥脆多汁",advantage:"库尔勒香梨×雪花梨",zone:"华北/西北",yield:"中高",resist:"较抗黑星病",tip:"需授粉树，疏果防超载"},{name:"库尔勒香梨",type:"梨",mature:"9月下",quality:"香脆小果",advantage:"新疆名片",zone:"西北",yield:"中",resist:"抗寒，易感腐烂",tip:"配置授粉树，防冻防蛀"},{name:"秋月",type:"梨",mature:"9—10月",quality:"细脆高糖",advantage:"日系高端耐储",zone:"华北/西北",yield:"中高",resist:"较抗黑斑",tip:"套袋提质，晚采增糖"},{name:"翠冠",type:"梨",mature:"7月中",quality:"早熟脆嫩",advantage:"南方早梨主力",zone:"华东/华中",yield:"高",resist:"易感黑星、锈斑",tip:"幼果期避铜制剂防果锈"},{name:"红灯",type:"樱桃",mature:"5月中",quality:"酸甜多汁",advantage:"老牌早熟",zone:"华北/西北",yield:"中",resist:"易裂果",tip:"采前避大水，防鸟"},{name:"布鲁克斯",type:"樱桃",mature:"5月下",quality:"极甜硬肉",advantage:"商品性好",zone:"西北/华北",yield:"中高",resist:"裂果中等",tip:"需配授粉树，防日灼"},{name:"美早",type:"樱桃",mature:"5月下",quality:"大果硬脆",advantage:"耐运主力",zone:"西北",yield:"高",resist:"较抗裂",tip:"控树势，花期防低温"},{name:"俄八",type:"樱桃",mature:"6月",quality:"大果甜",advantage:"抗寒适合北方",zone:"东北/西北",yield:"中高",resist:"抗寒性强",tip:"防晚霜，注意排水"},{name:"桂味",type:"荔枝",mature:"6月下",quality:"桂花香核小",advantage:"高端鲜食",zone:"华南",yield:"中低",resist:"中等",tip:"控梢促花，防霜疫霉"},{name:"妃子笑",type:"荔枝",mature:"5—6月",quality:"甜带微酸",advantage:"早熟稳产",zone:"华南",yield:"高",resist:"较强",tip:"环割控梢需谨慎"},{name:"糯米糍",type:"荔枝",mature:"6月下",quality:"肉厚核小",advantage:"名贵品种",zone:"华南",yield:"低",resist:"易裂果落果",tip:"稳果期补钙硼"},{name:"石硖",type:"龙眼",mature:"8月",quality:"肉脆清甜",advantage:"鲜食首选",zone:"华南",yield:"中高",resist:"较强",tip:"采后迅速预冷"},{name:"爱媛38号",type:"柑橘",mature:"10—11月",quality:"细嫩化渣",advantage:"网红果冻橙",zone:"西南/华中",yield:"中高",resist:"感溃疡、炭疽",tip:"控氮增钾，防日灼裂果"},{name:"沃柑",type:"柑橘",mature:"2—4月",quality:"高糖晚熟",advantage:"错峰上市",zone:"华南/西南",yield:"高",resist:"易感溃疡病",tip:"防寒保果，严防木虱"},{name:"砂糖橘",type:"柑橘",mature:"12—1月",quality:"无核清甜",advantage:"年货主力",zone:"华南",yield:"高",resist:"感黄龙病",tip:"严控木虱，带毒苗不进园"},{name:"丑橘(不知火)",type:"柑橘",mature:"2—3月",quality:"脆甜多汁",advantage:"晚熟杂柑",zone:"西南",yield:"中高",resist:"中等",tip:"冬季防寒，留树保鲜"},{name:"脐橙纽荷尔",type:"柑橘",mature:"11—12月",quality:"无核浓甜",advantage:"赣南主力",zone:"华中/西南",yield:"高",resist:"防溃疡、红蜘蛛",tip:"膨大期补钙防裂"},{name:"红阳",type:"红心猕猴桃",mature:"9月",quality:"红心高糖",advantage:"高端红肉",zone:"西南",yield:"中低",resist:"感溃疡病",tip:"避积水，冬季清园涂白"},{name:"翠香",type:"绿心猕猴桃",mature:"8—9月",quality:"绿肉浓香",advantage:"陕西主栽",zone:"西北",yield:"高",resist:"较抗溃疡",tip:"雄株配置8:1"},{name:"冬枣",type:"枣",mature:"9—10月",quality:"脆甜多汁",advantage:"鲜食枣王",zone:"华北/西北",yield:"高",resist:"易感锈病、缩果",tip:"环剥谨慎，采前防裂"},{name:"突尼斯软籽石榴",type:"石榴",mature:"9—10月",quality:"软籽甜",advantage:"网红石榴",zone:"西南/西北",yield:"中高",resist:"防干腐、桃蛀螟",tip:"套袋防虫防裂，疏果"},{name:"大五星枇杷",type:"枇杷",mature:"4—5月",quality:"大果甜",advantage:"春季鲜果",zone:"西南/华东",yield:"中高",resist:"防叶斑、炭疽",tip:"冬季花期防霜冻"},{name:"红心火龙果",type:"火龙果",mature:"6—11月",quality:"红肉高甜",advantage:"多次采收",zone:"华南/西南",yield:"高",resist:"防茎腐、蚂蚁",tip:"补光可延后产期"},{name:"芒果桂七",type:"芒果",mature:"7月",quality:"浓香细滑",advantage:"百色名品",zone:"华南/西南",yield:"中",resist:"防炭疽、蒂腐",tip:"采后热水处理保鲜"},{name:"三红蜜柚",type:"柚",mature:"10—11月",quality:"红肉少籽",advantage:"平和名品",zone:"华南",yield:"高",resist:"防溃疡、红蜘蛛",tip:"套袋增色，疏果提质的"},{name:"蓝莓奥尼尔",type:"蓝莓",mature:"5—6月",quality:"大果香甜",advantage:"南高丛代表",zone:"华中/华东",yield:"中高",resist:"需酸性土pH4.5-5.5",tip:"基质调酸，防根腐"},{name:"树莓 heritage",type:"树莓",mature:"7—10月",quality:"酸甜香",advantage:"夏秋两收",zone:"北方",yield:"中",resist:"较抗寒",tip:"搭架修剪，防灰霉"},{name:"无花果波姬红",type:"无花果",mature:"8—10月",quality:"红肉蜜甜",advantage:"鲜食加工两用",zone:"华东/华北",yield:"高",resist:"防锈病、鸟害",tip:"冬季防寒埋土"},{name:"花椒大红袍",type:"花椒",mature:"8—9月",quality:"油重麻香",advantage:"西北主力",zone:"西北",yield:"高",resist:"防锈病、蚜虫",tip:"采后及时晾晒，冬季修剪"},{name:"花椒九叶青",type:"花椒",mature:"7—8月",quality:"清香麻",advantage:"西南主流",zone:"西南",yield:"高",resist:"较耐湿",tip:"控旺促花，防蛀杆"}];
+// ===== 农药详版数据（成分/剂型、防治对象、用途机理、适用阶段、参考倍数、施用要点、安全间隔、混配注意） =====
+var PEST_TYPE_NAME={chong:"杀虫",man:"杀螨",jun:"杀菌",cao:"除草",tiao:"调节",jin:"红线"};
+var pesticideData=[
+// ---------- 杀虫 ----------
+{name:"吡虫啉",group:"新烟碱类",moa:"4A组·烟碱型乙酰胆碱受体",type:"chong",content:"常见10%可湿性粉剂、70%水分散粒剂等",target:"蚜虫、粉虱、叶蝉、部分刺吸式害虫",use:"新烟碱类，内吸+触杀+胃毒，传导性强，压低嫩梢虫口。",stage:"萌芽—新梢期、花后、采后害虫回迁前。",ratio:"常见10%制剂1500—2000倍；70%制剂7000—8000倍（不同含量不可共用桶量，以标签为准）。",apply:"重点喷嫩梢、叶背和虫群聚集处；果树花期、蜂场周边慎用，避开高温强光。",phi:"按标签（果树多要求14天以上，采前慎用）",note:"与噻虫嗪、呋虫胺同属新烟碱类，需与氟啶虫酰胺、吡蚜酮等不同机理轮换，不要连续单用。"},
+{name:"啶虫脒",group:"新烟碱类",moa:"4A组·烟碱型乙酰胆碱受体",type:"chong",content:"常见3%乳油、20%可溶粉等",target:"蚜虫、蓟马、粉虱",use:"新烟碱类，触杀兼胃毒，渗透性好。",stage:"蚜虫初发、新梢抽发期。",ratio:"常见3%制剂1500—2000倍。",apply:"温度偏低时效果波动，宜在气温较高时段施药，喷透叶背。",phi:"按标签",note:"与新烟碱类内轮换意义不大，应与吡蚜酮、氟啶虫酰胺错开。"},
+{name:"噻虫嗪",group:"新烟碱类",moa:"4A组·烟碱型乙酰胆碱受体",type:"chong",content:"常见25%水分散粒剂",target:"蚜虫、木虱、飞虱、地下害虫",use:"内吸性极强，可灌根可叶喷，持效较长。",stage:"萌芽期、新梢期、柑橘木虱防控期。",ratio:"常见25%制剂4000—6000倍；灌根按标签亩用量。",apply:"叶喷打透新梢；灌根需结合土壤墒情，雨后补施。",phi:"按标签",note:"柑橘黄龙病区防木虱常用，注意与螺虫乙酯轮换。"},
+{name:"烯啶虫胺",group:"新烟碱类",moa:"4A组·烟碱型乙酰胆碱受体",type:"chong",content:"常见10%、20%可溶粒剂",target:"蚜虫、粉虱、蓟马",use:"新烟碱类，速效性好，优于吡虫啉的击倒速度。",stage:"刺吸害虫上梢初期至盛发前。",ratio:"常见10%制剂2000—3000倍。",apply:"喷嫩梢叶背，虫量高时7天左右补一次（以标签为准）。",phi:"按标签",note:"花期禁用于授粉期果园，对蜜蜂高风险。"},
+{name:"呋虫胺",group:"新烟碱类",moa:"4A组·烟碱型乙酰胆碱受体",type:"chong",content:"常见20%可溶粒剂、1%颗粒剂",target:"蚜虫、粉虱、木虱、蓟马、蚧壳虫若虫",use:"呋喃烟碱类，内吸双向传导，可喷可灌根。",stage:"新梢期、果实膨大期刺吸虫初发。",ratio:"常见20%制剂3000—4000倍。",apply:"叶喷打透；灌根防刺吸虫持效更长，避开雨天。",phi:"按标签",note:"与吡虫啉等常规新烟碱有交互抗性风险，注意轮换机理。"},
+{name:"氟啶虫酰胺",group:"吡啶酰胺类",moa:"29组·弦音器调节",type:"chong",group:"吡啶酰胺类",moa:"29组·弦音器调节",content:"常见10%水分散粒剂等，以实物为准",target:"抗性桃蚜、花椒油汗等刺吸害虫",use:"吡啶酰胺类，快速停止取食、拒食，对抗性蚜突出。",stage:"花后至幼果期、油汗上嫩梢初期。",ratio:"按标签核准倍数/亩用量，含量剂型不同需重算。",apply:"均匀打透嫩梢和叶背；见效表现为虫停止取食，不一定立即死虫。",phi:"按标签",note:"核对是否登记到对应果树和蚜虫，与吡蚜酮等轮换。"},
+{name:"吡蚜酮",group:"吡蚜酮类",moa:"9B组·口针阻塞",type:"chong",group:"吡蚜酮类",moa:"9B组·口针阻塞",content:"常见25%可湿性粉剂、50%水分散粒剂",target:"蚜虫、飞虱",use:"吡啶类，口针阻塞剂，害虫迅速停止取食。",stage:"蚜虫初发至盛发前。",ratio:"常见25%制剂2000—3000倍。",apply:"以虫口不再增长为判断指标，不宜期待快速死虫。",phi:"按标签",note:"与氟啶虫酰胺机理不同，可错开使用延缓抗性。"},
+{name:"螺虫乙酯",group:"吡咯/季酮酸",moa:"23组·脂质合成抑制",type:"chong",content:"常见22.4%悬浮剂",target:"蚧壳虫、粉虱、蚜虫、梨木虱",use:"季酮酸类，双向内吸，杀若虫并抑制产卵，持效长。",stage:"蚧壳虫/木虱若虫孵化盛期。",ratio:"常见3000—4000倍。",apply:"速效慢，需提前用；打透枝干和新梢。",phi:"按标签",note:"与噻嗪酮（杀若虫）错开，避免同季重复同类机理。"},
+{name:"噻嗪酮",group:"昆虫生长调节",moa:"15/16组·几丁质合成抑制",type:"chong",content:"常见25%可湿性粉剂",target:"蚧壳虫若虫、粉虱、飞虱",use:"抑制几丁质合成，杀若虫，对成虫效果弱。",stage:"若虫孵化盛期（抓时期比抓药更关键）。",ratio:"常见25%制剂1000—1500倍。",apply:"喷枝干、叶背虫体集中处；成虫期用药基本无效。",phi:"按标签",note:"对鱼类有毒，水体周边慎用；与矿物油清园配合效果更好。"},
+{name:"虱螨脲",group:"昆虫生长调节",moa:"15/16组·几丁质合成抑制",type:"chong",content:"常见5%悬浮剂、乳油",target:"食心虫、卷叶蛾、潜叶蛾的卵和低龄幼虫",use:"苯甲酰脲类，杀卵+抑制蜕皮，持效长。",stage:"成虫产卵高峰、卵孵化初期。",ratio:"常见5%制剂1500—2000倍。",apply:"卵高峰期提前用，喷果面、萼洼、嫩梢；配合速效药打已孵幼虫。",phi:"按标签",note:"对天敌较安全，适合生防果园；不与碱性药混。"},
+{name:"甲维盐（甲氨基阿维菌素苯甲酸盐）",group:"阿维菌素类",moa:"6组·氯离子通道激活",type:"chong",content:"常见1%、5%等乳油/水分散粒剂",target:"食心虫、卷叶蛾、潜叶蛾等鳞翅目低龄幼虫",use:"胃毒为主兼触杀，干扰神经传导，打小龄幼虫效果好。",stage:"诱蛾高峰后卵孵化至低龄幼虫期。",ratio:"常见5%制剂3000—5000倍。",apply:"傍晚或阴天施药，喷果面、萼洼和叶片正反面；配合性诱、糖醋液监测。",phi:"按标签（采前注意间隔）",note:"对蜜蜂、水生生物高风险；花期禁，不与碱性药混用。"},
+{name:"氯虫苯甲酰胺",group:"双酰胺类",moa:"28组·鱼尼丁受体",type:"chong",content:"常见200g/L悬浮剂、5%悬浮剂",target:"桃小食心虫、卷叶蛾、钻蛀性害虫",use:"双酰胺类，作用于鱼尼丁受体，胃毒为主，持效长。",stage:"成虫高峰后、卵孵关键期（钻蛀前）。",ratio:"常见200g/L制剂3000—5000倍。",apply:"树冠内膛、果部和嫩梢打匀；害虫钻入果内后药效大打折扣。",phi:"按标签",note:"与甲维盐、茚虫威轮换，避免双酰胺类连年单用。"},
+{name:"茚虫威",group:"噁二嗪类",moa:"22A组·钠通道阻断",type:"chong",group:"噁二嗪类",moa:"22A组·钠通道阻断",content:"常见15%悬浮剂",target:"卷叶蛾、食心虫、斜纹夜蛾",use:"噁二嗪类，触杀+胃毒，钠通道阻滞，速效性好。",stage:"低龄幼虫盛期。",ratio:"常见15%制剂3000倍左右。",apply:"喷透冠内叶片和果面，傍晚施药更佳。",phi:"按标签",note:"与甲维盐、氯虫苯甲酰胺轮换，减缓抗性。"},
+{name:"虫螨腈",group:"吡咯/季酮酸",moa:"23组·脂质合成抑制",type:"chong",content:"常见10%、20%悬浮剂",target:"食心虫、红蜘蛛、蓟马、小菜蛾",use:"芳基吡咯类，线粒体氧化磷酸化抑制剂，杀虫杀螨双效。",stage:"虫螨并发期、低龄幼虫期。",ratio:"常见10%制剂1000—1500倍。",apply:"均匀喷雾，避免高温强光时段；安全间隔偏长，采前慎用。",phi:"按标签（偏长）",note:"对蜜蜂、鱼类高毒，花期禁用；不可与碱性药混用。"},
+{name:"高效氯氟氰菊酯",group:"拟除虫菊酯",moa:"3A组·钠通道",type:"chong",content:"常见2.5%水乳剂/乳油",target:"广谱，咀嚼式与部分刺吸害虫",use:"拟除虫菊酯，触杀胃毒，击倒快。",stage:"虫口快速上升需压虫时。",ratio:"常见2.5%制剂2000—3000倍。",apply:"喷透树冠；不超浓度、不连续多次使用。",phi:"按标签",note:"易伤天敌、诱发红蜘蛛再猖獗；花期禁用，果园尽量少用并轮换。"},
+{name:"苏云金杆菌（Bt）",group:"抗生素/生物源",moa:"多作用点·生物源",type:"chong",content:"按活孢数（可湿性粉剂/悬浮剂）",target:"卷叶蛾、食心虫等鳞翅目低龄幼虫",use:"生物杀虫剂，胃毒，幼虫取食后停止危害。",stage:"卵孵化盛期、低龄幼虫期提前用。",ratio:"按标签活孢数折算倍数。",apply:"傍晚或阴天喷，避免强紫外线；喷透叶片嫩梢。",phi:"一般无（生物农药，仍以标签为准）",note:"不可与杀菌剂、碱性药同桶；见效慢，需提前预防性使用。"},
+{name:"金龟子绿僵菌",group:"抗生素/生物源",moa:"多作用点·生物源",type:"chong",content:"按孢子数（油悬浮剂等）",target:"蛴螬、蚜虫、蓟马等",use:"真菌生防，虫体接触后侵入致死，有二次侵染。",stage:"土壤害虫发生期、刺吸虫初发（高湿条件）。",ratio:"按标签孢子含量折算。",apply:"高湿、阴天施用效果好；灌根防蛴螬。",phi:"—",note:"严禁与杀菌剂同桶或前后紧接使用。"},
+// ---------- 杀螨 ----------
+{name:"阿维菌素",group:"阿维菌素类",moa:"6组·氯离子通道激活",type:"man",content:"常见1.8%、5%乳油",target:"红蜘蛛、二斑叶螨、潜叶蛾、锈壁虱",use:"大环内酯，触杀胃毒，成螨速效性较好。",stage:"螨量上升期、高温干旱前后。",ratio:"常见1.8%制剂3000—4000倍。",apply:"喷叶背为主，打透内膛；气温20—30℃效果较好。",phi:"按标签（采前注意）",note:"抗性较重，须与乙螨唑、螺螨酯、联苯肼酯轮换；对蜜蜂鱼类高毒。"},
+{name:"哒螨灵",group:"杀螨剂A",moa:"代谢/生长型杀螨",type:"man",content:"常见15%、20%、40%可湿性粉剂等，以实物为准",target:"红蜘蛛各螨态（以成若螨为主），具体看登记",dose:"",ratio:"按核准标签倍数，不统一套用；核对是否登记到该果树。",use:"哒嗪酮类，触杀型杀螨，无内吸，速效较好。",stage:"螨口初升至盛发期。",apply:"全株打透、重点叶背；不与石硫合剂、波尔多液等碱性药随意混用。",phi:"按具体产品标签",note:"对蜜蜂、水生生物高风险，花期禁用；多年使用抗性明显，注意轮换。"},
+{name:"乙螨唑",type:"man",group:"二苯基噁唑啉",moa:"10B组·螨生长抑制",content:"常见110g/L悬浮剂",target:"螨卵、幼若螨",use:"噁唑啉类，杀卵抑蜕皮，对成螨效果弱。",stage:"螨卵初现、螨量低时提前用。",ratio:"常见4000—6000倍。",apply:"叶背喷透，与速效成螨药（阿维、联苯肼酯）搭配。",phi:"按标签",note:"不要在高温成螨爆发时单用。"},
+{name:"阿维·乙螨唑",type:"man",group:"复配（阿维+乙螨唑）",moa:"6+10B组·复配",content:"常见复配悬浮剂",target:"卵、幼若螨、成螨（各螨态兼治）",use:"速效+持效复配，延缓抗性。",stage:"螨量初发至上升期。",ratio:"按标签倍数。",apply:"叶背均匀喷雾，一次压低螨口基数。",phi:"按标签",note:"同一季不要多次重复使用该复配，需换机理。"},
+{name:"螺螨酯",group:"吡咯/季酮酸",moa:"23组·脂质合成抑制",type:"man",content:"常见240g/L悬浮剂",target:"螨卵、幼螨，压低螨口基数",use:"季酮酸类，抑制螨类脂肪合成，持效长、速效慢。",stage:"花后螨卵初现期，提前预防。",ratio:"常见4000—5000倍。",apply:"花后尽快用，打透叶背；爆发期需配速效药。",phi:"按标签",note:"与螺虫乙酯同属季酮酸类，注意机理重复。"},
+{name:"联苯肼酯",type:"man",group:"联苯肼酯类",moa:"20D组·线粒体复合体III",content:"常见43%悬浮剂",target:"成螨、若螨（二斑叶螨、红蜘蛛）",use:"联苯肼类，触杀，各螨态有效，速效较好。",stage:"螨量爆发应急。",ratio:"按标签倍数。",apply:"全株打透，重点叶背和果面。",phi:"按标签",note:"与阿维菌素、乙螨唑轮换，避免连用两次以上。"},
+{name:"炔螨特",group:"杀螨剂A",moa:"代谢/生长型杀螨",type:"man",content:"常见73%乳油",target:"成螨、若螨",use:"有机硫杀螨剂，触杀，高温药效强。",stage:"螨口盛发期（避开嫩梢高温敏感期）。",ratio:"按标签倍数，常见2000倍以上。",apply:"高温、嫩梢期、幼果敏感品种易药害，务必先小面积试。",phi:"按标签",note:"幼果期、高温>30℃慎用；不与碱性药混。"},
+{name:"噻螨酮",group:"杀螨剂A",moa:"代谢/生长型杀螨",type:"man",content:"常见5%乳油/可湿粉",target:"螨卵、幼若螨（成螨弱）",use:"噻唑烷酮类，杀卵抑幼。",stage:"螨卵期提前预防。",ratio:"按标签倍数。",apply:"提前用，爆发期不宜单用。",phi:"按标签",note:"与乙螨唑机理近似，轮换时错开。"},
+{name:"矿物油",group:"矿物油/物理",moa:"物理窒息·抗性风险极低",type:"man",group:"矿物油/物理",moa:"物理窒息·抗性风险极低",content:"常见97%矿物油乳油",target:"越冬虫卵、螨卵、蚧壳虫",use:"物理窒息，清园兼杀卵，兼治白粉病。",stage:"休眠期至萌芽前清园。",ratio:"休眠期按标签常见80—100倍，生长期需更稀（以标签为准）。",apply:"喷透枝干；高温、幼果期、花期禁用，敏感品种先试。",phi:"—",note:"与石硫合剂需间隔使用（一般15天以上），不可随意混配。"},
+{name:"石硫合剂",group:"无机/铜制剂",moa:"多作用点·保护性",type:"man",content:"常见29%水剂、晶体熬制（波美度计）",target:"越冬病菌、螨卵、蚧壳虫，清园杀菌杀螨",use:"强碱性无机硫，杀菌杀螨杀卵。",stage:"落叶后至萌芽前清园；生长期低浓度须谨慎。",ratio:"休眠期常见3—5波美度，生长期0.2—0.3波美度（按标签）。",apply:"喷枝干至淋洗；气温>32℃或<4℃不用。",phi:"—",note:"强碱，不与大多数农药、叶面肥、波尔多液混用；与矿物油间隔15天以上。"},
+// ---------- 杀菌 ----------
+{name:"代森锰锌",group:"二硫代氨基甲酸酯",moa:"多作用点·保护性",type:"jun",content:"常见80%可湿性粉剂",target:"褐斑病、炭疽病、斑点落叶病等（保护）",use:"有机硫保护性杀菌剂，多位点，抗性风险低。",stage:"雨前保护、发病前预防。",ratio:"常见600—800倍。",apply:"雨前喷，喷匀果面叶片；发病后需配内吸治疗剂。",phi:"按标签（采前注意间隔）",note:"不能与碱性药、铜制剂随意混；高温高湿幼果期注意浓度。"},
+{name:"甲基硫菌灵",group:"苯并咪唑",moa:"1组·微管蛋白",type:"jun",content:"常见70%可湿性粉剂",target:"腐烂病、叶斑、白粉等辅助治疗",use:"苯并咪唑内吸杀菌，兼有保护治疗。",stage:"发病初期。",ratio:"常见800—1000倍。",apply:"发病初喷施或涂抹伤口（腐烂病刮治后）。",phi:"按标签",note:"抗性普遍，与多菌灵有交互抗性，不宜连用。"},
+{name:"苯醚甲环唑",group:"三唑类杀菌",moa:"3组·甾醇合成抑制",type:"jun",content:"常见10%水分散粒剂、25%乳油",target:"白粉病、炭疽病、斑点落叶、黑星病",use:"三唑类，内吸治疗，兼具保护。",stage:"发病初期至盛发前。",ratio:"常见10%制剂1500—2000倍。",apply:"喷透叶片果面；严格控浓度，过量抑制新梢生长。",phi:"按标签",note:"三唑类同季累计用量要控制；幼嫩组织敏感期慎用。"},
+{name:"戊唑醇",group:"三唑类杀菌",moa:"3组·甾醇合成抑制",type:"jun",content:"常见43%悬浮剂",target:"白粉病、锈病、斑点落叶病、褐斑病",use:"三唑类，强内吸治疗，持效较长。",stage:"发病初期。",ratio:"常见43%制剂3000—4000倍。",apply:"严格按浓度，避免抑梢；与保护剂交替使用。",phi:"按标签",note:"膨果期用量过大会影响果实膨大，注意树势。"},
+{name:"己唑醇",group:"三唑类杀菌",moa:"3组·甾醇合成抑制",type:"jun",content:"常见10%、30%悬浮剂",target:"白粉病、黑星病、锈病",use:"三唑类，内吸治疗，活性高。",stage:"发病初期。",ratio:"常见2000—3000倍（按含量）。",apply:"控浓度，避免高温期使用。",phi:"按标签",note:"与苯醚甲环唑、戊唑醇同属三唑类，注意累计用量和轮换。"},
+{name:"腈菌唑",group:"三唑类杀菌",moa:"3组·甾醇合成抑制",type:"jun",content:"常见12.5%乳油",target:"白粉病、黑星病、炭疽病",use:"三唑类，内吸治疗，兼杀部分螨卵。",stage:"发病初期。",ratio:"常见2000—3000倍。",apply:"果面敏感期慎用，避免药斑。",phi:"按标签",note:"套袋后果面风险降低，可优先袋后使用。"},
+{name:"氟硅唑",group:"三唑类杀菌",moa:"3组·甾醇合成抑制",type:"jun",content:"常见40%乳油",target:"黑星病、白粉病、锈病",use:"三唑类，强内吸，治疗活性高。",stage:"发病初期（梨黑星病常用）。",ratio:"常见6000—8000倍，严格控浓度。",apply:"浓度过高易抑梢、果面锈；先试后用。",phi:"按标签",note:"幼果期慎用；同季三唑类总量控制。"},
+{name:"吡唑醚菌酯",group:"甲氧基丙烯酸酯",moa:"11组·QoI呼吸抑制",type:"jun",content:"常见25%悬浮剂/乳油",target:"褐斑、霜霉、黑星、白粉，兼延缓叶片衰老",use:"甲氧基丙烯酸酯类（QoI），保护为主兼一定内吸。",stage:"发病前保护至初发期。",ratio:"常见1500—2000倍。",apply:"雨前保护效果好；与其它机理药剂交替，不要单用。",phi:"按标签",note:"QoI类抗性风险高，同季使用不超过标签次数。"},
+{name:"嘧菌酯",group:"甲氧基丙烯酸酯",moa:"11组·QoI呼吸抑制",type:"jun",content:"常见250g/L悬浮剂",target:"广谱真菌病害（霜霉、炭疽、叶斑）",use:"QoI类，保护兼治疗，渗透性强。",stage:"发病前至初期。",ratio:"按标签倍数，常见1000—1500倍。",apply:"不与强渗透剂、乳油类随意叠加，易药害。",phi:"按标签",note:"与吡唑醚菌酯同属QoI，避免连续使用。"},
+{name:"嘧霉胺",group:"苯胺基嘧啶类",moa:"9组·蛋氨酸合成",type:"jun",content:"常见40%悬浮剂",target:"灰霉病（花期、幼果期）",use:"苯胺基嘧啶类，对灰霉针对性强。",stage:"花期、幼果期灰霉初发。",ratio:"常见1000—1500倍。",apply:"喷花器和幼果；与腐霉利、啶酰菌胺轮换。",phi:"按标签",note:"该类抗性较重，务必轮换机理。"},
+{name:"腐霉利",group:"二甲酰亚胺",moa:"2组·渗透信号转导",type:"jun",content:"常见50%可湿性粉剂",target:"灰霉病、菌核病",use:"二甲酰亚胺类，保护兼治疗。",stage:"花期至幼果期。",ratio:"常见1000—1500倍。",apply:"喷花果部位，雨后补防。",phi:"按标签（采前间隔注意）",note:"抗性较重，不与嘧霉胺连续单用。"},
+{name:"啶酰菌胺",group:"SDHI酰胺",moa:"7组·琥珀酸脱氢酶抑制",type:"jun",content:"常见50%水分散粒剂",target:"灰霉病、白粉病",use:"琥珀酸脱氢酶抑制剂（SDHI），新型，抗性水平低。",stage:"花期、幼果期灰霉防治。",ratio:"常见1000—1500倍。",apply:"与其它机理轮换，用作关键期保障。",phi:"按标签",note:"成本较高，放在花期关键窗口使用。"},
+{name:"烯酰吗啉",group:"CAA酰胺类",moa:"40组·纤维素合成",type:"jun",content:"常见50%水分散粒剂",target:"霜霉病、疫病（卵菌）",use:"肉桂酸类，对卵菌特效，内吸治疗。",stage:"高湿、雨后霜霉初发。",ratio:"常见1500—2000倍。",apply:"雨后及时补喷，喷叶背；葡萄霜霉重点药。",phi:"按标签",note:"与霜霉威、代森锰锌交替，延缓抗性。"},
+{name:"霜霉威盐酸盐",group:"氨基甲酸酯类",moa:"44组·核酸合成",type:"jun",content:"常见72.2%水剂",target:"霜霉病、疫霉病",use:"氨基甲酸酯类，内吸，保护治疗兼有。",stage:"高湿多雨期预防。",ratio:"常见800—1000倍。",apply:"叶喷或灌根，雨后补施。",phi:"按标签",note:"与烯酰吗啉轮换，保护剂打底。"},
+{name:"咪鲜胺",type:"jun",group:"咪唑类",moa:"3组·甾醇合成抑制",content:"常见25%、45%乳油",target:"炭疽病、蒂腐，采后防腐保鲜",use:"咪唑类，内吸，抑制孢子萌发。",stage:"幼果期防炭疽、采收前后处理。",ratio:"常见1000—1500倍。",apply:"采后处理须核对登记和允许残留；果实蘸/喷后晾干。",phi:"按标签",note:"采后使用要看登记作物和出口国残留要求。"},
+{name:"春雷霉素",group:"抗生素/生物源",moa:"多作用点·生物源",type:"jun",content:"常见2%、4%、6%可湿粉/水剂",target:"细菌性穿孔病、溃疡病、角斑病",use:"农用抗生素，对细菌病害有效。",stage:"雨季、台风后细菌病高发期，雨前预防。",ratio:"常见1000—1500倍。",apply:"雨前喷，雨后补；与铜制剂交替。",phi:"按标签",note:"生物源，避免与强碱性药混用。"},
+{name:"中生菌素",group:"抗生素/生物源",moa:"多作用点·生物源",type:"jun",content:"常见3%可湿性粉剂",target:"细菌性穿孔、溃疡、软腐",use:"抗生素类杀菌剂，抑制细菌蛋白合成。",stage:"细菌病初发。",ratio:"按标签倍数。",apply:"安全期短，采前可用（以标签为准）；喷施均匀。",phi:"按标签",note:"与噻唑锌、喹啉铜轮换。"},
+{name:"噻唑锌",group:"无机/铜制剂",moa:"多作用点·保护性",type:"jun",content:"常见20%悬浮剂",target:"细菌性穿孔病、溃疡病",use:"有机铜噻唑类，杀细菌兼诱导抗性。",stage:"花后至雨季细菌病防控期。",ratio:"常见500—700倍。",apply:"较安全，花果期亦可用（以标签为准）。",phi:"按标签",note:"与无机铜交替，避免铜累积药害。"},
+{name:"喹啉铜",group:"无机/铜制剂",moa:"多作用点·保护性",type:"jun",content:"常见33.5%悬浮剂",target:"细菌性穿孔、角斑、疫病",use:"有机铜，保护性杀菌，混配性较好。",stage:"雨季细菌病预防期。",ratio:"常见1000—1500倍。",apply:"高温、嫩梢期先试再用，避免与强酸强碱混。",phi:"按标签",note:"与噻唑锌、中生菌素轮换。"},
+{name:"氢氧化铜",group:"无机/铜制剂",moa:"多作用点·保护性",type:"jun",content:"常见77%可湿性粉剂",target:"细菌性穿孔、角斑病",use:"无机铜保护剂，多位点，抗性风险低。",stage:"休眠期清园、雨季前保护。",ratio:"常见600—800倍。",apply:"高温、花期、幼果期易药害，慎用；不与酸性药、叶面肥混。",phi:"按标签",note:"同季铜制剂累计用量要控制，防铜累积。"},
+{name:"多抗霉素",group:"抗生素/生物源",moa:"多作用点·生物源",type:"jun",content:"常见3%、10%可湿性粉剂",target:"斑点落叶病、灰霉病",use:"生物源杀菌剂，干扰病菌细胞壁合成。",stage:"发病初期。",ratio:"常见500—1000倍。",apply:"与化学药交替使用，安全低残留。",phi:"按标签",note:"不宜与强碱性农药混用。"},
+{name:"枯草芽孢杆菌",type:"jun",group:"微生物杀菌",moa:"多作用点·生物源",content:"按活菌数（可湿粉/水剂）",target:"土传病害、灰霉、白粉（生物抑菌）",use:"生防菌，竞争占位+产生抗菌物质，兼促根。",stage:"花期前后、根部病害预防。",ratio:"按标签活菌数折算。",apply:"傍晚施用，不与杀菌剂同桶，间隔3—5天。",phi:"—",note:"需活菌存活，避免暴晒、与铜制剂混配。"},
+{name:"香菇多糖",group:"诱抗多糖类",moa:"诱导抗性",type:"jun",group:"诱抗/多糖类",moa:"诱导抗性",content:"常见0.5%水剂",target:"病毒病辅助防控",use:"诱抗剂，诱导植株产生抗性。",stage:"蚜虫传毒期配合防蚜使用。",ratio:"按标签倍数。",apply:"配合防蚜（吡蚜酮、氟啶虫酰胺）才有效。",phi:"—",note:"不能直接杀病毒，重在预防。"},
+// ---------- 除草 ----------
+{name:"草铵膦",group:"膦酸类除草",moa:"10组·谷氨酰胺合成抑制",type:"cao",group:"膦酸类除草",moa:"10组·谷氨酰胺合成抑制",content:"常见200g/L水剂",target:"行间一年生及多年生杂草（灭生性）",use:"触杀灭生，传导弱，见效较快。",stage:"杂草3—5叶期、行间定向喷雾。",ratio:"按标签亩用量，按草龄调整。",apply:"必须加防护罩定向喷，严禁飘移到果树绿叶和幼树。",phi:"—",note:"雨后效果下降；不用于树盘浅根区过量使用。"},
+{name:"草甘膦",group:"膦酸类除草",moa:"9组·EPSP合成酶抑制",type:"cao",group:"膦酸类除草",moa:"9组·EPSP合成酶抑制",content:"常见41%异丙胺盐水剂",target:"灭生性除草（行间）",use:"内吸传导灭生，杀根较彻底，见效慢。",stage:"杂草旺长期。",ratio:"按标签亩用量。",apply:"严格定向，避免漂移；果树滴水线内慎用（伤根）。",phi:"—",note:"多地果园推广以草覆草/生草制，减少灭生性除草剂依赖。"},
+{name:"精喹禾灵",group:"芳氧苯氧丙酸酯",moa:"1组·ACC酶抑制",type:"cao",group:"芳氧苯氧丙酸酯",moa:"1组·ACC酶抑制",content:"常见5%、10%乳油",target:"禾本科杂草（马唐、狗尾草）",use:"芳氧苯氧丙酸类，选择性茎叶处理。",stage:"禾草3—5叶期。",ratio:"按标签亩用量。",apply:"对阔叶作物安全，喷杂草茎叶；加助剂效果更稳。",phi:"—",note:"只对禾本科有效，阔叶杂草需换药。"},
+{name:"二甲戊灵",group:"二硝基苯胺",moa:"3组·微管抑制（芽前）",type:"cao",group:"二硝基苯胺",moa:"3组·微管抑制（芽前）",content:"常见33%乳油",target:"一年生禾草及部分阔叶草（土壤封闭）",use:"二硝基苯胺类，土壤封闭，抑制幼芽。",stage:"春草出土前，地面无草时施用。",ratio:"按标签亩用量，兑水喷地表。",apply:"施后浅混土效果更稳；已出草无效。",phi:"—",note:"不与种子直播作物同期使用；避免接触幼树叶片。"},
+// ---------- 调节剂 ----------
+{name:"芸苔素内酯",group:"植物生长调节",moa:"激素型调节",type:"tiao",group:"植物生长调节",moa:"激素型调节",content:"常见0.01%乳油/水剂",target:"抗逆、缓解药害、促进坐果",use:"植物内源激素类，增强抗逆和光合。",stage:"花期、幼果期、冻害/药害后。",ratio:"常见0.01%制剂3000—5000倍。",apply:"可配叶面肥同喷；不叠加多种激素。",phi:"—",note:"不是万能解药，重在提前预防性使用。"},
+{name:"复硝酚钠",group:"植物生长调节",moa:"激素型调节",type:"tiao",group:"植物生长调节",moa:"激素型调节",content:"常见1.8%水剂",target:"促根提势、缓解弱树",use:"复配型调节剂，促生长、提高代谢。",stage:"萌芽前后、花前。",ratio:"常见3000—6000倍，严控浓度。",apply:"浓度过易徒长，弱树可用、旺树不用。",phi:"—",note:"不与碱性药混。"},
+{name:"多效唑",group:"三唑类调节",moa:"赤霉素合成抑制",type:"tiao",group:"三唑类调节",moa:"赤霉素合成抑制",content:"常见15%可湿性粉剂",target:"控旺促花、缩短节间",use:"三唑类延缓剂，抑制赤霉素合成。",stage:"新梢旺长期（桃、樱桃常见）。",ratio:"按树势和标签，常见土施/叶喷两种。",apply:"弱树、老树禁用；过量多年残留影响树势。",phi:"—",note:"严格控量，宁少勿多，残效期长。"},
+{name:"磷酸二氢钾+硼肥",group:"叶面肥",moa:"营养补充·非农药",type:"tiao",group:"叶面肥",moa:"营养补充·非农药",content:"叶面肥（0.2%—0.3%磷酸二氢钾＋流体硼）",target:"促花保果、增甜转色",use:"补磷钾硼，提高坐果和糖度。",stage:"花前喷硼、膨果转色期喷钾。",ratio:"磷酸二氢钾0.2%—0.3%，硼按标签（过量中毒）。",apply:"傍晚喷，避开高温和花期正午；与钙肥分开时段喷。",phi:"—",note:"硼过量易中毒，宁少勿多。"},
+{name:"氨基寡糖素",group:"诱抗剂",moa:"诱导抗性",type:"tiao",group:"诱抗剂",moa:"诱导抗性",content:"常见5%水剂",target:"诱导抗性、促生",use:"免疫诱抗剂，配合防病减药。",stage:"病害高发季前、花期前后。",ratio:"常见800—1000倍。",apply:"与杀菌剂交替，作为减药方案一环。",phi:"—",note:"不能替代杀菌剂治疗。"},
+{name:"赤霉酸（920）",group:"植物生长调节",moa:"赤霉素类调节",type:"tiao",group:"植物生长调节",moa:"赤霉素类调节",content:"常见3%、20%可溶粉/乳油",target:"保果、无核、拉长果穗（葡萄等）",use:"赤霉素类，促进细胞伸长、保果。",stage:"葡萄花前花后、坐果期（窗口极窄）。",ratio:"严格按品种标签浓度（ppm），差异极大。",apply:"浓度、时期必须精准，过量徒长、果梗硬化。",phi:"—",note:"不同品种浓度差别大，务必先小面积试验。"},
+{name:"乙烯利",group:"植物生长调节",moa:"乙烯释放剂",type:"tiao",group:"植物生长调节",moa:"乙烯释放剂",content:"常见40%水剂",target:"催熟、促花（特定作物）",use:"释放乙烯，促进成熟和脱落。",stage:"采收前催熟（按作物标签）。",ratio:"严格按标签浓度，果树需谨慎。",apply:"用量不当极易落叶落果，先试后用。",phi:"注意",note:"果树上使用窗口窄，不建议新手自行加大浓度。"},
+// ---------- 红线禁限用 ----------
+{name:"甲拌磷（3911）",group:"有机磷类",moa:"1B组·乙酰胆碱酯酶抑制",type:"jin",content:"高毒有机磷",target:"红线禁限用",use:"曾用于拌种/土壤，现瓜果蔬菜严禁。",stage:"严禁",ratio:"严禁使用",apply:"任何果树、瓜果蔬菜上违规使用均属违法。",phi:"—",note:"高毒禁限用农药，严禁违规用于瓜果。"},
+{name:"氧乐果",type:"jin",group:"有机磷类",moa:"1B组·乙酰胆碱酯酶抑制",content:"高毒有机磷",target:"红线禁限用",use:"曾广谱杀虫，果树蔬菜已禁限。",stage:"严禁",ratio:"严禁违规使用",apply:"不得在果树、蔬菜上使用。",phi:"—",note:"认现行禁限用公告，别买来源不明产品。"},
+{name:"克百威（呋喃丹）",group:"有机磷类",moa:"1B组·乙酰胆碱酯酶抑制",type:"jin",content:"高毒氨基甲酸酯",target:"红线禁限用",use:"曾用于地下害虫、土壤处理。",stage:"严禁",ratio:"严禁使用",apply:"瓜果、蔬菜禁用，果树下也不得使用。",phi:"—",note:"属高毒禁限用农药。"},
+{name:"水胺硫磷",type:"jin",group:"有机磷类",moa:"1B组·乙酰胆碱酯酶抑制",content:"高毒有机磷",target:"红线禁限用",use:"已淘汰，不得销售使用。",stage:"严禁",ratio:"禁用",apply:"不要购买和使用。",phi:"—",note:"淘汰农药。"},
+{name:"毒死蜱",group:"有机磷类",moa:"1B组·乙酰胆碱酯酶抑制",type:"jin",content:"曾广谱有机磷",target:"果树、蔬菜多已禁限用",use:"曾用于多种害虫，现限制严格。",stage:"严禁违规",ratio:"严禁违规使用",apply:"以现行农业农村部公告为准，果树蔬菜严格限用。",phi:"—",note:"购买前核对登记作物和现行公告。"},
+{name:"三唑磷 / 乙酰甲胺磷",group:"有机磷类",moa:"1B组·乙酰胆碱酯酶抑制",type:"jin",content:"高毒/限制有机磷",target:"红线禁限用",use:"瓜果蔬菜禁用或严格限制。",stage:"严禁",ratio:"严禁",apply:"不得用于果树蔬菜。",phi:"—",note:"认现行公告。"},
+{name:"多菌灵（超范围使用）",group:"苯并咪唑",moa:"1组·微管蛋白",type:"jin",content:"部分作物/用途已禁",target:"红线提醒",use:"防病可用但须核对登记，抗性普遍。",stage:"注意",ratio:"按登记范围",apply:"超范围使用、采前滥用属违规；建议轮换其它机理。",phi:"按标签",note:"部分用途已禁，买前核证号与登记作物。"}
+];
+var fertilizerData=[{name:"尿素",type:"dl",n:"N 46%",cat:"酰胺态氮",speed:"快(3—7天)",dis:"中性·水溶性好",use:"速效氮，返青、膨果提苗",dose:"追施 10—20kg/亩；叶面 0.3%",cost:"低",stage:"萌芽前、采后基肥补充",mix:"可与多数农药混，不与强碱混",risk:"地表撒施挥发损失大；含缩二脲高时烧根，勿与种子/幼根直接接触",phi:"—"},{name:"硫酸铵",type:"dl",n:"N 20—21% + S 24%",cat:"铵态氮",speed:"快",dis:"酸性·生理酸性肥",use:"补氮兼补硫，喜酸作物适用",dose:"15—25kg/亩",cost:"低",stage:"春季追肥",mix:"忌与石灰、草木灰等同用",risk:"酸性土长期单用加重酸化，石灰性土易挥发",phi:"—"},{name:"硝酸铵钙",type:"dl",n:"N 15.5% + CaO 26%",cat:"硝态氮+钙",speed:"很快(1—3天)",dis:"弱碱·水溶",use:"速效补氮补钙，防苦痘",dose:"冲施 5—10kg/亩",cost:"中",stage:"幼果期、采后",mix:"不与磷酸根高浓度同桶(易沉淀)",risk:"不拌种、不可与有机肥高温堆沤；储存防潮",phi:"—"},{name:"磷酸二铵(DAP)",type:"dl",n:"N 18% + P₂O₅ 46%",cat:"高磷复合",speed:"中(需转化)",dis:"弱碱",use:"基肥主磷源，促根促花",dose:"基施 20—40kg/亩",cost:"中",stage:"秋施基肥、定植",mix:"不宜与钙肥、硫酸锌直接混",risk:"酸性土易被固定，建议配合有机肥/菌肥；不接触根系",phi:"—"},{name:"过磷酸钙",type:"dl",n:"P₂O₅ 12—18% + Ca + S",cat:"水溶性磷",speed:"中",dis:"酸性",use:"磷钙硫基肥，改土增钙",dose:"40—60kg/亩基施",cost:"低",stage:"秋施基肥",mix:"忌与碱性肥、钙镁磷肥混",risk:"与土接触面大才有效，宜集中沟施；勿与种子接触",phi:"—"},{name:"硫酸钾",type:"dl",n:"K₂O 50—52% + S 18%",cat:"无氯钾肥",speed:"中",dis:"酸性·水溶",use:"膨果增甜上色，果树首选钾",dose:"15—30kg/亩",cost:"中高",stage:"膨果—转色期",mix:"忌与钙肥高浓同桶",risk:"长期单用酸化土壤；雨水多的沙土分次施",phi:"—"},{name:"氯化钾",type:"dl",n:"K₂O 60%",cat:"含氯钾肥",speed:"中",dis:"中性",use:"便宜钾源",dose:"10—20kg/亩(非忌氯作物)",cost:"低",stage:"基肥为主",mix:"—",risk:"葡萄、柑橘、草莓、烟草等忌氯慎用；盐碱地不用，氯影响糖分和品质",phi:"—"},{name:"硝酸钾",type:"dl",n:"N 13.5% + K₂O 46%",cat:"硝态氮钾",speed:"快",dis:"中性·全水溶",use:"膨果期氮钾双补，冲施/叶面",dose:"冲施 5—8kg/亩；叶面 0.2—0.3%",cost:"中高",stage:"膨大—转色前",mix:"相容性好，可与多数农药混(先试)",risk:"临近采收过量会返青、降低着色；含硝酸盐，储运远离火源",phi:"采收前20天慎用高量"},{name:"磷酸二氢钾",type:"dl",n:"P₂O₅ 52% + K₂O 34%",cat:"高纯磷钾",speed:"快",dis:"酸性·全水溶",use:"叶面喷施促花芽、增糖着色、抗寒",dose:"叶面 0.2—0.3%，7—10天一次",cost:"中",stage:"花前、膨果、采后",mix:"与多数农药可混；不与铜制剂、强碱混",risk:"浓度过高烧叶；高温中午不喷，假货多需核执行标准",phi:"采前10—15天停"},{name:"硫酸镁",type:"zl",n:"MgO 16% + S 13%",cat:"中量元素",speed:"快",dis:"中性·水溶",use:"补镁，防老叶脉间黄化",dose:"叶面 0.5—1%；土施 5—10kg/亩",cost:"低",stage:"膨果期、黄化发生时",mix:"可与多数药肥混",risk:"酸性土缺镁普遍；钾过量会抑制镁吸收",phi:"—"},{name:"糖醇钙",type:"zl",n:"Ca ≥100—150g/L",cat:"有机螯合钙",speed:"较快(果面吸收)",dis:"中性",use:"幼果补钙，防苦痘、裂果、脐腐",dose:"1500—2000倍，连喷2—3次",cost:"中高",stage:"落花后—幼果膨大(关键40天)",mix:"不与含磷、硫、铜的制剂同桶",risk:"钙移动性差，必须直接喷果面；浓度过高灼伤果面",phi:"采前7天停"},{name:"流体硼",type:"zl",n:"B ≥100—150g/L",cat:"有机硼",speed:"快",dis:"中性",use:"促花粉管伸长，保花保果防缩果",dose:"1500—2000倍，花前+初花各一次",cost:"中",stage:"花前7天、盛花初期",mix:"与多数药肥相容；先小杯试",risk:"过量中毒致叶缘焦枯，宁少勿多；不与强碱混",phi:"—"},{name:"螯合锌(EDTA-Zn)",type:"zl",n:"Zn 14—15%",cat:"螯合微量元素",speed:"快",dis:"中性·稳定",use:"防小叶病、簇叶，促生长素合成",dose:"叶面 1000—1500倍",cost:"中",stage:"萌芽前后",mix:"pH 4—9稳定，相容性较好",risk:"高价产品注意看螯合态标注，硫酸锌便宜但易沉淀",phi:"—"},{name:"螯合铁(EDDHA-Fe)",type:"zl",n:"Fe 6%",cat:"邻位羟基螯合铁",speed:"中",dis:"pH3—10稳定",use:"矫正缺铁黄化(新叶黄白化)",dose:"灌根 1—2g/株；叶面EDTA铁1000倍",cost:"高",stage:"新梢黄化期",mix:"与多数药肥混，避免强碱",risk:"石灰性土优先EDDHA态，EDTA铁在碱性土易失效",phi:"—"},{name:"钼酸铵",type:"zl",n:"Mo 54%",cat:"微量元素",speed:"快",dis:"弱碱",use:"促根瘤固氮、花芽分化",dose:"叶面 0.05—0.1%",cost:"低",stage:"花前、苗期",mix:"—",risk:"用量极低，过量有毒性；精准称量",phi:"—"},{name:"腐熟农家肥",type:"yh",n:"N+P₂O₅+K₂O 约1—2% + 有机质30%+",cat:"有机肥",speed:"慢(1—3月)",dis:"改良土壤结构",use:"秋施基肥主力，改土保水",dose:"果园 2000—3000kg/亩(2—3吨)",cost:"低",stage:"采后9—10月(秋施最佳)",mix:"可配菌肥、少量氮磷肥",risk:"必须充分腐熟，未腐熟烧根带虫卵病菌；不宜地表撒施，开沟深施",phi:"—"},{name:"商品有机肥",type:"yh",n:"N+P₂O₅+K₂O ≥4—5%，有机质≥40%",cat:"精制有机肥",speed:"慢",dis:"符合NY 525标准",use:"替代农家肥，基肥提质",dose:"300—500kg/亩",cost:"中",stage:"秋施基肥",mix:"可与化肥同施减量",risk:"看登记证与有机质含量，劣质品掺土；重金属指标需合规",phi:"—"},{name:"矿源黄腐酸钾",type:"yh",n:"黄腐酸≥50%，K₂O 8—12%",cat:"腐植酸类",speed:"快(促根)",dis:"弱碱·水溶",use:"促根壮苗、提高肥效、抗逆",dose:"冲施 1—2kg/亩；叶面 1500倍",cost:"中",stage:"萌芽、膨果、采后",mix:"与多数肥药相容；强酸强碱降低效果",risk:"与高钙高镁同桶可能絮凝",phi:"—"},{name:"海藻精",type:"yh",n:"海藻酸15—20%+天然激素",cat:"生物刺激素",speed:"快",dis:"中性",use:"抗寒抗逆、促花保果、缓解药害",dose:"1500—3000倍叶喷",cost:"中高",stage:"花期、逆境前后",mix:"相容性好",risk:"不能替代肥料；低温冻害前3—5天用更稳",phi:"—"},{name:"鱼蛋白",type:"yh",n:"氨基酸/小肽≥30%",cat:"有机水溶肥",speed:"快",dis:"弱酸",use:"恢复树势、灾后复壮、增糖",dose:"冲施 3—5kg/亩；叶面800倍",cost:"中高",stage:"采后、膨果期",mix:"避免与强碱、铜制剂混",risk:"有腥味易招虫，注意密封储存",phi:"—"},{name:"微生物菌剂",type:"yh",n:"有效活菌≥2亿/g(枯草/地衣芽孢等)",cat:"微生物肥料",speed:"慢(需定殖)",dis:"依赖土壤环境",use:"改土、抗重茬、解磷解钾",dose:"2—5kg/亩随基肥或灌根",cost:"中",stage:"秋施基肥、早春",mix:"严禁与杀菌剂、强碱肥同桶同穴",risk:"高温暴晒失活，傍晚/阴天施用；与杀菌剂间隔7天以上",phi:"—"},{name:"甲壳素/壳聚糖",type:"yh",n:"壳聚糖≥3—5%",cat:"诱抗剂",speed:"中",dis:"弱酸",use:"诱导抗性、抑线虫、改善品质",dose:"800—1500倍叶喷或灌根",cost:"中",stage:"花后、膨果",mix:"与多数农药可混，先试配",risk:"不能替代杀菌剂，属辅助预防",phi:"—"},{name:"平衡水溶肥(20-20-20)",type:"shui",n:"N-P₂O₅-K₂O 20-20-20+TE",cat:"大量元素水溶肥",speed:"快",dis:"全水溶·EC值中",use:"生长期均衡供养，树势弱时使用",dose:"冲施 3—5kg/亩，7—10天一次",cost:"中",stage:"萌芽—新梢、采后恢复",mix:"与多数农药可混(先小试)",risk:"硬水区先加酸调pH 5.5—6.5；膨果期不宜长期用平衡型(氮偏多影响上色)",phi:"—"},{name:"高钾水溶肥(15-10-30)",type:"shui",n:"N-P₂O₅-K₂O 15-10-30+TE",cat:"大量元素水溶肥",speed:"快",dis:"全水溶",use:"膨果增糖上色核心肥",dose:"冲施 4—6kg/亩，7—10天一次",cost:"中高",stage:"硬核后—转色期",mix:"可搭配磷酸二氢钾叶喷",risk:"氮不足时叶片早衰，需看树势；过量钾抑制镁钙吸收",phi:"采收前15天停"},{name:"高磷水溶肥(10-50-10)",type:"shui",n:"N-P₂O₅-K₂O 10-50-10",cat:"大量元素水溶肥",speed:"快",dis:"全水溶",use:"促花芽分化、生根、花前补充",dose:"冲施 2—3kg/亩或叶面 800倍",cost:"中高",stage:"花前、花芽分化期(5—7月)",mix:"忌与钙肥同桶(生成磷酸钙沉淀)",risk:"浓度高易烧根，严格按量",phi:"—"},{name:"高氮水溶肥(30-10-10)",type:"shui",n:"N-P₂O₅-K₂O 30-10-10",cat:"大量元素水溶肥",speed:"快",dis:"全水溶",use:"早期提苗、恢复树势",dose:"冲施 3—5kg/亩",cost:"中",stage:"萌芽—新梢(仅限前期)",mix:"—",risk:"膨果后禁用，易徒长落果、影响上色与储藏",phi:"采前30天禁用"},{name:"含腐植酸水溶肥",type:"shui",n:"腐植酸≥3%，N-P-K≥20%",cat:"功能型水溶肥",speed:"快",dis:"弱碱",use:"养根护根、提高肥料利用率",dose:"冲施 3—5kg/亩",cost:"中",stage:"全生育期，生根关键期",mix:"避免与高钙高镁同桶",risk:"质量参差，看NY 1106标准",phi:"—"},{name:"生石灰",type:"tiao",n:"CaO ≥80%",cat:"土壤调理",speed:"慢",dis:"强碱",use:"调酸、消毒、补钙",dose:"50—100kg/亩(依pH而定)",cost:"低",stage:"冬季清园/休园期",mix:"不与铵态氮、菌肥、有机肥同施(间隔15天)",risk:"先测土pH，过量造成缺铁黄化；撒施后需翻土",phi:"—"},{name:"硅钙镁肥",type:"tiao",n:"SiO₂ 20%+ CaO 25%+ MgO 6%",cat:"土壤调理剂",speed:"慢",dis:"弱碱",use:"改土补中量、增强抗倒抗逆",dose:"50—100kg/亩基施",cost:"中",stage:"秋施基肥",mix:"—",risk:"不溶或微溶，须作基肥不作叶喷",phi:"—"},{name:"石膏(硫酸钙)",type:"tiao",n:"CaSO₄·2H₂O",cat:"土壤改良",speed:"慢",dis:"中性",use:"改良碱土、补钙不改pH剧烈",dose:"100—200kg/亩",cost:"低",stage:"休园期",mix:"—",risk:"仅适用于钠质碱土，酸性土不用",phi:"—"},{name:"有机硅助剂",type:"zhuji",n:"聚醚改性三硅氧烷",cat:"喷雾助剂",speed:"—",dis:"降低表面张力",use:"提高药肥展着渗透、耐雨水冲刷",dose:"3000—5000倍(按产品)",cost:"中",stage:"需提质增效时使用",mix:"与多数药肥混，最后加入",risk:"过量易药害灼叶；幼果敏感期谨慎，不代替正规用量",phi:"—"},{name:"柠檬酸/磷酸调酸剂",type:"zhuji",n:"有机酸",cat:"水质调节",speed:"—",dis:"降pH",use:"硬水区把喷雾水pH调到5.5—6.5",dose:"少量多次至目标pH",cost:"低",stage:"每次配药前",mix:"先调水再加药",risk:"碱性农药(石硫合剂、波尔多)不可酸化",phi:"—"}];
+var mixData=[
+{name:"二次稀释",use:"先单化开再混"},
+{name:"酸碱禁忌",use:"石硫合剂、波尔多液不随意混"},
+{name:"钙磷分开",use:"钙不与磷酸根乱混"},
+{name:"菌剂分开",use:"生物菌不与强杀菌剂同桶"},
+{name:"铜制剂风险",use:"不随意与有机磷等叠加"},
+{name:"高温禁忌",use:"多种高浓度不堆桶"}
+];
+var pestData=[
+{name:"桃蚜/油汗",use:"氟啶虫酰胺、吡蚜酮等轮换"},
+{name:"红蜘蛛",use:"杀卵+速效成螨轮换，哒螨灵按登记轮换"},
+{name:"穿孔病",use:"清园+春雷霉素/中生菌素预防"},
+{name:"腐烂干腐",use:"刮治、辛菌胺涂抹、复壮"},
+{name:"炭疽",use:"雨前保护、控湿"},
+{name:"食心虫",use:"监测关键期，氯虫/甲维盐"},
+{name:"霜霉",use:"烯酰吗啉等，通风降湿"}
+];
+var bagData=[
+{type:"桃",time:"定果后",bag:"浅色单层",step:"扎果柄透气"},
+{type:"苹果",time:"谢花约40天",bag:"双层",step:"套前杀虫杀菌补钙"},
+{type:"葡萄",time:"疏粒后",bag:"防水袋",step:"防雨水"}
+];
+
+function $(id){return document.getElementById(id)}
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1700)}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("存储不可用")}}
+function load(k,d){try{var s=localStorage.getItem(k);var v=s?JSON.parse(s):d;return v}catch(e){return d}}
+function clean(x){
+ if(!x)return null;
+ if(Array.isArray(x))return {name:x[0]||"未命名",type:x[1]||"自定义",use:x[2]||"",content:x[2]||"",target:"",dose:"",phi:"",note:"",mature:x[2]||"待补",quality:x[3]||"待补",advantage:x[4]||"",hot:false};
+ if(typeof x==="object")return {name:x.name||"未命名",type:x.type||"自定义",use:x.use||x.quality||"",content:x.content||"",target:x.target||"",dose:x.dose||"",phi:x.phi||"",note:x.note||"",mature:x.mature||"待补",quality:x.quality||"待补",advantage:x.advantage||"",hot:!!x.hot};
+ return {name:String(x),type:"自定义",use:"",hot:false};
+}
+if(/MicroMessenger/i.test(navigator.userAgent)){var _w=document.getElementById('wxTip');if(_w)_w.style.display='block';setTimeout(function(){if(_w)_w.style.display='none'},3500)}
+function go(p){
+ ["home","planAll","region","fruit","tips","pesticide","fertilizer","calc","mix","pest","bag","plan","ledger","check","mycert","custom"].forEach(function(x){var e=$("page-"+x);if(e)e.classList.add("hidden")});
+ var pe=$("page-"+p);if(pe)pe.classList.remove("hidden");
+ var map={home:function(){},fruit:renderFruit,tips:renderTips,pesticide:renderPesticide,fertilizer:function(){setFerType(ferType,document.querySelector("[data-ft='all']"))},calc:function(){},mix:renderMix,pest:renderPest,bag:renderBag,plan:renderPlan,ledger:renderLedger,check:function(){},mycert:renderMyCert,custom:renderCustom,planAll:function(){renderPlanZone();renderPlanAll()},region:function(){renderRegion2();renderRegion()}};
+ if(map[p])map[p]();
+ window.scrollTo(0,0);
+}
+function setPestType(t,b){pestType=t;(document.querySelectorAll("[data-pt]")||[]).forEach(function(x){x.classList.remove("on")});b.classList.add("on");renderPesticide()}
+function setFerType(t,b){ferType=t;document.querySelectorAll("[data-ft]").forEach(function(x){x.classList.remove("on")});b.classList.add("on");renderFert()}
+function saveFarm(){store("farm",{name:$("fName").value,region:$("fRegion").value,main:$("fMain").value,owner:$("fOwner").value});toast("已保存")}
+function renderRegion2(){
+ var r=$("regionSel").value;localStorage.setItem("lastRegion",r);
+ var z=zoneOf(r);
+ $("regionZone").innerHTML="<b>"+r+"｜"+z+" 大区</b><br>"+(zoneInfo[z]||"");
+ $("regionBox").innerHTML=(regionData[z]||[]).map(function(x){return '<div class="item"><h3>'+x.name+'</h3><div class="meta">成熟期：'+x.mature+'<br>品质特点：'+x.quality+'<br>代表产区：'+x.adv+'</div></div>'}).join("");
+}
+function renderRegion(){renderRegion2();}
+function renderRegion2(){
+ var r=$("regionSel").value;localStorage.setItem("lastRegion",r);
+ var z=zoneOf(r);
+ $("regionZone").innerHTML="<b>"+r+"｜"+z+" 大区</b><br>"+(zoneInfo[z]||"");
+ $("regionBox").innerHTML=(regionData[z]||[]).map(function(x){return '<div class="item"><h3>'+x.name+'</h3><div class="meta">成熟期：'+x.mature+'<br>品质特点：'+x.quality+'<br>代表产区：'+x.adv+'</div></div>'}).join("");
+}
+function fruitCard(x){
+ var h='<div class="item"><h3>'+x.name+(x.hot?' <span class="tag hot">🔥 热门</span>':'')+' <span class="tag">'+(x.type||"品种")+'</span></h3>';
+ h+='<div class="meta">成熟：'+(x.mature||"待补")+'　品质：'+(x.quality||"待补")+'</div>';
+ h+='<div class="meta">特点：'+(x.advantage||x.use||"")+'</div>';
+ if(x.zone||x.yield||x.resist){
+  h+='<div class="meta" style="color:#2e7d32">适配产区：'+(x.zone||"按当地试栽")+'　产量：'+(x.yield||"—")+'<br>抗性/风险：'+(x.resist||"—")+'</div>';
+ }
+ if(x.tip) h+='<div class="warn" style="margin:6px 0 0">💡 种植要点：'+x.tip+'</div>';
+ return h+'</div>';
+}
+function allFruit(){return fruitData.concat(load("customFruit",[]).map(clean).filter(Boolean))}
+function renderFruit(){
+ var q=$("fruitSearch").value.trim();
+ var all=allFruit();
+ if(typeof fruitHotOnly!=="undefined"&&fruitHotOnly)all=all.filter(function(x){return x.hot});
+ var _fl=$("fruitList");if(_fl)_fl.innerHTML=all.filter(function(x){return !q||(x.name+x.type+x.quality+x.advantage).indexOf(q)>=0}).map(fruitCard).join("");
+}
+function pestSpecText(x){
+ var core=(x.content||"—")+"｜"+(x.ratio||x.dose||"按标签");
+ return '<div class="core"><b>成分/剂型：</b>'+(x.content||"—")+'<br><b>参考倍数：</b>'+(x.ratio||x.dose||"按实物标签，不凭经验固定")+'</div>'
+  +'<div class="mech"><b>作用机理：</b>'+(x.use||"—")+'</div>'
+  +'<div class="kv"><b>防治对象：</b>'+(x.target||"—")+'</div>'
+  +'<div class="kv"><b>适用阶段：</b>'+(x.stage||"—")+'</div>'
+  +'<div class="kv"><b>施用要点：</b>'+(x.apply||"—")+'</div>'
+  +'<div class="kv"><b>安全间隔：</b>'+(x.phi||"按标签")+'</div>'
+  +'<div class="kv"><b>混配/轮换：</b>'+(x.note||"严格按标签")+'</div>';
+}
+function renderPesticide(){
+ var q=$("pesticideSearch").value.trim();
+ var all=pesticideData.concat(load("customPesticide",[]).map(clean).filter(Boolean));
+ if(pestType!=="all")all=all.filter(function(x){return x.type===pestType});
+ if(q)all=all.filter(function(x){return (x.name+(x.content||"")+(x.target||"")+(x.use||"")+(x.stage||"")+(x.apply||"")+(x.note||"")+(x.ratio||x.dose||"")).indexOf(q)>=0});
+ $("pesticideCnt").textContent="共 "+all.length+" 条"+(pestType==="all"?"":"（"+(PEST_TYPE_NAME[pestType]||"")+"）")+(q?"｜关键词："+q:"");
+ $("pesticideList").innerHTML=all.map(function(x,idx){
+  var tag=(x.type==="jin"?' <span class="tag redline">红线禁限用</span>':'')+(x.group?' <span class="gp'+(/杀菌|甲氧|SDHI|三唑|二甲|苯并|苯基|二硫|无机/.test(x.group)?" g2":"")+'">🔄 '+x.group+(x.moa?'（'+x.moa+'）':'')+'</span>':'')+(q?' <span class="tag hot">命中</span>':'');
+  return '<div class="pd"><h3>'+x.name+tag+'</h3><div class="pdt">'+(x.target||"")+'</div>'+pestSpecText(x)
+   +'<button onclick="pestToLedger('+pesticideData.indexOf(x)+')">记入台账</button></div>';
+ }).join("")||'<div class="item">没有匹配的农药，换个关键词试试</div>';
+}
+function pestToLedger(i){
+ var x=pesticideData[i];if(!x)return;
+ go("ledger");
+ $("ldType").value="农药";$("ldName").value=x.name||"";
+ $("ldTarget").value=(x.target||"");
+ $("ldUse").value=(x.ratio||x.dose||"按标签");
+ $("ldPhi").value=String(x.phi||"").replace(/[^0-9]/g,"");
+ $("ldNote").value="机理："+(x.use||"")+"｜阶段："+(x.stage||"")+"｜要点："+(x.apply||"");
+ toast("已带入「"+x.name+"」，补全日期面积后保存");
+}
+
+function renderFert(){
+ var q=$("fertSearch").value.trim();
+ var all=fertilizerData.concat(load("customFert",[]).map(clean).filter(Boolean));
+ if(ferType!=="all")all=all.filter(function(x){return x.type===ferType});
+ if(q)all=all.filter(function(x){return (x.name+x.use+(x.n||"")+(x.cat||"")+(x.dose||"")+(x.stage||"")).indexOf(q)>=0});
+ var cnt={dl:0,zl:0,yh:0,shui:0,tiao:0,zhuji:0};
+ fertilizerData.forEach(function(x){cnt[x.type]=(cnt[x.type]||0)+1});
+ var NH=["N","P","K","中微量","有机","其他"];
+ $("fertStat").innerHTML='<div class="meta">库内共 <b>'+fertilizerData.length+'</b> 种肥料：大量 '+cnt.dl+'｜中微 '+cnt.zl+'｜有机生物 '+cnt.yh+'｜水溶 '+cnt.shui+'｜调理 '+cnt.tiao+'｜助剂 '+cnt.zhuji+'</div>'
+  +'<div class="meta" style="color:#2e7d32">当前筛选 <b>'+all.length+'</b> 条'+(q?'（关键词：'+q+'）':'')+'</div>';
+ if(!all.length){$("fertList").innerHTML='<div class="warn">没有匹配的肥料，换个关键词或点「全部」看看。自定义肥料可在「➕ 自定义」里添加。</div>';return}
+ $("fertList").innerHTML=all.map(function(x){
+  var tn={dl:"大量元素",zl:"中微量元素",yh:"有机/生物",shui:"水溶肥",tiao:"土壤调理",zhuji:"助剂"}[x.type]||"肥料";
+  var cn={"N":"#e8f5e9","P":"#fff3e0","K":"#e3f2fd","中微量":"#fce4ec","有机":"#e8f5e9","其他":"#f5f5f5"};
+  var h='<div class="item"><h3>'+x.name+' <span class="tag">'+tn+'</span>'+(x.cat?' <span class="tag">'+x.cat+'</span>':'')+'</h3>';
+  h+='<div class="meta"><b>养分含量：</b>'+(x.n||"—")+'</div>';
+  h+='<div class="meta"><b>核心用途：</b>'+x.use+'</div>';
+  h+='<div class="meta"><b>参考用量：</b>'+(x.dose||"—")+'　<b>成本：</b>'+(x.cost||"—")+'</div>';
+  h+='<div class="meta"><b>肥效速度：</b>'+(x.speed||"—")+'　<b>酸碱性：</b>'+(x.dis||"—")+'</div>';
+  h+='<div class="meta"><b>关键时期：</b>'+(x.stage||"—")+'</div>';
+  if(x.mix) h+='<div class="meta"><b>混合相容：</b>'+x.mix+'</div>';
+  if(x.risk) h+='<div class="warn" style="margin:6px 0 0">⚠️ 风险提示：'+x.risk+'</div>';
+  h+='<div style="margin-top:6px"><button class="tab" onclick="fertToLedger(\''+x.name.replace(/'/g,"")+'\',\''+(x.use||"").replace(/'/g,"")+'\')">记入台账</button></div>';
+  return h+'</div>';
+ }).join("");
+}
+function fertToLedger(nm,use){
+ if(typeof go==="function")go("ledger");
+ try{$("ldType").value="化肥";$("ldName").value=nm;$("ldTarget").value=use;if(typeof toast==="function")toast("已带入台账，请补日期、面积和成本")}catch(e){}
+}
+function calcDose(){
+ var jin=parseFloat($("calcJin").value)||0, times=parseFloat($("calcTimes").value)||0, b=parseFloat($("calcBuckets").value)||1;
+ if(!times||!jin){$("calcResult").textContent="请填水量和倍数";return}
+ var waterG=jin*500*b, dose=waterG/times;
+ $("calcResult").textContent="总制剂："+dose.toFixed(1)+" g/ml；每桶："+(dose/b).toFixed(1)+" g/ml";
+}
+function renderMix(){$("mixList").innerHTML=mixData.map(function(x){return '<div class="item"><h3>'+x.name+'</h3><div class="meta">'+x.use+'</div></div>'}).join("")}
+function renderPest(){
+ var q=$("pestSearch").value.trim();
+ var all=pestData.concat(load("customPest",[]).map(clean).filter(Boolean));
+ $("pestList").innerHTML=all.filter(function(x){return !q||(x.name+x.use).indexOf(q)>=0}).map(function(x){return '<div class="item"><h3>'+x.name+'</h3><div class="meta">'+x.use+'</div></div>'}).join("");
+}
+function renderBag(){
+ $("bagList").innerHTML=bagData.map(function(x){return '<div class="item"><h3>'+x.type+'</h3><div class="meta">时间：'+x.time+'｜袋：'+x.bag+'<br>'+x.step+'</div></div>'}).join("");
+ var a=load("bagRecords",[]);
+ $("bagRecords").innerHTML=a.map(function(x,i){return '<div class="item">'+(x.type||"")+" "+(x.date||"")+" "+(x.note||"")+' <button class="red" onclick="delBag('+i+')">删</button></div>'}).join("");
+}
+function addBag(){var a=load("bagRecords",[]);a.push({type:$("bagType").value,date:$("bagDate").value,note:$("bagNote").value});store("bagRecords",a);$("bagNote").value="";renderBag();toast("已保存")}
+function delBag(i){var a=load("bagRecords",[]);a.splice(i,1);store("bagRecords",a);renderBag()}
+function renderPlan(){var a=load("plans",[]);$("planList").innerHTML=a.map(function(x,i){return '<div class="item"><b>'+(x.title||"")+'</b><br>'+(x.time||"")+" · "+(x.rep||"")+' <button class="red" onclick="delPlan('+i+')">删除</button></div>'}).join("")}
+function addPlan(){var a=load("plans",[]);a.push({title:$("plTitle").value,time:$("plTime").value,rep:$("plRep").value});store("plans",a);$("plTitle").value="";$("plTime").value="";renderPlan();toast("已添加")}
+function delPlan(i){var a=load("plans",[]);a.splice(i,1);store("plans",a);renderPlan()}
+var ldFilter="all";
+function setLdFilter(t,b){ldFilter=t;document.querySelectorAll("#page-ledger .tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");renderLedger()}
+function renderLedger(){
+ var a=load("ledger",[]);
+ var list=a.map(function(x,i){return {x:x,i:i}});
+ if(ldFilter!=="all")list=list.filter(function(o){return o.x.type===ldFilter});
+ list.sort(function(p,q){return String(q.x.date||"").localeCompare(String(p.x.date||""))});
+ var html=list.map(function(o){
+  var x=o.x,i=o.i;
+  var phi=x.phi?' <span class="tag hot">安全间隔'+x.phi+'天</span>':'';
+  return '<div class="item"><span class="tag">'+(x.type||"")+'</span><b>'+(x.name||"未命名")+'</b>'+phi+
+   '<div class="meta">日期：'+(x.date||"—")+'｜作物：'+(x.crop||"—")+'<br>用途/对象：'+(x.target||"—")+'<br>用量：'+(x.use||"—")+'｜面积：'+(x.area?x.area+"亩":"—")+'<br>操作：'+(x.operator||"—")+'｜天气：'+(x.weather||"—")+'｜成本：'+(x.cost?x.cost+"元":"—")+(x.note?'<br>备注：'+x.note:"")+'</div>'+
+   ' <button class="red" onclick="delLedger('+i+')">删除</button></div>';
+ }).join("");
+ $("ledgerList").innerHTML=html||'<div class="item">暂无记录，添加第一条使用记录吧</div>';
+ var total=a.reduce(function(s,x){return s+(parseFloat(x.cost)||0)},0);
+ var pc=a.filter(function(x){return x.type==="农药"}).length, fc=a.filter(function(x){return x.type==="化肥"}).length;
+ $("ledgerStat").textContent="共 "+a.length+" 条记录（农药 "+pc+" · 化肥 "+fc+"）｜累计成本 "+total.toFixed(1)+" 元";
+}
+function addLedger(){
+ var name=$("ldName").value.trim();
+ if(!name)return toast("请填产品名称");
+ var a=load("ledger",[]);
+ a.push({type:$("ldType").value,name:name,date:$("ldDate").value,crop:$("ldCrop").value.trim(),target:$("ldTarget").value.trim(),use:$("ldUse").value.trim(),area:$("ldArea").value,operator:$("ldOperator").value.trim(),phi:$("ldPhi").value,weather:$("ldWeather").value.trim(),cost:$("ldCost").value,note:$("ldNote").value.trim()});
+ store("ledger",a);
+ ["ldName","ldCrop","ldTarget","ldUse","ldArea","ldOperator","ldPhi","ldWeather","ldCost","ldNote"].forEach(function(id){$(id).value=""});
+ renderLedger();toast("使用记录已保存")
+}
+function delLedger(i){var a=load("ledger",[]);a.splice(i,1);store("ledger",a);renderLedger()}
+function exportLedgerCsv(){
+ var a=load("ledger",[]);
+ if(!a.length)return toast("暂无记录可导出");
+ var head=["类型","产品","日期","作物","用途对象","用量倍数","面积亩","操作员","安全间隔天","天气","成本元","备注"];
+ var rows=a.map(function(x){return [x.type,x.name,x.date,x.crop,x.target,x.use,x.area,x.operator,x.phi,x.weather,x.cost,x.note].map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(",")});
+ var csv="\ufeff"+[head.join(",")].concat(rows).join("\r\n");
+ var blob=new Blob([csv],{type:"text/csv"}),url=URL.createObjectURL(blob),el=document.createElement("a");
+ el.href=url;el.download="药肥使用台账.csv";el.click();URL.revokeObjectURL(url);toast("台账CSV已导出")
+}
+function openCert(){window.open("https://www.chinapesticide.org.cn/","_blank");window.open("https://www.moa.gov.cn/","_blank")}
+function renderMyCert(){
+ var q=$("myCertSearch").value.trim();
+ var a=load("myCert",[]);
+ $("myCertList").innerHTML=a.filter(function(x){return !q||JSON.stringify(x).indexOf(q)>=0}).map(function(x,i){return '<div class="item"><span class="tag">'+(x.type||"")+'</span><b>'+(x.name||"")+'</b><br>证号：'+(x.no||"—")+'<br>'+(x.desc||"")+' <button class="red" onclick="delMyCert('+i+')">删除</button></div>'}).join("");
+}
+function addMyCert(){
+ var a=load("myCert",[]);
+ a.push({type:$("mcType").value,name:$("mcName").value.trim(),no:$("mcNo").value.trim(),desc:$("mcDesc").value.trim()});
+ store("myCert",a);$("mcName").value="";$("mcNo").value="";$("mcDesc").value="";renderMyCert();toast("已保存核验档案")
+}
+function delMyCert(i){var a=load("myCert",[]);a.splice(i,1);store("myCert",a);renderMyCert()}
+function importCsv(){
+ var f=$("csvFile").files[0];if(!f)return toast("先选CSV");
+ var r=new FileReader();
+ r.onload=function(){
+  var lines=String(r.result).split(/\r?\n/).filter(Boolean), a=load("myCert",[]);
+  lines.forEach(function(line){var p=line.split(",");if(p.length>=2)a.push({name:(p[0]||"").trim(),type:(p[1]||"药肥").trim(),no:(p[2]||"").trim(),desc:(p[3]||"").trim()})});
+  store("myCert",a);renderMyCert();toast("导入完成")
+ };
+ r.readAsText(f,"UTF-8");
+}
+function addCustom(){
+ var t=$("cusType").value,n=$("cusName").value.trim(),d=$("cusDesc").value.trim();
+ if(!n)return toast("填名称");
+ if(t==="农药"){var p=load("customPesticide",[]);p.push({name:n,type:"custom",use:d});store("customPesticide",p)}
+ if(t==="化肥"){var f=load("customFert",[]);f.push({name:n,type:"custom",use:d});store("customFert",f)}
+ if(t==="病虫害"){var q=load("customPest",[]);q.push({name:n,use:d});store("customPest",q)}
+ if(t==="水果品种"){var fr=load("customFruit",[]);fr.push({name:n,type:"自定义",mature:"待补",quality:d,advantage:"自定义",hot:true});store("customFruit",fr)}
+ $("cusName").value="";$("cusDesc").value="";renderCustom();toast("自定义保存成功")
+}
+function renderCustom(){
+ var p=load("customPesticide",[]).map(clean).filter(Boolean),f=load("customFert",[]).map(clean).filter(Boolean),fr=load("customFruit",[]).map(clean).filter(Boolean);
+ $("customList").innerHTML="<b>农药</b>"+p.map(function(x){return '<div class="item">'+x.name+"："+(x.use||"")+"</div>"}).join("")+"<b>化肥</b>"+f.map(function(x){return '<div class="item">'+x.name+"："+x.use+"</div>"}).join("")+"<b>品种</b>"+fr.map(function(x){return '<div class="item">'+x.name+"</div>"}).join("");
+}
+function backupData(){
+ var data={};["farm","lastRegion","customPesticide","customFert","customPest","customFruit","bagRecords","plans","ledger","myCert","planCrop"].forEach(function(k){data[k]=load(k,null)});
+ var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="果园APP备份.json";a.click();URL.revokeObjectURL(url);toast("已导出备份")
+}
+
+$("fRegion").innerHTML=regions.map(function(r){return "<option>"+r+"</option>"}).join("");
+$("regionSel").innerHTML=regions.map(function(r){return "<option>"+r+"</option>"}).join("");
+if($("paProvince"))$("paProvince").innerHTML=regions.map(function(r){return "<option>"+r+"</option>"}).join("");
+var farm=load("farm",{});
+$("fName").value=farm.name||"";$("fMain").value=farm.main||"";$("fOwner").value=farm.owner||"";
+if(farm.region)$("fRegion").value=farm.region;
+if(localStorage.getItem("lastRegion"))$("regionSel").value=localStorage.getItem("lastRegion");
+if($("paProvince"))$("paProvince").innerHTML=regions.map(function(r){return "<option>"+r+"</option>"}).join("");
+var _savedFarm=load("farm",{});
+if($("paProvince")&&_savedFarm.region)$("paProvince").value=_savedFarm.region;
+var _c=load("planCrop","peach");
+if(_c&&planAllData[_c]){planType=_c;var _b=document.querySelector('[data-pl="'+_c+'"]');if(_b)_b.click();}
+if($("paProvince"))renderPlanZone();
+go("home");
+
+var fruitFilter="all";
+function setFruitFilter(v,b){fruitHotOnly=v==="hot";renderFruit()}
+function fruitMatch(x,q){return !q||(x.name+(x.type||"")+(x.advantage||"")+(x.quality||"")+(x.tip||"")+(x.zone||"")).indexOf(q)>=0}
+// ===== 药肥实用技巧数据 =====
+var TIP_CAT={bing:"病害防治",pei:"配药施药",shifei:"施肥用肥",hunpei:"混配禁忌",shijian:"时机天气",anquan:"安全间隔",wujiu:"药害急救"};
+var TIP_CAT_NAME={bing:"🦠 病害防治",pei:"💦 配药施药",shifei:"🌱 施肥用肥",hunpei:"⚗️ 混配禁忌",shijian:"🕐 时机天气",anquan:"⏳ 安全间隔",wujiu:"🚑 药害急救"};
+var tipData=[{cat:"bing",t:"苹果褐斑病、斑点落叶病（早期落叶）防法",d:"雨季前（5月底—6月初）先用代森锰锌等保护剂封叶；发病后用戊唑醇、苯醚甲环唑、丙环唑等三唑类治疗，7—10天一次、连喷2—3次；雨季用波尔多液保护，耐冲刷、持效长。",w:"采前20天停用药；雨后要及时补喷内吸治疗剂，落叶早会直接影响来年坐果。"},
+
+{cat:"bing",t:"苹果白粉病、锈病：萌芽到花后是关键",d:"萌芽至露红期剪除病梢带出园外；露红期喷腈菌唑、苯醚甲环唑；花后结合防落叶病用戊唑醇、吡唑醚菌酯。",w:"幼果期避开乳油和波尔多液，容易产生果锈；锈病区附近别栽桧柏。"},
+
+{cat:"bing",t:"苹果轮纹病、炭疽病：套袋前封死",d:"落花后到套袋前交替用代森锰锌、丙森锌等保护剂，配氟硅唑、甲基硫菌灵等治疗剂；套袋前2—3天重点喷一次果面。",w:"幼果对药敏感，选水分散粒剂、悬浮剂，不随意加浓度。"},
+
+{cat:"bing",t:"苹果霉心病：花期防，采后防烂果",d:"花期遇雨在初花期、盛花末期各喷一次多抗霉素或中生菌素，注意保护蜜蜂；采后及时冷藏。",w:"花期能用的药少，严禁花期喷刺激性强的杀菌剂和杀虫剂。"},
+
+{cat:"bing",t:"苹果黑星病：雨后抢喷",d:"上年重发园落花后用氟酰羟·苯甲唑、苯醚甲环唑，雨前保护、雨后24小时内补治。",w:"晴天叶片无水滴时不发病，重点抓连阴雨窗口。"},
+
+{cat:"bing",t:"葡萄霜霉病：雨前保护、叶背打透",d:"保护用波尔多液、代森锰锌；治疗用烯酰吗啉、霜脲·锰锌、氟噻唑吡乙酮、吡唑醚菌酯，7天左右一次、交替使用。",w:"喷头一定要对准叶背；24小时降雨超4小时，雨后立刻补药。"},
+
+{cat:"bing",t:"葡萄白粉病、灰霉病",d:"白粉病：萌芽后喷硫磺水分散粒剂、多抗霉素，发病用苯醚甲环唑、戊唑醇，重点喷叶正面。灰霉病：花前、谢花后、封穗期各一次，用嘧霉胺、啶酰菌胺轮换。",w:"坐果后到转色期注意安全间隔；转色后尽量不用药，改用清理烂果、改善通风。"},
+
+{cat:"bing",t:"桃褐腐病、炭疽病：花后到硬核",d:"花前花后防一次，用苯醚甲环唑、戊唑醇、咪鲜胺；发病初期可用小檗碱等生物药。",w:"套袋前彻底喷透；近成熟期用药严守安全间隔，采前病果及时摘除。"},
+
+{cat:"bing",t:"桃树流胶病、根癌病",d:"流胶：先刮净胶块，涂甲基硫菌灵或石硫合剂，萌芽期可灌根多粘类芽孢杆菌。根癌：苗木栽前用K84菌液蘸根，发现癌瘤刮除后涂药。",w:"流胶多半和涝害、冻害、蛀干虫有关，先排水治虫，单喷药基本无效。"},
+
+{cat:"bing",t:"根腐病之外：白绢病、紫纹羽病怎么认",d:"白绢病根颈有白色扇形菌丝和油菜籽状菌核；紫纹羽、白纹羽病根部有紫色或白色羽状菌丝层。刮除病部后用抗菌剂402或甲基托布津消毒，换无病新土。",w:"挖出的病根要带出园外烧毁，不能堆在园里。"},
+
+{cat:"bing",t:"柑橘溃疡病、树脂病、黄龙病",d:"溃疡病：新梢和幼果期用噻唑铜、氢氧化铜、春雷霉素·王铜，风雨后补喷。树脂病：戊唑醇·咪鲜胺、吡唑醚菌酯，冬季刮治涂药。黄龙病：防木虱是核心，病树按“先杀虫再砍树”清除。",w:"黄龙病无药可治，必须栽无病苗；铜制剂在柑橘幼果高温期慎用，防日灼药害。"},
+
+{cat:"bing",t:"果树缺铁黄化（黄叶病）和缺镁黄化",d:"缺铁：新梢先黄、叶脉仍绿，用螯合铁灌根或叶面喷0.2%硫酸亚铁+柠檬酸。缺镁：老叶叶脉间黄化，膨果期叶面喷1—2%硫酸镁。",w:"土壤偏碱、积水会加重黄化；先改土排水，单喷铁肥只能管一季。"},
+
+{cat:"pei",t:"混配顺序口诀：先固体后液体，先水剂后乳油",d:"每加一种搅匀再加下一种；可湿粉、水分散粒剂先用小杯化开成母液；悬浮剂别倒太猛；乳油、助剂最后加。",w:"最高发的错误：把粉剂直接倒进已加乳油的水里，容易结团、破乳。"},
+{cat:"pei",t:"陌生组合先做小杯兼容性试验",d:"按比例在小杯里混好，静置约30分钟，观察是否发热、冒泡、破乳（油水分离）、结絮、沉淀；有异常坚决不混，正常也要先小范围试喷2—3天。",w:"现配现用，当天喷完，不要过夜。"},
+{cat:"pei",t:"一次混配别超过3种",d:"一桶药一般不超过2—3种；混的种类越多，药害、沉淀、失效风险越大，出问题也查不出是哪一种。",w:"“一桶全打”省工不省钱，出药害更亏。"},
+{cat:"hunpei",t:"酸碱不混，含硫含铜单用，强氧化不与有机磷混",d:"酸性与碱性农药禁混；含硫、含铜制剂尽量单用；强氧化性药剂不与有机磷类混用。",w:"波尔多液、石硫合剂、矿物油与其他药前后间隔15—20天。"},
+{cat:"shijian",t:"看天气施药：风、雨、温度三道闸",d:"露水干后上午8—10点或下午4点后喷；避开12—15点高温；风力3级以上、1小时内预报有雨不喷；施药后6小时内遇雨，雨后24小时内补喷。",w:"高温强光下乳油、铜制剂、硫制剂最容易出药斑。"},
+{cat:"shijian",t:"核果类忌铜，忌硫果树慎用石硫合剂",d:"桃、李、杏等核果类忌铜，柿树也忌铜；对硫敏感的品种慎用石硫合剂，以免落叶落果。",w:"桃、杏幼果期尤其别乱用铜制剂，易生果锈。"},
+{cat:"anquan",t:"安全间隔期三个常见误区",d:"①药味没了不等于能采，间隔期按标签最后一次施药算；②超量使用不会缩短间隔，只会更长；③生物农药、菌剂同样有间隔要求，不是零间隔。间隔期依据GB 2763，以实物标签为准。",w:"台账记好每次用药日期，采前倒排停药日。"},
+{cat:"wujiu",t:"药害补救“洗、中和、促”三步",d:"①几小时内发现，清水连续冲洗叶面3—4次；②中和：酸性药害喷0.5%—1%石灰水，碱性药害喷0.01%—0.02%高锰酸钾液；③促恢复：0.3%尿素+0.2%磷酸二氢钾，抑制型药害可用赤霉素10—50mg/L缓解。",w:"先停药，再冲洗，最后补营养促新梢。"},
+{cat:"shifei",t:"桃树施肥量参考（亩产3000kg以上）",d:"有机肥2—3方/亩，纯氮18—20kg、五氧化二磷8—10kg、氧化钾20—22kg/亩。全部有机肥+40%—50%氮+50%—60%磷+30%—40%钾作基肥，采后秋施开沟；剩余在萌芽期、硬核期、膨大期分次追施。",w:"桃是忌氯作物，钾选硫酸钾，不用氯化钾。"},
+{cat:"shifei",t:"葡萄施肥量参考（亩产2000kg以上）",d:"全年纯氮16—20kg、五氧化二磷12—14kg、氧化钾20—25kg/亩。花前以氮为主，膨果转高钾，采后补恢复肥。",w:"葡萄忌氯，用硫酸钾，糖度和上色更好。"},
+{cat:"shifei",t:"苹果秋施基肥：稳氮、控磷、增钾",d:"基肥尽量早施（采后到落叶前），配施钙、铁、硼、锌等中微量元素，避免偏施氮造成徒长。",w:"每产100kg果大致配有机肥100—150kg作底。"},
+{cat:"shifei",t:"补钙两个高峰：花后3—6周与采前30—40天",d:"落花后3—6周幼果吸收全年40%以上的钙；采前30—40天是第二个高峰。花后2周至套袋前每10天喷1次钙肥、连喷2—3次，螯合钙常用0.3%—0.5%。",w:"采收前20天停氮肥，钙才留得住、果才耐储。"},
+{cat:"anquan",t:"2026年禁限用新规要记牢",d:"2026年6月1日起禁止生产、销售、使用氧乐果、灭多威、克百威、涕灭威；农药实行“一证一品”，买药核对登记作物和证号。",w:"3911（甲拌磷）等高毒药严禁用于瓜果。"},
+{cat:"anquan",t:"轮换用药：单一成分每季不超过2次",d:"同一作用机理一季最多用2次；苯并咪唑类抗性突出，三唑类花期慎用（易致幼果畸形），QoI（甲氧基丙烯酸酯）类要严格轮换，SDHI类可作替代主力。",w:"不同商品名同机理＝同一种药，换名不换组不算轮换。"},
+{cat:"pei",t:"二次稀释法（最重要的一条）",d:"粉剂、水分散粒剂先用小杯清水调成母液，倒进半桶水搅匀，再补足水。直接往大桶里倒粉，容易结块、局部浓度过高烧叶，也喷不匀。",w:"顺序口诀：先母液→后半桶→再补满，边加边搅。"},
+{cat:"pei",t:"配药加料顺序",d:"叶面肥/微量元素 → 水分散粒剂、可湿性粉 → 悬浮剂、水剂 → 乳油 → 助剂（有机硅最后加）。每加一样搅匀再加下一样。",w:"袋装粉和瓶装乳油一起用时，粉在前、油在后，顺序反了容易油包水结团。"},
+{cat:"pei",t:"配药用水要先调酸碱",d:"井水、硬水偏碱，会把部分农药分解失效。配药前先用柠檬酸或磷酸调酸剂把水调到 pH 5.5—6.5，先调水再加药。",w:"石硫合剂、波尔多液这类碱性药绝对不能调酸，加了就废。"},
+{cat:"pei",t:"现配现用，当天用完",d:"药液兑好后几小时内用完，尤其含铜、含菌、生物源药剂，放久了分层、降解、菌体死亡。中途停喷要再搅一次再接着喷。",w:"喷剩的药液不要倒回原桶留到明天，直接按规定处理。"},
+{cat:"pei",t:"喷到什么程度算喷透",d:"以枝条、叶背、果面均匀挂一层细雾、将要滴水不滴为准。叶背是蚜虫、红蜘蛛、霜霉的主战场，只喷叶面等于白打。",w:"内吸性药剂也要喷匀，不是打湿一滴就能传全树。"},
+{cat:"pei",t:"用水量比药量更容易出错",d:"稀释倍数是按“每亩喷多少斤水”算的。树大了还按老水量，等于浓度翻倍。成年果园一般每亩 200—300 斤水，看树冠大小调整。",w:"用「🧮 配药换算」算每桶几克，别凭手感倒瓶盖。"},
+{cat:"pei",t:"喷头与压力",d:"用细雾喷头，压力稳定；防病要全覆盖，防虫要打透叶背，防螨重点喷内膛老叶背面。粗水滴大，流失多、还容易烧果面。",w:"幼果期喷头离果面留 40—50cm，太近易药斑。"},
+{cat:"shifei",t:"秋施基肥是全年最关键的一次肥",d:"采后 9—10 月趁地温高、根系有第二次生长高峰施基肥：腐熟有机肥 2—3 吨/亩 + 过磷酸钙 40—60kg + 少量氮，开沟深施。恢复树势、来年开花坐果全靠它。",w:"开沟施肥，沟深 30—40cm，不要在树盘表面撒施。"},
+{cat:"shifei",t:"全年施肥节奏（果树通用）",d:"萌芽前补氮提势 → 花前补硼锌保花 → 落花后补钙（关键 40 天）→ 硬核后转高钾膨果增糖 → 采后补氮恢复树势。",w:"记住一句话：前期氮、花前硼、幼果钙、膨果钾、采后氮。"},
+{cat:"shifei",t:"钙必须直接喷到果面上",d:"钙在树体内几乎不移动，叶面补钙对果子帮助很小。落花后到幼果膨大这 40 天，糖醇钙 1500—2000 倍直接喷果面，连喷 2—3 次，防苦痘、裂果。",w:"钙肥不与含磷、含硫、含铜的肥料同桶，会沉淀。"},
+{cat:"shifei",t:"膨果期只认钾，但要控氮",d:"硬核后到转色期用高钾水溶肥（15-10-30）或硫酸钾，配合磷酸二氢钾 0.2—0.3% 叶喷。此时氮多了会徒长、返青、不上色、不耐储。",w:"高氮水溶肥采前 30 天禁用；硝酸钾采前 20 天慎用。"},
+{cat:"shifei",t:"钾过量会抢走镁和钙",d:"一味追钾会抑制镁、钙吸收，出现老叶脉间黄化、苦痘裂果。膨果中后期搭配硫酸镁 0.5—1% 一起补。",w:"叶色正常才是高产，别把叶子喂黄了。"},
+{cat:"shifei",t:"有机肥必须充分腐熟",d:"生粪入地会烧根、招地下虫、带病菌虫卵，还可能产生氨气烧叶。必须堆沤腐熟发黑无味再用。",w:"判断腐熟：颜色发黑、无臭味、手捏松散不粘。"},
+{cat:"shifei",t:"菌肥不能和杀菌剂同桶",d:"微生物菌剂靠活菌起作用，与杀菌剂、强碱肥同桶同穴会直接死菌。要和杀菌剂间隔 7 天以上，傍晚或阴天施用，避开暴晒。",w:"土传病害重的园子，秋冬各用一次菌肥比春天临时救好用得多。"},
+{cat:"shifei",t:"忌氯作物别用氯化钾",d:"葡萄、柑橘、草莓、烟草、马铃薯等忌氯，用氯化钾会影响糖分和品质，改选硫酸钾。盐碱地一律不用含氯肥。",w:"看包装上的 K₂O 来源写的是硫酸钾还是氯化钾。"},
+{cat:"shifei",t:"叶面肥是补充，不是替代",d:"叶面喷施吸收量有限，替代不了根部施肥。浓度宁低勿高：磷酸二氢钾 0.2—0.3%、硼肥 1500—2000 倍，高温中午不喷。",w:"硼过量会叶缘焦枯，宁少勿多、宁晚勿早。"},
+{cat:"shifei",t:"土壤酸化要治本",d:"长期单用硫酸钾、硫酸铵会酸化土壤，表现为缺镁黄化、根弱。休园期测 pH，偏酸用生石灰 50—100kg/亩（先测土再定量），配合有机肥。",w:"生石灰不能和铵态氮、菌肥、有机肥同时施，间隔 15 天以上。"},
+{cat:"hunpei",t:"碱性药与一切酸性药分开",d:"石硫合剂、波尔多液是碱性，不能和大多数农药、叶面肥、调酸剂混用，也不能前后紧挨着喷，间隔 15 天以上。",w:"清园用石硫合剂，之后至少隔半个月再上常规药。"},
+{cat:"hunpei",t:"铜制剂要单独走",d:"喹啉铜、噻唑锌、氢氧化铜等，不与强酸、磷酸二氢钾、含硫制剂、乳油乱混，幼果期用铜易生果锈。",w:"梨、桃幼果期尽量避开铜制剂，套袋前更要注意。"},
+{cat:"hunpei",t:"钙肥与磷硫肥见面就沉淀",d:"糖醇钙、流体钙不能和磷酸二氢钾、硫酸镁、硫酸钾同桶，一混就生成沉淀，两样都失效还可能堵喷头。",w:"补钙和补磷错开 5—7 天分别喷。"},
+{cat:"hunpei",t:"乳油和叶面肥混用要看顺序",d:"乳油类渗透强，和叶面肥、铜制剂、强渗透助剂叠加容易出药斑。幼果期、高温期尽量单打，或先小面积试 3—5 天。",w:"有机硅助剂放最后加，且要减量，过量必灼叶。"},
+{cat:"hunpei",t:"混配三不原则",d:"① 标签写明不可混的坚决不混；② 一次最多混 2—3 种，不搞“一桶全打”；③ 陌生组合先小杯试配，看有无发热、沉淀、分层、变色，再小面积试树。",w:"出现絮状、结块、冒热气的组合，一律倒掉别喷。"},
+{cat:"hunpei",t:"同类机理换名不叫轮换",d:"吡虫啉换噻虫嗪、苯醚甲环唑换戊唑醇，都是同组机理，抗性照旧累积。要换就换不同 IRAC/FRAC 组号的药，同组一季不超过 2 次。",w:"看农药卡上的机理标签颜色，就是干这个用的。"},
+{cat:"shijian",t:"一天里最佳打药时段",d:"晴天上 9 点前、下午 5 点后；避开正午高温强光（易药害、蒸发快）和露水未干时（药液被稀释流失）。",w:"气温超过 30℃ 时，浓度宁可取下线。"},
+{cat:"shijian",t:"雨前雨后怎么安排",d:"保护性杀菌剂（代森锰锌、吡唑醚菌酯）要雨前打，形成药膜；大雨过后必须补喷内吸治疗剂（烯酰吗啉、戊唑醇等）。喷后 4—6 小时无雨基本有效。",w:"连阴雨抢窗口：雨歇就打，别等放晴再等病起来。"},
+{cat:"shijian",t:"花期是药害高危期",d:"盛花期尽量不喷药，必须用药要选傍晚、避开蜜蜂活动，禁用新烟碱类高毒风险药。花期正是灰霉高发，可先用生物药剂。",w:"授粉期打药＝减产，宁可推迟两天。"},
+{cat:"shijian",t:"看虫态用药，事半功倍",d:"杀虫剂打低龄幼虫，杀卵剂打卵峰，杀螨要卵幼成螨一起管；介壳虫、木虱只打若虫期，成虫有蜡壳打不透。用性诱、黄板监测，见峰再打。",w:"蚧壳虫错过若虫期，这一季基本白费。"},
+{cat:"shijian",t:"套袋前后的用药分界",d:"套袋前把虫、病一次打干净（重点是轮纹、炭疽、桃蛀螟），药干后 2—3 天内套完；套袋后重点转向保叶，防褐斑、黑星、红蜘蛛。",w:"袋内湿度大，套袋前果面带菌＝袋里烂果。"},
+{cat:"anquan",t:"安全间隔期是硬红线",d:"最后一次施药到采收的天数就是安全间隔期，必须按标签执行。采前临近时改用生物农药、矿物源药剂或提前停手。",w:"同一果园不同药混着用，按最长那个间隔算。"},
+{cat:"anquan",t:"采前停药倒排法",d:"先定采收日，往前倒排各药的安全间隔，把“最后可用药日”标在农事提醒里，到日子就停。",w:"台账里每条都记了日期和间隔，倒排很方便。"},
+{cat:"anquan",t:"防护与废液处理",d:"配药戴手套口罩，顺风后退式步行喷施；不吸烟不饮食；剩余药液不倒入水渠、不洗桶在河边。空包装集中回收，严禁重复使用装食物。",w:"中暑、头晕、恶心立刻停止作业，带标签就医。"},
+{cat:"wujiu",t:"怀疑药害先做三件事",d:"① 立即停止该药和同类药；② 大量清水喷淋叶面冲洗（碱性药害可喷 0.2% 小苏打水，酸性药害喷 0.2% 石灰水）；③ 3—5 天后用海藻精/氨基酸叶面肥 + 腐植酸冲施恢复树势。",w:"别一出问题就猛追肥，虚不受补反而更伤。"},
+{cat:"wujiu",t:"常见药害长什么样",d:"灼斑焦边多为浓度高或高温施药；叶片畸形皱缩多与激素类、三唑类过量有关；果面锈斑常见于乳油、铜制剂、幼果期用药；整株黄化要查根和肥害。",w:"留一瓶样药和包装，便于判断和维权。"},
+{cat:"wujiu",t:"肥害急救",d:"施肥烧根表现为突然萎蔫、叶缘焦枯：立即大水漫灌稀释，冲施腐植酸/海藻精促新根，剪除枯枝，暂停追肥 2—3 周。",w:"未腐熟有机肥烧根最难救，预防大于治疗。"},
+{cat:"bing",t:"桃细菌性穿孔病：全年预防路线（清园→萌芽前→花后）",d:"①冬季剪除病梢枯枝、清落叶落果烧毁，减少越冬菌源；②萌芽前（露红期）喷3—5波美度石硫合剂或1:1:100波尔多液铲除越冬菌；③落花后到硬核期是关键窗口，每10—15天一次、连喷2—3次，可选20%噻唑锌悬浮剂300—500倍、40%戊唑·噻唑锌800—1200倍、中生菌素400倍、春雷·王铜600—800倍，交替使用。",w:"桃、李、杏尽量不混栽；增施有机肥、忌偏施氮，雨季及时排水降湿。"},,
+{cat:"bing",t:"穿孔病用药三个易踩坑：桃忌铜、真菌细菌常混发、花期禁药",d:"①多数桃品种幼果对无机铜敏感，发芽后尽量选噻唑锌类有机锌而非铜制剂，防果锈；②穿孔病常真菌+细菌混发，可配三唑类或直接用戊唑·噻唑锌复配；③噻唑锌对蜜蜂低毒但花期禁用，喷药重点打叶背和果面。",w:"石硫合剂在桃、杏生长季基本不用，萌芽前3波美度封顶，超温易药害。"},,
+{cat:"bing",t:"真菌性穿孔（褐斑穿孔）认准这几种药",d:"发病前或初期用40%唑醚·戊唑醇2500—3500倍、60%唑醚·代森联1000—2000倍、苯醚甲环唑+代森锰锌；暴雨连阴后可用氟硅唑或啶氧菌酯急救，保护剂必须在发病前用才有效。",w:"氟硅唑对桃较敏感，严禁超量；喷后6小时内遇雨需补喷。"},,
+{cat:"bing",t:"根腐病先诊断再动手：看根、看叶、看地",d:"挖根看：根系褐变腐烂、有腥臭味，地上部叶片萎蔫无光泽、新梢短小——多为根腐/疫霉。先查是不是积水、根颈埋深、重茬或根结线虫造成的，光灌药不排水等于白干。",w:"发现病株立即在周围挖1m深沟隔离，防止向健株蔓延。"},,
+{cat:"bing",t:"根腐病灌根方案与操作步骤",d:"①在树冠滴水线挖3—4个深20cm灌根穴；②用30%恶霉·甲霜灵800倍、70%噁霉灵1400—1800倍或甲霜·噁霉灵灌根，每株15—20kg药液，渗后覆土；③间隔10天再灌1次，连灌2—3次；④可配合枯草芽孢杆菌菌剂养根，涝后先晾根1—2天再灌。",w:"根系受损后别急着根部追肥，先灌药养根、叶面喷磷酸二氢钾补营养，防烧根。"},,
+{cat:"bing",t:"根腐病防在土里：排水、深翻、有机肥、忌重茬",d:"雨季前清沟排水，平地果园行间开20—30cm排水沟；秋季深翻改土、增施腐熟有机肥+钾肥壮树；不在林迹地建园，不用刺槐做防风林；病苗一律淘汰，发现病株及时挖除补栽。",w:"涝后土壤缺氧，腐霉、疫霉、镰刀菌爆发，根腐高发，排水比打药更优先。"},,
+{cat:"bing",t:"花叶病（病毒病）：能防不能治，三件事最关键",d:"①用脱毒苗、无毒接穗，坚决不从不明病树取穗；②严防蚜虫等刺吸害虫传毒，可用吡虫啉、啶虫脒、噻虫嗪、螺虫乙酯控虫；③修剪先剪健树后剪病树，剪刀用酒精或1%福尔马林消毒，病株及时刨除。",w:"感病树终身带毒，叶面喷氨基寡糖素、香菇多糖、宁南霉素或盐酸吗啉胍只能减轻症状，无法根治。"},,
+{cat:"bing",t:"病毒病减轻症状的辅助办法",d:"增施生物有机肥、补锌肥壮树，叶面用氨基寡糖素/香菇多糖+磷酸二氢钾增强抗逆；高温干旱、偏施氮肥时症状更重，注意控氮、保墒、遮阴降温。",w:"买苗先问是否脱毒检测，这一条能省掉后面十年的麻烦。"},,
+{cat:"bing",t:"冬季清园：一次做好，来年药量减一半",d:"落叶后到萌芽前：清落叶落果僵果→剪病虫枝刮老皮→伤口涂石硫合剂或波尔多液消毒→全园喷3—5波美度石硫合剂（桃杏2—3波美度）→树干涂白（生石灰10份+石硫合剂原液2份+盐2份+水36份）。",w:"石硫合剂5℃以下不用、30℃以上不用，与其他药前后间隔15—20天，喷完器械洗三遍。"},,
+{cat:"bing",t:"腐烂病/流胶：刮治+涂药，别只喷不刮",d:"早春和生长期勤检查，发现病斑及时刮净到健康组织、边缘切齐，涂3%甲基硫菌灵糊剂、腐殖酸·铜或石硫合剂原液，刮下的皮屑带出园外烧毁；加强负载管理、防日灼冻害、控制结果量是根本。",w:"刮治工具每处理一株消毒一次，否则越刮传越多。"},,
+{cat:"bing",t:"雨季防病总原则：雨前保护、雨后急救",d:"连续阴雨前先喷保护剂（代森锰锌、嘧菌酯类）打底；雨后24小时内补喷治疗性药剂；果园务必起垄、清沟、疏枝通风，湿度降下来病害自然轻。",w:"套袋前那遍药最关键，务必打透果面并等药干后当天套完。"}
+];
+var mixTabData=[
+{rule:"❌ 绝对不混",items:"石硫合剂/波尔多液 × 大多数农药与叶面肥；碱性药 × 酸性药；标签注明不可混配的组合。",note:"碱性药前后使用要间隔 15 天以上。"},
+{rule:"❌ 沉淀组合",items:"钙肥（糖醇钙/流体钙） × 磷酸二氢钾、硫酸镁、硫酸钾；高磷水溶肥 × 钙肥；菌肥 × 杀菌剂。",note:"一混就絮凝沉淀，两样都失效还堵喷头。"},
+{rule:"⚠️ 谨慎组合",items:"乳油 × 叶面肥/铜制剂/有机硅；铜制剂 × 强酸、含硫制剂；三唑类 × 幼果期敏感品种；有机硅助剂超量。",note:"幼果期、高温期尽量单打，或先小面积试 3—5 天。"},
+{rule:"✅ 相对安全",items:"代森锰锌、铜制剂等多作用点保护剂 + 不同机理治疗剂；腐植酸/海藻精 + 多数农药；磷酸二氢钾 + 多数杀虫杀菌剂（除铜、强碱）。",note:"仍要二次稀释、现配现用，一次不超过 2—3 种。"},
+];
+var seasonTipData=[
+{m:"1—2月",t:"休眠期：清园、冬剪、涂白，石硫合剂 3—5 波美度；检查苗源与农资证号。"},
+{m:"3月",t:"萌芽前：追萌芽肥（氮为主），刮老翘皮，萌芽前最后一次清园；萌芽前后补螯合锌防小叶病。"},
+{m:"4月",t:"花期：花前补硼、防蚜虫；盛花期尽量不喷药，防倒春寒，注意灰霉。"},
+{m:"5月",t:"幼果期：落花后 40 天补钙关键期，疏果定果，套袋前打透病虫，防褐腐、轮纹、桃蛀螟。"},
+{m:"6月",t:"套袋与膨果：及时套袋，控氮，防红蜘蛛、食心虫、褐斑病；夏剪改善通风。"},
+{m:"7月",t:"膨果期：转高钾肥，防日灼、裂果，雨季抢晴防霜霉、炭疽，注意排涝。"},
+{m:"8月",t:"增糖上色：钾肥+磷酸二氢钾，控旺促花芽分化，晚熟品种防鸟防裂。"},
+{m:"9月",t:"采收与基肥：早中熟采收，采后补氮恢复树势，秋施基肥开始（有机肥+磷肥）。"},
+{m:"10月",t:"采后管理：晚熟采收，基肥收尾，清园落叶病源，树干涂白。"},
+{m:"11—12月",t:"休眠准备：灌封冻水，埋土防寒（北方），总结台账、核算成本、规划来年。"}
+];
+
+var tipType="all";
+function setTipType(t){tipType=t;renderTips();}
+function tipMatch(x,q){return !q||(x.t+x.d+x.w+x.cat).indexOf(q)>=0}
+ var _tt=$("tipTabs");if(_tt&&_tt.children.length){var _bs=_tt.querySelectorAll(".tab");for(var i=0;i<_bs.length;i++)_bs[i].className="tab"+(_bs[i].getAttribute("data-tip")===tipType?" on":"");}
+function renderTips(){
+ var _tb=$("tipTabs");if(_tb){var _cs=_tb.querySelectorAll(".tab");for(var _i=0;_i<_cs.length;_i++)_cs[_i].className="tab"+(_cs[_i].getAttribute("data-tip")===tipType?" on":"");}
+var _tt=$("tipTabs");if(_tt&&_tt.children.length===0)_tt.innerHTML=['all'].concat(Object.keys(TIP_CAT)).map(function(k){return '<button class="tab" data-tip="'+k+'" onclick="setTipType(\''+k+'\')">'+(k==="all"?"📋 全部":TIP_CAT_NAME[k])+'</button>'}).join("");
+ var q=($("tipSearch")?$("tipSearch").value:"").trim();
+ var list=tipData.filter(function(x){return (tipType==="all"||x.cat===tipType||TIP_CAT_NAME[x.cat]===tipType)&&tipMatch(x,q)});
+ var _ts=$("tipStat");if(_ts)_ts.innerHTML='共 <b>'+tipData.length+'</b> 条技巧，当前显示 <b>'+list.length+'</b> 条';
+ var _tl=$("tipList");if(_tl)_tl.innerHTML=list.map(function(x){
+  return '<div class="item"><h3><span class="tag">'+TIP_CAT_NAME[x.cat]+'</span> '+x.t+'</h3><div class="meta">'+x.d+'</div>'+(x.w?'<div class="warn" style="margin:6px 0 0">💡 '+x.w+'</div>':'')+'</div>';
+ }).join("")||'<div class="warn">没找到相关技巧，换个关键词或点「全部」。</div>';
+ var _mb=$("mixTabBox");if(_mb)_mb.innerHTML=mixTabData.map(function(x){return '<div class="item"><h3>'+x.rule+'</h3><div class="meta">'+x.items+'</div><div class="warn" style="margin:6px 0 0">'+x.note+'</div></div>'}).join("");
+ var _sb=$("seasonBox");if(_sb)_sb.innerHTML=seasonTipData.map(function(x){return '<div class="plan-month"><b>'+x.m+'</b>　'+x.t+'</div>'}).join("");
+}
+
+try{renderTips()}catch(e){}
+</script>
+</body>
+</html>
